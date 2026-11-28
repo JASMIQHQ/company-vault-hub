@@ -1,5 +1,3 @@
-import { getDocumentValidity } from "./document-validity";
-
 export type ProposalRequirement = {
   requirement_name: string | null;
   requirement_text: string;
@@ -21,6 +19,15 @@ export type ProposalEvidenceDocument = {
   document_status: string | null;
   expiry_date: string | null;
 };
+
+function isExpired(expiryDate: string | null, asOf: Date): boolean {
+  if (!expiryDate) return false;
+  const expiry = new Date(`${expiryDate}T00:00:00`);
+  const today = new Date(asOf);
+  today.setHours(0, 0, 0, 0);
+  const days = Math.ceil((expiry.getTime() - today.getTime()) / 86400000);
+  return days < 0;
+}
 
 export function isCurrentVerifiedEvidence(
   requirement: ProposalRequirement,
@@ -46,7 +53,7 @@ export function isCurrentVerifiedEvidence(
       document.verification_status === "verified" &&
       !document.deleted_at &&
       (!document.document_status || document.document_status === "active") &&
-      getDocumentValidity(document.expiry_date, asOf) !== "expired",
+      !isExpired(document.expiry_date, asOf),
   );
 }
 
