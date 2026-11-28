@@ -36,16 +36,11 @@ export function isCurrentVerifiedEvidence(
   companyId: string,
   asOf = new Date(),
 ): boolean {
-  if (
-    requirement.status !== "matched" ||
-    requirement.match_basis !== "VERIFIED_FACT"
-  ) {
+  if (requirement.status !== "matched" || requirement.match_basis !== "VERIFIED_FACT") {
     return false;
   }
 
-  const document = documents.find(
-    (item) => item.id === requirement.matched_document_id,
-  );
+  const document = documents.find((item) => item.id === requirement.matched_document_id);
   return Boolean(
     document &&
       document.organization_id === organizationId &&
@@ -165,8 +160,10 @@ export function buildProposalDraft({
     "- [ ] Commercial figures have been independently checked.",
     "- [ ] The authorised approver has approved the final submission.",
     "",
-    "**Approval name:** [Complete]  ",
-    "**Approval date:** [Complete]  ",
+    "**Approval name:** [Complete]",
+    "",
+    "**Approval date:** [Complete]",
+    "",
     "**Version:** Working draft",
   ];
   return lines.flat().join("\n");
@@ -219,7 +216,5 @@ export function buildRequirementMatrixCsv(
       requirement.lot_id,
     ];
   });
-  return [header, ...rows]
-    .map((row) => row.map(csvCell).join(","))
-    .join("\r\n");
+  return [header, ...rows].map((row) => row.map(csvCell).join(",")).join("\r\n");
 }
