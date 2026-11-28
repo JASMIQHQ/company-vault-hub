@@ -571,6 +571,10 @@ export type Database = {
           updated_at: string
           uploaded_by: string | null
           verified_at: string | null
+          verified_doc_type: string | null
+          verified_expiry_date: string | null
+          verified_year: number | null
+          verification_status: "unverified" | "verified" | "mismatch" | "failed"
           version: number | null
         }
         Insert: {
@@ -599,6 +603,10 @@ export type Database = {
           updated_at?: string
           uploaded_by?: string | null
           verified_at?: string | null
+          verified_doc_type?: string | null
+          verified_expiry_date?: string | null
+          verified_year?: number | null
+          verification_status?: "unverified" | "verified" | "mismatch" | "failed"
           version?: number | null
         }
         Update: {
@@ -627,6 +635,10 @@ export type Database = {
           updated_at?: string
           uploaded_by?: string | null
           verified_at?: string | null
+          verified_doc_type?: string | null
+          verified_expiry_date?: string | null
+          verified_year?: number | null
+          verification_status?: "unverified" | "verified" | "mismatch" | "failed"
           version?: number | null
         }
         Relationships: [
