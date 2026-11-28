@@ -14,7 +14,7 @@ export type ProposalEvidenceDocument = {
   company_id: string;
   document_name: string;
   original_filename: string | null;
-  verification_status?: string;
+  verification_status: "unverified" | "verified" | "mismatch" | "failed";
   deleted_at: string | null;
   document_status: string | null;
   expiry_date: string | null;
