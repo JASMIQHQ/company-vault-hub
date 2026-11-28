@@ -43,12 +43,12 @@ export function isCurrentVerifiedEvidence(
   const document = documents.find((item) => item.id === requirement.matched_document_id);
   return Boolean(
     document &&
-      document.organization_id === organizationId &&
-      document.company_id === companyId &&
-      document.verification_status === "verified" &&
-      !document.deleted_at &&
-      (!document.document_status || document.document_status === "active") &&
-      !isExpired(document.expiry_date, asOf),
+    document.organization_id === organizationId &&
+    document.company_id === companyId &&
+    document.verification_status === "verified" &&
+    !document.deleted_at &&
+    (!document.document_status || document.document_status === "active") &&
+    !isExpired(document.expiry_date, asOf),
   );
 }
 
