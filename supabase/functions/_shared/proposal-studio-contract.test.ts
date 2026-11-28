@@ -133,13 +133,7 @@ Deno.test("compliance CSV escapes quotes and neutralises spreadsheet formulas", 
       status: "missing",
     }),
   ];
-  const csv = buildRequirementMatrixCsv(
-    rows,
-    [document()],
-    "org-a",
-    "company-a",
-    asOf,
-  );
+  const csv = buildRequirementMatrixCsv(rows, [document()], "org-a", "company-a", asOf);
   if (!csv.includes(`"'=HYPERLINK(""https://bad.example"",""Open"")"`)) {
     throw new Error("Formula-like values must be prefixed and CSV quotes escaped.");
   }
