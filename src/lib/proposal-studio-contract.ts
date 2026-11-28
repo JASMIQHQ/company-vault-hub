@@ -47,7 +47,7 @@ export function isCurrentVerifiedEvidence(
     document.company_id === companyId &&
     document.verification_status === "verified" &&
     !document.deleted_at &&
-    (!document.document_status || document.document_status === "active") &&
+    document.document_status === "active" &&
     !isExpired(document.expiry_date, asOf),
   );
 }
