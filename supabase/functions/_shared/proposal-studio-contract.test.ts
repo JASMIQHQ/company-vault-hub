@@ -55,6 +55,7 @@ Deno.test("unverified, expired, deleted, inactive and cross-company documents ar
     document({ expiry_date: "2026-11-27" }),
     document({ deleted_at: "2026-11-28T10:00:00.000Z" }),
     document({ document_status: "archived" }),
+    document({ document_status: null }),
     document({ company_id: "company-b" }),
     document({ organization_id: "org-b" }),
   ];
