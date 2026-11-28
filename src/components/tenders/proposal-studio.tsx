@@ -42,13 +42,8 @@ function downloadRequirementMatrix(
   companyId: string,
   tenderTitle: string,
 ) {
-  const csv = buildRequirementMatrixCsv(
-    requirements,
-    documents,
-    organizationId,
-    companyId,
-  );
-  const blob = new Blob(["\\uFEFF", csv], { type: "text/csv;charset=utf-8" });
+  const csv = buildRequirementMatrixCsv(requirements, documents, organizationId, companyId);
+  const blob = new Blob(["\uFEFF", csv], { type: "text/csv;charset=utf-8" });
   const url = URL.createObjectURL(blob);
   const anchor = document.createElement("a");
   anchor.href = url;
