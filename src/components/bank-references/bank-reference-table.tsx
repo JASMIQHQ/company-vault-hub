@@ -94,9 +94,13 @@ export function BankReferenceTable({
                           if (next) onStatusChange(item, next);
                         }}
                       >
-                        <option value="" disabled>Update</option>
+                        <option value="" disabled>
+                          Update
+                        </option>
                         {nextBankReferenceStatuses(item).map((next) => (
-                          <option key={next} value={next}>{next.replace(/_/g, " ")}</option>
+                          <option key={next} value={next}>
+                            {next.replace(/_/g, " ")}
+                          </option>
                         ))}
                       </select>
                     ) : null}
@@ -135,9 +139,13 @@ export function BankReferenceTable({
                       if (next) onStatusChange(item, next);
                     }}
                   >
-                    <option value="" disabled>Update status</option>
+                    <option value="" disabled>
+                      Update status
+                    </option>
                     {nextBankReferenceStatuses(item).map((next) => (
-                      <option key={next} value={next}>{next.replace(/_/g, " ")}</option>
+                      <option key={next} value={next}>
+                        {next.replace(/_/g, " ")}
+                      </option>
                     ))}
                   </select>
                 ) : null}
