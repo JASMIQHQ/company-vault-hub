@@ -23,6 +23,7 @@ import { TenderDetailsDialog } from "@/components/tenders/tender-details-dialog"
 import { featureFlags } from "@/lib/feature-flags";
 import { TenderLotManager, useTenderLots } from "@/components/tenders/tender-lot-manager";
 import { TenderActionPlan } from "@/components/tenders/tender-action-plan";
+import { TenderSubmissionManifest } from "@/components/tenders/tender-submission-manifest";
 import { CompanyPicker } from "@/components/vault/company-picker";
 import { StatusBadge } from "@/components/vault/status-badge";
 import { useActiveOrganization } from "@/hooks/use-active-organization";
@@ -415,6 +416,15 @@ function TenderWorkspacePage() {
         selectedLotId={selectedLotId}
         organizationId={tender.organization_id}
         tenderId={tender.id}
+      />
+
+      <TenderSubmissionManifest
+        tenderId={tender.id}
+        organizationId={tender.organization_id}
+        companyId={tender.company_id}
+        requiresBankReference={Boolean(tender.requires_bank_reference)}
+        requiresAffidavit={Boolean(tender.requires_affidavit)}
+        submissionDeadline={tender.submission_deadline}
       />
 
       <section className="glass-panel mt-5 rounded-2xl p-4 sm:p-5">
