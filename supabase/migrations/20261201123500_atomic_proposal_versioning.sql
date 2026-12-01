@@ -39,6 +39,7 @@ declare
   v_existing_hash text;
   v_document_id uuid;
   v_version integer;
+  v_approved boolean;
 begin
   if auth.uid() is null then
     raise exception 'not authenticated' using errcode = '42501';
@@ -97,8 +98,8 @@ begin
       raise exception 'request ID was already used for a different proposal payload' using errcode = '23505';
     end if;
 
-    select gd.version
-      into v_version
+    select gd.version, gd.approved
+      into v_version, v_approved
       from public.generated_documents gd
      where gd.id = v_document_id
        and gd.organization_id = v_organization_id
@@ -112,7 +113,7 @@ begin
     return jsonb_build_object(
       'id', v_document_id,
       'version', v_version,
-      'approved', false,
+      'approved', coalesce(v_approved, false),
       'reused', true
     );
   end if;
@@ -159,6 +160,6 @@ grant execute on function public.save_generated_proposal_version(uuid, uuid, tex
   to authenticated;
 
 -- All proposal creation now passes through the locked, idempotent RPC.
-revoke insert on table public.generated_documents from authenticated;
+revoke insert on table public.generated_documents from public, anon, authenticated;
 
 commit;
