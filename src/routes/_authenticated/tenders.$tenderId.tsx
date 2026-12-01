@@ -24,6 +24,7 @@ import { featureFlags } from "@/lib/feature-flags";
 import { TenderLotManager, useTenderLots } from "@/components/tenders/tender-lot-manager";
 import { TenderActionPlan } from "@/components/tenders/tender-action-plan";
 import { TenderTaskPanel } from "@/components/tenders/tender-task-panel";
+import { AffidavitRequestPanel } from "@/components/tenders/affidavit-request-panel";
 import { CompanyPicker } from "@/components/vault/company-picker";
 import { StatusBadge } from "@/components/vault/status-badge";
 import { useActiveOrganization } from "@/hooks/use-active-organization";
@@ -419,6 +420,12 @@ function TenderWorkspacePage() {
       />
 
       <TenderTaskPanel organizationId={tender.organization_id} tenderId={tender.id} />
+
+      <AffidavitRequestPanel
+        organizationId={tender.organization_id}
+        tenderId={tender.id}
+        companyId={tender.company_id}
+      />
 
       <section className="glass-panel mt-5 rounded-2xl p-4 sm:p-5">
         <div className="flex flex-wrap items-center gap-x-5 gap-y-2 text-sm">
