@@ -24,6 +24,7 @@ import { featureFlags } from "@/lib/feature-flags";
 import { TenderLotManager, useTenderLots } from "@/components/tenders/tender-lot-manager";
 import { TenderActionPlan } from "@/components/tenders/tender-action-plan";
 import { TenderOutcomePanel } from "@/components/tenders/tender-outcome-panel";
+import { AffidavitRequestPanel } from "@/components/tenders/affidavit-request-panel";
 import { TenderSubmissionManifest } from "@/components/tenders/tender-submission-manifest";
 import { TenderTaskPanel } from "@/components/tenders/tender-task-panel";
 import { CompanyPicker } from "@/components/vault/company-picker";
@@ -421,7 +422,9 @@ function TenderWorkspacePage() {
         tenderId={tender.id}
       />
 
-      <TenderOutcomePanel tenderId={tender.id} organizationId={tender.organization_id} />
+      {featureFlags.tenderOutcomeLearning ? (
+        <TenderOutcomePanel tenderId={tender.id} organizationId={tender.organization_id} />
+      ) : null}
 
       <TenderSubmissionManifest
         tenderId={tender.id}
@@ -434,6 +437,14 @@ function TenderWorkspacePage() {
 
       {featureFlags.tenderTaskWorkflow ? (
         <TenderTaskPanel organizationId={tender.organization_id} tenderId={tender.id} />
+      ) : null}
+
+      {featureFlags.affidavitWorkflow ? (
+        <AffidavitRequestPanel
+          organizationId={tender.organization_id}
+          tenderId={tender.id}
+          companyId={tender.company_id}
+        />
       ) : null}
 
       <section className="glass-panel mt-5 rounded-2xl p-4 sm:p-5">
