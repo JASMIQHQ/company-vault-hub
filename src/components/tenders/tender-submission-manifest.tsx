@@ -50,16 +50,13 @@ function ChecklistRow({
         <p className="text-sm font-medium">{title}</p>
         <p className="mt-1 text-xs leading-5 text-muted-foreground">{detail}</p>
       </div>
-      <Badge
-        variant="outline"
-        className={`shrink-0 rounded-full capitalize ${styles[status]}`}
-      >
+      <Badge variant="outline" className={>
         {status === "ready"
-          ? "Recorded"
-          : status === "missing"
-            ? "Missing"
-            : status === "review"
-              ? "Review"
+        ? "Recorded"
+        : status === "missing"
+          ? "Missing"
+          : status === "review"
+          ? "Review"
               : "Info"}
       </Badge>
     </div>
@@ -87,9 +84,7 @@ export function TenderSubmissionManifest({
             .eq("tender_id", tenderId),
           supabase
             .from("bank_reference_requests")
-            .select(
-              "id, bank_name, status, received_date, expiry_date, is_template, updated_at",
-            )
+          .select("id, bank_name, status, received_date, expiry_date, is_template, updated_at")
             .eq("organization_id", organizationId)
             .eq("company_id", companyId)
             .eq("tender_id", tenderId)
@@ -161,13 +156,11 @@ export function TenderSubmissionManifest({
           <div>
             <div className="flex items-center gap-2">
               <FileCheck2 className="size-5 text-primary" />
-              <h2 className="text-lg font-semibold">
-                Submission package manifest
-              </h2>
+              <h2 className="text-lg font-semibold">Submission package manifest</h2>
             </div>
             <p className="mt-1 text-sm text-muted-foreground">
-              A consolidated evidence and preparation checklist for this
-              tender. Records are read from their source workflows.
+              A consolidated evidence and preparation checklist for this tender. Records are read
+              from their source workflows.
             </p>
           </div>
           <Badge variant="outline" className="rounded-full">
@@ -184,12 +177,8 @@ export function TenderSubmissionManifest({
         <div className="flex items-start gap-3 p-6 text-sm text-destructive">
           <AlertCircle className="mt-0.5 size-4 shrink-0" />
           <div>
-            <p className="font-medium">
-              The submission manifest could not be loaded.
-            </p>
-            <p className="mt-1 text-xs">
-              {(manifestQuery.error as Error).message}
-            </p>
+            <p className="font-medium">The submission manifest could not be loaded.</p>
+            <p className="mt-1 text-xs">{(manifestQuery.error as Error).message}</p>
           </div>
         </div>
       ) : (
@@ -258,10 +247,9 @@ export function TenderSubmissionManifest({
               Preparation controls
             </div>
             <p className="mt-1 text-xs leading-5 text-muted-foreground">
-              This manifest does not approve, sign, certify or submit a bid.
-              “Recorded” means a source record exists, not that the document has
-              passed human/legal review. Final approval, signed-file validation,
-              package export and human-confirmed submission remain separate
+              This manifest does not approve, sign, certify or submit a bid. “Recorded” means a
+              source record exists, not that the document has passed human/legal review. Final
+              approval, signed-file validation, package export and human-confirmed submission remain
               controlled steps.
             </p>
           </div>
