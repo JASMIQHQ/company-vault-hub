@@ -108,6 +108,16 @@ function RootComponent() {
       <ThemeProvider>
         <AuthQuerySync />
         <Outlet />
+        <footer className="border-t border-border/50 bg-background/60 px-4 py-5 text-xs text-muted-foreground sm:px-6">
+          <div className="mx-auto flex max-w-7xl flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+            <p>© {new Date().getFullYear()} JASMIQ Procurement AI. All rights reserved.</p>
+            <nav aria-label="Legal links" className="flex flex-wrap gap-x-4 gap-y-2">
+              <a href="/legal#terms" className="hover:text-foreground">Terms of Service</a>
+              <a href="/legal#privacy" className="hover:text-foreground">Privacy Notice</a>
+              <a href="/legal#disclaimer" className="hover:text-foreground">AI &amp; Procurement Disclaimer</a>
+            </nav>
+          </div>
+        </footer>
         <Toaster position="top-right" richColors />
       </ThemeProvider>
     </QueryClientProvider>
