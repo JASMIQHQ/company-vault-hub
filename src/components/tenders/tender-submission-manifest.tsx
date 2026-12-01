@@ -1,5 +1,6 @@
+import type { ReactNode } from "react";
 import { useQuery } from "@tanstack/react-query";
-import { AlertCircle, CheckCircle2, FileCheck2, FileText, Landmark, Scale } from "lucide-react";
+import { AlertCircle, CalendarClock, CheckCircle2, FileCheck2, FileText, Landmark, Scale } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import { supabase } from "@/integrations/supabase/client";
 
@@ -22,7 +23,7 @@ function ChecklistRow({
   detail,
   status,
 }: {
-  icon: React.ReactNode;
+  icon: ReactNode;
   title: string;
   detail: string;
   status: "ready" | "review" | "missing" | "info";
@@ -183,7 +184,7 @@ export function TenderSubmissionManifest({
               status={latestProposal?.storage_path ? "review" : "missing"}
             />
             <ChecklistRow
-              icon={<CalendarIcon />}
+              icon={<CalendarClock className="size-4" />}
               title="Submission deadline"
               detail={submissionDeadline ? new Date(submissionDeadline).toLocaleString("en-NG") : "No submission deadline is recorded."}
               status={deadlineStatus}
@@ -204,6 +205,3 @@ export function TenderSubmissionManifest({
   );
 }
 
-function CalendarIcon() {
-  return <span aria-hidden="true" className="text-sm">◷</span>;
-}
