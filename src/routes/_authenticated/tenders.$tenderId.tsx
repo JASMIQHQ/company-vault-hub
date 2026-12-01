@@ -179,7 +179,6 @@ function TenderWorkspacePage() {
       return summary;
     },
     { matched: 0, manualReview: 0, pending: 0, missing: 0, expired: 0 },
-      
   );
   const analyzeNow = async () => {
     if (isProcessing) return;
