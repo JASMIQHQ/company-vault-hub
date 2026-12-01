@@ -51,8 +51,21 @@ begin
       using errcode = '22023';
   end if;
 
-  new.status := coalesce(new.status, 'pending');
-  new.priority := coalesce(new.priority, 'normal');
+  if new.status is null then
+    if tg_op = 'UPDATE' then
+      new.status := coalesce(old.status, 'pending');
+    else
+      new.status := 'pending';
+    end if;
+  end if;
+
+  if new.priority is null then
+    if tg_op = 'UPDATE' then
+      new.priority := coalesce(old.priority, 'normal');
+    else
+      new.priority := 'normal';
+    end if;
+  end if;
 
   if new.tender_id is not null then
     select t.organization_id, t.company_id
@@ -127,14 +140,14 @@ begin
     new.created_by := old.created_by;
     new.updated_at := now();
 
-    if old.status is distinct from new.status then
+    if coalesce(old.status, 'pending') is distinct from new.status then
       if not (
-        (old.status = 'pending' and new.status in ('in_progress','completed','cancelled'))
-        or (old.status = 'in_progress' and new.status in ('pending','completed','cancelled'))
-        or (old.status = 'completed' and new.status = 'in_progress')
-        or (old.status = 'cancelled' and new.status = 'pending')
+        (coalesce(old.status, 'pending') = 'pending' and new.status in ('in_progress','completed','cancelled'))
+        or (coalesce(old.status, 'pending') = 'in_progress' and new.status in ('pending','completed','cancelled'))
+        or (coalesce(old.status, 'pending') = 'completed' and new.status = 'in_progress')
+        or (coalesce(old.status, 'pending') = 'cancelled' and new.status = 'pending')
       ) then
-        raise exception 'invalid procurement task status transition: % -> %', old.status, new.status
+        raise exception 'invalid procurement task status transition: % -> %', coalesce(old.status, 'pending'), new.status
           using errcode = '22023';
       end if;
     end if;
@@ -145,11 +158,11 @@ begin
       new.completed_at := null;
     end if;
 
-    if old.status is distinct from new.status
+    if coalesce(old.status, 'pending') is distinct from new.status
        or old.assigned_to is distinct from new.assigned_to
        or old.due_date is distinct from new.due_date then
       v_audit_description :=
-        case when old.status is distinct from new.status
+        case when coalesce(old.status, 'pending') is distinct from new.status
           then 'Status: ' || coalesce(old.status, 'pending') || ' → ' || new.status
           else '' end;
       if old.assigned_to is distinct from new.assigned_to then
