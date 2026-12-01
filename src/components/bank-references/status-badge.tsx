@@ -4,10 +4,12 @@ import { effectiveStatus, type BankReferenceListItem } from "@/lib/bank-referenc
 
 const STYLES: Record<string, string> = {
   DRAFT: "bg-muted text-muted-foreground border-border",
+  PENDING: "bg-muted text-muted-foreground border-border",
   REQUESTED: "bg-info-soft text-info border-info/25",
   PROCESSING: "bg-warning-soft text-warning border-warning/25",
   RECEIVED: "bg-success-soft text-success border-success/25",
   EXPIRED: "bg-destructive/10 text-destructive border-destructive/25",
+  CANCELLED: "bg-muted text-muted-foreground border-border",
   TEMPLATE: "bg-muted text-muted-foreground border-border",
 };
 
