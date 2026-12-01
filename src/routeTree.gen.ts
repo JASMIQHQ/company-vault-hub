@@ -64,11 +64,12 @@ const AuthenticatedDeadlinesRoute = AuthenticatedDeadlinesRouteImport.update({
   path: '/deadlines',
   getParentRoute: () => AuthenticatedRouteRoute,
 } as any)
-const AuthenticatedPerformanceRoute = AuthenticatedPerformanceRouteImport.update({
-  id: '/performance',
-  path: '/performance',
-  getParentRoute: () => AuthenticatedRouteRoute,
-} as any)
+const AuthenticatedPerformanceRoute =
+  AuthenticatedPerformanceRouteImport.update({
+    id: '/performance',
+    path: '/performance',
+    getParentRoute: () => AuthenticatedRouteRoute,
+  } as any)
 const AuthenticatedSettingsRoute = AuthenticatedSettingsRouteImport.update({
   id: '/settings',
   path: '/settings',
@@ -153,6 +154,7 @@ export interface FileRouteTypes {
     | '/companies'
     | '/dashboard'
     | '/deadlines'
+    | '/performance'
     | '/settings'
     | '/tenders'
     | '/vault'
