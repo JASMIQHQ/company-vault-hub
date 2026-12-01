@@ -216,7 +216,11 @@ export function CreateBankReferenceDialog({
                   <option value="">No tender / independent</option>
                   {tenders
                     .filter((tender) => tender.company_id === form.companyId)
-                    .map((tender) => <option key={tender.id} value={tender.id}>{tender.title}</option>)}
+                    .map((tender) => (
+                      <option key={tender.id} value={tender.id}>
+                        {tender.title}
+                      </option>
+                    ))}
                 </select>
               </Field>
             )}
