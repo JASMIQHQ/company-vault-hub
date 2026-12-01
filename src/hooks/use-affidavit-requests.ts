@@ -61,22 +61,48 @@ export function useCreateAffidavitRequest(organizationId: string, tenderId: stri
   });
 }
 
-export function useUpdateAffidavitRequest(organizationId: string, tenderId: string) {
+export function useAttachAffidavitFile(organizationId: string, tenderId: string) {
   const queryClient = useQueryClient();
 
   return useMutation({
     mutationFn: async (input: {
-      id: string;
-      status: Exclude<AffidavitStatus, "draft">;
-      storagePath?: string;
+      requestId: string;
+      status: "prepared" | "signed";
+      storagePath: string;
+      fileName: string;
+      mimeType: string;
+      fileSize: number;
+      sha256Hash: string;
     }) => {
-      const update = input.storagePath
-        ? { status: input.status, storage_path: input.storagePath }
-        : { status: input.status };
+      const { data, error } = await supabase.rpc("attach_affidavit_file", {
+        p_request_id: input.requestId,
+        p_status: input.status,
+        p_storage_path: input.storagePath,
+        p_file_name: input.fileName,
+        p_mime_type: input.mimeType,
+        p_file_size: input.fileSize,
+        p_sha256_hash: input.sha256Hash,
+      });
+      if (error) throw error;
+      return data;
+    },
+    onSuccess: () => {
+      queryClient.invalidateQueries({
+        queryKey: ["affidavit_requests", organizationId, tenderId],
+      });
+    },
+  });
+}
+
+export function useSubmitAffidavitRequest(organizationId: string, tenderId: string) {
+  const queryClient = useQueryClient();
+
+  return useMutation({
+    mutationFn: async (requestId: string) => {
       const { error } = await supabase
         .from("affidavit_requests")
-        .update(update)
-        .eq("id", input.id)
+        .update({ status: "submitted" })
+        .eq("id", requestId)
         .eq("organization_id", organizationId)
         .eq("tender_id", tenderId)
         .select("id")
