@@ -131,7 +131,7 @@ begin
          or cd.organization_id is distinct from v_organization_id
          or cd.company_id is distinct from v_company_id
          or cd.deleted_at is not null
-         or cd.document_status::text not in ('active', 'expired')
+         or (cd.document_status is not null and cd.document_status::text not in ('active', 'expired'))
        )
   ) then
     raise exception 'candidate evidence must belong to the tender company and be current in the Vault lifecycle' using errcode = '42501';
@@ -175,7 +175,7 @@ begin
         on cd.id = (item->>'matched_document_id')::uuid
      where (item->>'status') = 'matched'
        and (
-         cd.document_status::text <> 'active'
+         coalesce(cd.document_status::text, 'active') <> 'active'
          or (cd.expiry_date is not null and cd.expiry_date < current_date)
        )
   ) then
@@ -244,7 +244,7 @@ begin
 
   v_compliance_percentage := case
     when v_payload_count = 0 then 0
-    else round((v_satisfied::numeric / v_payload_count::numeric) * 100, 2)
+    else round((v_satisfied::numeric / v_payload_count::numeric) * 100, 0)
   end;
 
   update public.tenders
