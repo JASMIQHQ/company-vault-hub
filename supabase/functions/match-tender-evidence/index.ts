@@ -222,7 +222,9 @@ Deno.serve(async (req) => {
     );
     if (persistenceError) {
       console.error("match-tender-evidence atomic replacement failed", persistenceError);
-      throw new Error("Evidence matches could not be safely replaced. The previous complete result set was preserved.");
+      throw new Error(
+        "Evidence matches could not be safely replaced. The previous complete result set was preserved.",
+      );
     }
 
     return json({
