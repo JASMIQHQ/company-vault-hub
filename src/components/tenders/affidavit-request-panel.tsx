@@ -38,9 +38,7 @@ function statusLabel(status: string | null) {
 
 async function sha256(file: File) {
   const digest = await crypto.subtle.digest("SHA-256", await file.arrayBuffer());
-  return Array.from(new Uint8Array(digest), (byte) =>
-    byte.toString(16).padStart(2, "0"),
-  ).join("");
+  return Array.from(new Uint8Array(digest), (byte) => byte.toString(16).padStart(2, "0")).join("");
 }
 
 export function AffidavitRequestPanel({
@@ -66,9 +64,7 @@ export function AffidavitRequestPanel({
       await createRequest.mutateAsync(affidavitType);
       toast.success("Affidavit request created.");
     } catch (error) {
-      toast.error(
-        error instanceof Error ? error.message : "Could not create affidavit request.",
-      );
+      toast.error(error instanceof Error ? error.message : "Could not create affidavit request.");
     }
   };
 
