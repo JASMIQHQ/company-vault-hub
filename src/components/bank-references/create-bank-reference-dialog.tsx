@@ -95,7 +95,11 @@ export function CreateBankReferenceDialog({
   );
 
   const set = <K extends keyof FormState>(key: K, value: FormState[K]) => {
-    setForm((current) => ({ ...current, [key]: value }));
+    setForm((current) => ({
+      ...current,
+      [key]: value,
+      ...(key === "companyId" ? { tenderId: "" } : {}),
+    }));
   };
 
   const reset = () => setForm(initialState);
@@ -210,7 +214,9 @@ export function CreateBankReferenceDialog({
               <Field label="Tender">
                 <select className="h-10 w-full rounded-xl border border-input bg-background px-3 text-sm" value={form.tenderId} onChange={(e) => set("tenderId", e.target.value)}>
                   <option value="">No tender / independent</option>
-                  {tenders.map((tender) => <option key={tender.id} value={tender.id}>{tender.title}</option>)}
+                  {tenders
+                    .filter((tender) => tender.company_id === form.companyId)
+                    .map((tender) => <option key={tender.id} value={tender.id}>{tender.title}</option>)}
                 </select>
               </Field>
             )}
