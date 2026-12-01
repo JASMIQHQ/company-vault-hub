@@ -244,7 +244,8 @@ export function AffidavitRequestPanel({
         <div className="divide-y divide-border/50">
           {requests.map((request) => {
             const status = (request.status ?? "draft") as AffidavitStatus;
-            const isUploading = uploadingId === `${request.id}:prepared` ||
+            const isUploading =
+              uploadingId === `${request.id}:prepared` ||
               uploadingId === `${request.id}:signed`;
             return (
               <article key={request.id} className="flex flex-col gap-3 p-5 sm:p-6">
