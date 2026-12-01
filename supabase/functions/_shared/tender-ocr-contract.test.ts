@@ -6,17 +6,17 @@ import {
   validateTenderOcrTranscript,
 } from "./tender-ocr-contract.ts";
 
-Deno.test("OCR file-size limits accept a non-empty PDF up to 25MB", () => {
+Deno.test("OCR file-size limits accept a non-empty PDF up to 20MB", () => {
   if (validateTenderOcrFileSize(1) !== null) throw new Error("A non-empty PDF should be accepted.");
   if (validateTenderOcrFileSize(TENDER_OCR_LIMITS.maxFileBytes) !== null) {
-    throw new Error("The exact 25MB boundary should be accepted.");
+    throw new Error("The exact 20MB boundary should be accepted.");
   }
 });
 
 Deno.test("OCR file-size limits reject empty and oversized PDFs", () => {
   if (!validateTenderOcrFileSize(0)) throw new Error("An empty PDF must be rejected.");
   if (!validateTenderOcrFileSize(TENDER_OCR_LIMITS.maxFileBytes + 1)) {
-    throw new Error("A PDF larger than 25MB must be rejected.");
+    throw new Error("A PDF larger than 20MB must be rejected.");
   }
 });
 
