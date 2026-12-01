@@ -1,4 +1,4 @@
-import { canUseAiStub, resolveVerificationOutcome } from "./verification-decision.ts";
+import { canUseAiStub, isValidIsoCalendarDate, resolveVerificationOutcome } from "./verification-decision.ts";
 
 Deno.test("high-confidence matching document type can be verified", () => {
   if (
@@ -75,5 +75,20 @@ Deno.test("AI stub is allowed for staging Supabase URL", () => {
 Deno.test("AI stub is rejected for unknown Supabase projects", () => {
   if (canUseAiStub("https://example.supabase.co")) {
     throw new Error("unknown Supabase project accepted AI stub");
+  }
+});
+
+Deno.test("ISO expiry dates must be real calendar dates", () => {
+  const valid = ["2024-02-29", "2026-02-28", "2026-12-31", "2000-02-29"];
+  const invalid = [
+    "2026-02-29", "2026-02-31", "2026-04-31", "2026-13-01",
+    "2026-00-10", "2026-01-00", "2026-01-32", "0000-01-01",
+    "26-01-01", "2026-1-01", "", null, 20260101,
+  ];
+  for (const value of valid) {
+    if (!isValidIsoCalendarDate(value)) throw new Error("Expected valid date: " + value);
+  }
+  for (const value of invalid) {
+    if (isValidIsoCalendarDate(value)) throw new Error("Accepted invalid date: " + String(value));
   }
 });
