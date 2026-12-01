@@ -22,7 +22,14 @@ import { cn } from "@/lib/utils";
 
 type NavItem = {
   label: string;
-  to?: "/dashboard" | "/vault" | "/tenders" | "/deadlines" | "/companies" | "/bank-references" | "/settings";
+  to?:
+    | "/dashboard"
+    | "/vault"
+    | "/tenders"
+    | "/deadlines"
+    | "/companies"
+    | "/bank-references"
+    | "/settings";
   icon: typeof LayoutDashboard;
 };
 
