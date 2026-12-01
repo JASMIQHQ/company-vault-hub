@@ -8,6 +8,7 @@ import { supabase } from "@/integrations/supabase/client";
 type Props = {
   tenderId: string;
   organizationId: string;
+  companyId: string;
 };
 
 function scoreLabel(score: number | null) {
@@ -16,10 +17,10 @@ function scoreLabel(score: number | null) {
   return `${Math.round(Math.max(0, Math.min(100, percentage)))}% similar`;
 }
 
-export function SimilarTenderIntelligence({ tenderId, organizationId }: Props) {
+export function SimilarTenderIntelligence({ tenderId, organizationId, companyId }: Props) {
   const query = useQuery({
-    queryKey: ["similar-tenders", organizationId, tenderId],
-    enabled: Boolean(tenderId && organizationId),
+    queryKey: ["similar-tenders", organizationId, companyId, tenderId],
+    enabled: Boolean(tenderId && organizationId && companyId),
     queryFn: async () => {
       const { data: similarityRows, error: similarityError } = await supabase
         .from("tender_similarity")
@@ -41,6 +42,7 @@ export function SimilarTenderIntelligence({ tenderId, organizationId }: Props) {
           "id, title, procuring_entity, reference_number, industry, submission_deadline, analysis_status",
         )
         .eq("organization_id", organizationId)
+        .eq("company_id", companyId)
         .in("id", ids);
       if (tendersError) throw tendersError;
 
