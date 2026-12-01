@@ -1,4 +1,5 @@
 import { useMemo, useState } from "react";
+import { toast } from "sonner";
 import { createFileRoute } from "@tanstack/react-router";
 import { Banknote, Search } from "lucide-react";
 
@@ -13,10 +14,16 @@ import {
   useBankReferenceTenders,
   useBankReferenceTemplateCount,
   useBankReferenceTemplates,
+  useUpdateBankReferenceStatus,
 } from "@/hooks/use-bank-reference-requests";
 import { useActiveOrganization } from "@/hooks/use-active-organization";
 import { useSession } from "@/hooks/use-vault";
-import { effectiveStatus, isExpired } from "@/lib/bank-references";
+import {
+  effectiveStatus,
+  isExpired,
+  type BankReferenceListItem,
+  type BankReferenceStatus,
+} from "@/lib/bank-references";
 
 export const Route = createFileRoute("/_authenticated/bank-references")({
   head: () => ({
@@ -61,6 +68,7 @@ function BankReferencesPage() {
   const requestsQuery = useBankReferenceRequests(session, org.activeOrgId);
   const templatesQuery = useBankReferenceTemplates(session, org.activeOrgId);
   const templateCountQuery = useBankReferenceTemplateCount(session, org.activeOrgId);
+  const updateStatus = useUpdateBankReferenceStatus();
   const companiesQuery = useCompanies(session, org.activeOrgId);
   const tendersQuery = useBankReferenceTenders(session, org.activeOrgId);
 
@@ -79,7 +87,7 @@ function BankReferencesPage() {
 
   const kpis = useMemo(() => ({
     total: requests.length,
-    pending: requests.filter((r) => r.status === "draft" || r.status === "requested").length,
+    pending: requests.filter((r) => r.status === "draft" || r.status === "pending" || r.status === "requested").length,
     processing: requests.filter((r) => r.status === "processing").length,
     received: requests.filter((r) => r.status === "received" && !isExpired(r)).length,
     expired: requests.filter(isExpired).length,
@@ -93,6 +101,21 @@ function BankReferencesPage() {
     () => templates.filter((item) => matches(item, search, "all", company, "all")),
     [templates, search, company],
   );
+
+
+  const handleStatusChange = async (item: BankReferenceListItem, nextStatus: BankReferenceStatus) => {
+    if (!org.activeOrgId) return;
+    try {
+      await updateStatus.mutateAsync({
+        id: item.id,
+        organizationId: org.activeOrgId,
+        status: nextStatus,
+      });
+      toast.success(`Bank reference moved to ${nextStatus.replace(/_/g, " ")}.`);
+    } catch (error) {
+      toast.error(error instanceof Error ? error.message : "Could not update bank reference status.");
+    }
+  };
 
   const resetFilters = () => {
     setSearch("");
@@ -156,10 +179,12 @@ function BankReferencesPage() {
           <select className="h-10 rounded-xl border border-input bg-background px-3 text-sm" value={status} onChange={(e) => setStatus(e.target.value)} aria-label="Filter by status">
             <option value="all">All statuses</option>
             <option value="DRAFT">Draft</option>
+            <option value="PENDING">Pending</option>
             <option value="REQUESTED">Requested</option>
             <option value="PROCESSING">Processing</option>
             <option value="RECEIVED">Received</option>
             <option value="EXPIRED">Expired</option>
+            <option value="CANCELLED">Cancelled</option>
           </select>
           <select className="h-10 rounded-xl border border-input bg-background px-3 text-sm" value={company} onChange={(e) => setCompany(e.target.value)} aria-label="Filter by company">
             <option value="all">All companies</option>
@@ -202,7 +227,13 @@ function BankReferencesPage() {
                 <p className="mt-4 text-sm font-medium">{requests.length === 0 ? "No bank reference requests yet" : "No matching requests"}</p>
                 <p className="mt-1 text-sm text-muted-foreground">{requests.length === 0 ? "Create your first bank reference request to begin." : "Adjust your search or filters to see more results."}</p>
               </div>
-            ) : <BankReferenceTable items={filteredRequests} />}
+            ) : (
+              <BankReferenceTable
+                items={filteredRequests}
+                onStatusChange={handleStatusChange}
+                updatingId={updateStatus.isPending ? updateStatus.variables?.id : null}
+              />
+            )}
           </div>
         )}
       </section>
