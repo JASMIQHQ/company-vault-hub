@@ -220,7 +220,9 @@ export function useUpdateBankReferenceStatus() {
         .from("bank_reference_requests")
         .update({ status: input.status })
         .eq("id", input.id)
-        .eq("organization_id", input.organizationId);
+        .eq("organization_id", input.organizationId)
+        .select("id")
+        .single();
       if (error) throw error;
     },
     onSuccess: (_result, variables) => {
