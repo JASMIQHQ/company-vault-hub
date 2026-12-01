@@ -1,29 +1,20 @@
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { supabase } from "@/integrations/supabase/client";
 import type { Database } from "@/integrations/supabase/types";
+import {
+  nextProcurementTaskStatuses,
+  type ProcurementTaskPriority,
+  type ProcurementTaskStatus,
+} from "@/lib/procurement-tasks";
+
+export { nextProcurementTaskStatuses };
+export type { ProcurementTaskPriority, ProcurementTaskStatus };
 
 export type ProcurementTask = Database["public"]["Tables"]["procurement_tasks"]["Row"];
-export type ProcurementTaskStatus = "pending" | "in_progress" | "completed" | "cancelled";
-export type ProcurementTaskPriority = "low" | "normal" | "high" | "urgent";
 export type ProcurementTaskAssignee = {
   profile_id: string;
   display_name: string | null;
 };
-
-export function nextProcurementTaskStatuses(status: string | null): ProcurementTaskStatus[] {
-  switch (status ?? "pending") {
-    case "pending":
-      return ["in_progress", "completed", "cancelled"];
-    case "in_progress":
-      return ["pending", "completed", "cancelled"];
-    case "completed":
-      return ["in_progress"];
-    case "cancelled":
-      return ["pending"];
-    default:
-      return [];
-  }
-}
 
 export function useTenderTasks(organizationId: string | null, tenderId: string) {
   return useQuery({
