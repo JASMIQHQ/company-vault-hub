@@ -46,7 +46,13 @@ export function TenderTaskPanel({
   const [assignedTo, setAssignedTo] = useState("");
 
   const assigneeNames = useMemo(
-    () => new Map((assigneesQuery.data ?? []).map((item) => [item.profile_id, item.display_name ?? "Team member"])),
+    () =>
+      new Map(
+        (assigneesQuery.data ?? []).map((item) => [
+          item.profile_id,
+          item.display_name ?? "Team member",
+        ]),
+      ),
     [assigneesQuery.data],
   );
 
@@ -97,11 +103,17 @@ export function TenderTaskPanel({
           </p>
         </div>
         <Badge variant="outline" className="w-fit rounded-full">
-          {tasks.filter((item) => item.status !== "completed" && item.status !== "cancelled").length} open
+          {tasks
+            .filter((item) => item.status !== "completed" && item.status !== "cancelled")
+            .length}{" "}
+          open
         </Badge>
       </div>
 
-      <form onSubmit={submit} className="grid gap-3 border-b border-border/50 bg-muted/10 p-5 sm:p-6">
+      <form
+        onSubmit={submit}
+        className="grid gap-3 border-b border-border/50 bg-muted/10 p-5 sm:p-6"
+      >
         <div className="grid gap-3 lg:grid-cols-[minmax(0,1fr)_180px_180px]">
           <Input
             value={task}
@@ -166,9 +178,7 @@ export function TenderTaskPanel({
       {tasksQuery.isPending ? (
         <div className="p-6 text-sm text-muted-foreground">Loading tender tasks…</div>
       ) : tasksQuery.error ? (
-        <div className="p-6 text-sm text-destructive">
-          {(tasksQuery.error as Error).message}
-        </div>
+        <div className="p-6 text-sm text-destructive">{(tasksQuery.error as Error).message}</div>
       ) : tasks.length === 0 ? (
         <div className="p-8 text-center">
           <ClipboardList className="mx-auto size-7 text-muted-foreground" />
@@ -187,7 +197,10 @@ export function TenderTaskPanel({
               item.status !== "completed" &&
               item.status !== "cancelled";
             return (
-              <article key={item.id} className="flex flex-col gap-3 p-5 sm:flex-row sm:items-center sm:justify-between sm:p-6">
+              <article
+                key={item.id}
+                className="flex flex-col gap-3 p-5 sm:flex-row sm:items-center sm:justify-between sm:p-6"
+              >
                 <div className="min-w-0">
                   <div className="flex flex-wrap items-center gap-2">
                     <Badge variant="outline" className="rounded-full capitalize">
@@ -200,7 +213,9 @@ export function TenderTaskPanel({
                       {item.priority ?? "normal"}
                     </Badge>
                     {overdue ? (
-                      <Badge variant="destructive" className="rounded-full">Overdue</Badge>
+                      <Badge variant="destructive" className="rounded-full">
+                        Overdue
+                      </Badge>
                     ) : null}
                   </div>
                   <p className="mt-2 text-sm font-medium">{item.task}</p>
@@ -211,7 +226,9 @@ export function TenderTaskPanel({
                     </span>
                     <span className="inline-flex items-center gap-1">
                       <UserRound className="size-3.5" />
-                      {item.assigned_to ? assigneeNames.get(item.assigned_to) ?? "Assigned team member" : "Unassigned"}
+                      {item.assigned_to
+                        ? (assigneeNames.get(item.assigned_to) ?? "Assigned team member")
+                        : "Unassigned"}
                     </span>
                     {item.status === "completed" ? (
                       <span className="inline-flex items-center gap-1 text-success">
@@ -232,7 +249,9 @@ export function TenderTaskPanel({
                       if (value) void changeStatus(item.id, value);
                     }}
                   >
-                    <option value="" disabled>Update status</option>
+                    <option value="" disabled>
+                      Update status
+                    </option>
                     {next.map((value) => (
                       <option key={value} value={value}>
                         {value.replaceAll("_", " ")}
@@ -240,7 +259,9 @@ export function TenderTaskPanel({
                     ))}
                   </select>
                 ) : (
-                  <Badge variant="outline" className="w-fit rounded-full">Closed</Badge>
+                  <Badge variant="outline" className="w-fit rounded-full">
+                    Closed
+                  </Badge>
                 )}
               </article>
             );
