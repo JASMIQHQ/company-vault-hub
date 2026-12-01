@@ -47,6 +47,16 @@ begin
     raise exception 'Affidavit file helper must be postgres-owned SECURITY DEFINER with empty search_path';
   end if;
 
+  select lower(regexp_replace(pg_get_functiondef(v_helper), E'\\s+', ' ', 'g'))
+    into v_definition;
+
+  if position('p_mime_type is distinct from' in v_definition) = 0
+     or position('p_file_size is null' in v_definition) = 0
+     or position('p_sha256_hash is null' in v_definition) = 0
+     or position('p_storage_path is null' in v_definition) = 0 then
+    raise exception 'Affidavit file helper must reject null upload metadata';
+  end if;
+
   if (select prosecdef from pg_proc where oid=v_wrapper) then
     raise exception 'Public affidavit file RPC must be SECURITY INVOKER';
   end if;
