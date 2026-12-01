@@ -13,6 +13,12 @@ Read-only inspection of staging project `rmtoaaxnuwsecmajhwjx` on 2026-12-01 con
 - `generated_documents` carries `organization_id`, nullable `tender_id`, `document_type`, `title`, `content_markdown`, nullable `version`, `approved`, and `created_by`. It has no company ID and no uniqueness constraint for proposal version allocation.
 - A separate `proposal_versions` table exists, but the current Proposal Studio reads and writes `generated_documents`; do not silently switch data models as part of this fix.
 
+Additional staging-only findings:
+
+- The `compliance_matches_company_access` authenticated policy requires a match row to join to a document in the same organization and company as the tender. A row with a null `document_id` is therefore not visible under that policy. The replacement RPC must not broaden this policy just to make missing/procedural rows readable: canonical missing/procedural states belong in `tender_requirements`; `compliance_matches` should contain only rows that satisfy its existing evidence-linked policy contract, unless a separately reviewed policy redesign proves necessary.
+- `proposal_versions` is a small metadata table (`organization_id`, `tender_id`, `version_number`, `storage_path`, `generated_by`, timestamps) with an organization-member SELECT policy. It does not hold proposal content and is not equivalent to `generated_documents`. It must not be substituted as the Proposal Studio persistence store.
+- `generated_documents_company_access` is already company-scoped through the tender's company membership. Preserve that policy and add no organisation-wide read/write bypass.
+
 These observations are staging-only and must be rechecked against the repository migration chain before any migration is authored.
 
 ## Migration-history finding: do not resurrect the old matcher RPC
@@ -47,7 +53,7 @@ Within one transaction, the function should:
 2. Reject a missing tender, invalid status, malformed payload, duplicate requirement IDs, or a result set that does not cover the complete current requirement set.
 3. Verify every requirement ID belongs to this tender and organization.
 4. Verify every non-null matched document belongs to the tender's company and organization, is not deleted, and is eligible for the stated result. A candidate in `manual_review` may be linked for review but must not count as satisfied.
-5. Replace this tender's `compliance_matches` rows, update all matching `tender_requirements` fields, and update the tender compliance percentage/matching status in the same transaction.
+5. Replace this tender's evidence-linked `compliance_matches` rows (only rows permitted by the existing company-access policy), update every `tender_requirements` state including missing/procedural outcomes, and update the tender compliance percentage/matching status in the same transaction.
 6. Derive summary counts from the validated payload in the database. Only `matched` requirements count as satisfied.
 7. Raise on any failed check so PostgreSQL rolls back the entire replacement and preserves the previous complete result set.
 
