@@ -33,6 +33,16 @@ declare
   v_tender_company_id uuid;
   v_profile_id uuid;
 begin
+  v_profile_id := public.current_profile_id();
+
+  if auth.uid() is not null and (
+    v_profile_id is null
+    or not private.is_company_member(new.company_id)
+  ) then
+    raise exception 'authenticated company membership is required for bank reference requests'
+      using errcode = '42501';
+  end if;
+
   if new.status is null then
     if tg_op = 'UPDATE' then
       new.status := coalesce(old.status, 'pending');
@@ -77,9 +87,14 @@ begin
       using errcode = '22023';
   end if;
 
-  if new.requested_by is null then
-    v_profile_id := public.current_profile_id();
-    new.requested_by := v_profile_id;
+  if tg_op = 'INSERT' then
+    if auth.uid() is not null then
+      new.requested_by := v_profile_id;
+    elsif new.requested_by is null then
+      new.requested_by := v_profile_id;
+    end if;
+  else
+    new.requested_by := old.requested_by;
   end if;
 
   if new.expected_date is not null
