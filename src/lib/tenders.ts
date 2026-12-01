@@ -44,7 +44,7 @@ export interface TenderRequirementItem {
 }
 
 export function isAiCreditsExhausted(error: string | null | undefined): boolean {
-  return /(?:ai\\s*)?credits?\\s+(?:are\\s+)?exhausted|insufficient\\s+(?:ai\\s*)?credits?/i.test(
+  return /(?:ai\s*)?credits?\s+(?:are\s+)?exhausted|insufficient\s+(?:ai\s*)?credits?/i.test(
     error ?? "",
   );
 }
