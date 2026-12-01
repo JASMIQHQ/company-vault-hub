@@ -1,23 +1,12 @@
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { supabase } from "@/integrations/supabase/client";
 import type { Database } from "@/integrations/supabase/types";
+import { nextAffidavitStatuses, type AffidavitStatus } from "@/lib/affidavit-requests";
+
+export { nextAffidavitStatuses };
+export type { AffidavitStatus };
 
 export type AffidavitRequest = Database["public"]["Tables"]["affidavit_requests"]["Row"];
-export type AffidavitStatus = "draft" | "prepared" | "signed" | "submitted";
-
-export function nextAffidavitStatuses(status: string | null): AffidavitStatus[] {
-  switch (status ?? "draft") {
-    case "draft":
-      return ["prepared"];
-    case "prepared":
-      return ["signed"];
-    case "signed":
-      return ["submitted"];
-    default:
-      return [];
-  }
-}
-
 export function useAffidavitRequests(organizationId: string, tenderId: string) {
   return useQuery({
     queryKey: ["affidavit_requests", organizationId, tenderId],
