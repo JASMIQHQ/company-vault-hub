@@ -212,7 +212,6 @@ export function useCreateBankReferenceRequest() {
   });
 }
 
-
 export function useUpdateBankReferenceStatus() {
   const queryClient = useQueryClient();
 
