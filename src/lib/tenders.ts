@@ -1,7 +1,7 @@
 import { sanitizeFilename } from "@/lib/vault";
 
 export const TENDER_BUCKET = "tender-files";
-export const MAX_TENDER_FILE_SIZE = 25 * 1024 * 1024;
+export const MAX_TENDER_FILE_SIZE = 20 * 1024 * 1024;
 export const TENDER_ACCEPT_ATTRIBUTE = ".pdf";
 
 export interface TenderListItem {
@@ -47,7 +47,7 @@ export interface TenderRequirementItem {
 export function validateTenderFile(file: File): string | null {
   const isPdf = file.name.toLowerCase().endsWith(".pdf") || file.type === "application/pdf";
   if (!isPdf) return "Only PDF files are supported.";
-  if (file.size > MAX_TENDER_FILE_SIZE) return "File is larger than the 25MB limit.";
+  if (file.size > MAX_TENDER_FILE_SIZE) return "File is larger than the 20MB limit.";
   return null;
 }
 
