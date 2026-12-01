@@ -112,6 +112,7 @@ export interface FileRoutesByTo {
   '/bank-references': typeof AuthenticatedBankReferencesRoute
   '/companies': typeof AuthenticatedCompaniesRoute
   '/dashboard': typeof AuthenticatedDashboardRoute
+  '/deadlines': typeof AuthenticatedDeadlinesRoute
   '/settings': typeof AuthenticatedSettingsRoute
   '/vault': typeof AuthenticatedVaultRoute
   '/tenders/$tenderId': typeof AuthenticatedTendersTenderIdRoute
@@ -156,6 +157,7 @@ export interface FileRouteTypes {
     | '/bank-references'
     | '/companies'
     | '/dashboard'
+    | '/deadlines'
     | '/settings'
     | '/vault'
     | '/tenders/$tenderId'
