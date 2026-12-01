@@ -160,6 +160,6 @@ grant execute on function public.save_generated_proposal_version(uuid, uuid, tex
   to authenticated;
 
 -- All proposal creation now passes through the locked, idempotent RPC.
-revoke insert on table public.generated_documents from public, anon, authenticated;
+revoke insert on table public.generated_documents from public, anon, authenticated, service_role;
 
 commit;
