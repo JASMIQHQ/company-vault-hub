@@ -6,7 +6,7 @@ import {
   type VerifiedDocType,
 } from "../_shared/document-classifier.ts";
 import { authorizeCompanyMembership } from "../_shared/company-authorization.ts";
-import { canUseAiStub, resolveVerificationOutcome } from "../_shared/verification-decision.ts";
+import { canUseAiStub, isValidIsoCalendarDate, resolveVerificationOutcome } from "../_shared/verification-decision.ts";
 
 const CORS_HEADERS = {
   "Access-Control-Allow-Origin": "*",
@@ -543,10 +543,7 @@ Deno.serve(async (req) => {
       parsed.year <= 2100
         ? parsed.year
         : null;
-    const expiry =
-      typeof parsed.expiry_date === "string" && /^\d{4}-\d{2}-\d{2}$/.test(parsed.expiry_date)
-        ? parsed.expiry_date
-        : null;
+    const expiry = isValidIsoCalendarDate(parsed.expiry_date) ? parsed.expiry_date : null;
     const confidence = parsed.confidence === "high" ? "high" : "low";
     const detected = parsed.doc_type as VerifiedDocType;
     const declared = normalizeDocumentType(doc.document_type);
