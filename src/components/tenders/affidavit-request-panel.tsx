@@ -12,6 +12,7 @@ import {
   type AffidavitStatus,
 } from "@/hooks/use-affidavit-requests";
 import { supabase } from "@/integrations/supabase/client";
+import { hasPdfSignature } from "@/lib/affidavit-requests";
 
 const AFFIDAVIT_TYPES = [
   "Non-Collusion / Non-Conspiracy",
@@ -77,8 +78,14 @@ export function AffidavitRequestPanel({
     status: "prepared" | "signed",
     file: File,
   ) => {
-    if (file.type !== "application/pdf" || file.size <= 0 || file.size > MAX_PDF_SIZE) {
+    if (file.size <= 0 || file.size > MAX_PDF_SIZE) {
       toast.error("Choose a PDF file up to 20 MB.");
+      return;
+    }
+
+    const signature = new Uint8Array(await file.slice(0, 5).arrayBuffer());
+    if (!hasPdfSignature(signature)) {
+      toast.error("The selected file does not contain a valid PDF header.");
       return;
     }
 
