@@ -122,12 +122,7 @@ export function SimilarTenderIntelligence({ tenderId, organizationId }: Props) {
                   </p>
                 ) : null}
               </div>
-              <Button
-                asChild
-                variant="outline"
-                size="sm"
-                className="shrink-0 rounded-xl"
-              >
+              <Button asChild variant="outline" size="sm" className="shrink-0 rounded-xl">
                 <Link to="/tenders/$tenderId" params={{ tenderId: tender.id }}>
                   Open tender <ArrowUpRight className="ml-1.5 size-4" />
                 </Link>
