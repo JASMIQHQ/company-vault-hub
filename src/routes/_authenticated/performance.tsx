@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, type ReactNode } from "react";
 import { useQuery } from "@tanstack/react-query";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { Award, BarChart3, CircleAlert, RefreshCw, TrendingUp } from "lucide-react";
@@ -291,7 +291,7 @@ function MetricCard({
   label: string;
   value: string;
   note: string;
-  icon: React.ReactNode;
+  icon: ReactNode;
 }) {
   return (
     <div className="rounded-2xl border border-border/60 bg-background/35 p-4">
