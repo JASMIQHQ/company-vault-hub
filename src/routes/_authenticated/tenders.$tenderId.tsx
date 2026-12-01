@@ -24,6 +24,7 @@ import { featureFlags } from "@/lib/feature-flags";
 import { TenderLotManager, useTenderLots } from "@/components/tenders/tender-lot-manager";
 import { TenderActionPlan } from "@/components/tenders/tender-action-plan";
 import { TenderOutcomePanel } from "@/components/tenders/tender-outcome-panel";
+import { TenderSubmissionManifest } from "@/components/tenders/tender-submission-manifest";
 import { TenderTaskPanel } from "@/components/tenders/tender-task-panel";
 import { CompanyPicker } from "@/components/vault/company-picker";
 import { StatusBadge } from "@/components/vault/status-badge";
@@ -421,6 +422,15 @@ function TenderWorkspacePage() {
       />
 
       <TenderOutcomePanel tenderId={tender.id} organizationId={tender.organization_id} />
+
+      <TenderSubmissionManifest
+        tenderId={tender.id}
+        organizationId={tender.organization_id}
+        companyId={tender.company_id}
+        requiresBankReference={Boolean(tender.requires_bank_reference)}
+        requiresAffidavit={Boolean(tender.requires_affidavit)}
+        submissionDeadline={tender.submission_deadline}
+      />
 
       {featureFlags.tenderTaskWorkflow ? (
         <TenderTaskPanel organizationId={tender.organization_id} tenderId={tender.id} />
