@@ -74,7 +74,6 @@ describe("deriveTenderReadiness", () => {
   }
 });
 
-
 describe("procurement task lifecycle", () => {
   test("pending tasks can start, complete or be cancelled", () => {
     expect(nextProcurementTaskStatuses("pending")).toEqual([
