@@ -51,10 +51,10 @@ function CompanyGroup({ company, documents, allCompanyDocuments, count, isLoadin
     .filter((item) => item.count > 0);
   const readinessLabel =
     readiness.score === 100
-      ? "BASELINE COMPLETE"
+      ? "CORE COVERAGE COMPLETE"
       : readiness.score >= 67
-        ? "BASELINE IN PROGRESS"
-        : "BASELINE INCOMPLETE";
+        ? "CORE COVERAGE IN PROGRESS"
+        : "CORE COVERAGE INCOMPLETE";
 
   return (
     <div className="group border-b border-white/[0.07] last:border-b-0">
