@@ -16,6 +16,7 @@ import { Route as SitemapDotxmlRouteImport } from './routes/sitemap[.]xml'
 import { Route as AuthenticatedBankReferencesRouteImport } from './routes/_authenticated/bank-references'
 import { Route as AuthenticatedCompaniesRouteImport } from './routes/_authenticated/companies'
 import { Route as AuthenticatedDashboardRouteImport } from './routes/_authenticated/dashboard'
+import { Route as AuthenticatedPerformanceRouteImport } from './routes/_authenticated/performance'
 import { Route as AuthenticatedSettingsRouteImport } from './routes/_authenticated/settings'
 import { Route as AuthenticatedTendersRouteImport } from './routes/_authenticated/tenders'
 import { Route as AuthenticatedVaultRouteImport } from './routes/_authenticated/vault'
@@ -57,6 +58,12 @@ const AuthenticatedDashboardRoute = AuthenticatedDashboardRouteImport.update({
   path: '/dashboard',
   getParentRoute: () => AuthenticatedRouteRoute,
 } as any)
+const AuthenticatedPerformanceRoute =
+  AuthenticatedPerformanceRouteImport.update({
+    id: '/performance',
+    path: '/performance',
+    getParentRoute: () => AuthenticatedRouteRoute,
+  } as any)
 const AuthenticatedSettingsRoute = AuthenticatedSettingsRouteImport.update({
   id: '/settings',
   path: '/settings',
@@ -92,6 +99,7 @@ export interface FileRoutesByFullPath {
   '/bank-references': typeof AuthenticatedBankReferencesRoute
   '/companies': typeof AuthenticatedCompaniesRoute
   '/dashboard': typeof AuthenticatedDashboardRoute
+  '/performance': typeof AuthenticatedPerformanceRoute
   '/settings': typeof AuthenticatedSettingsRoute
   '/tenders': typeof AuthenticatedTendersRouteWithChildren
   '/vault': typeof AuthenticatedVaultRoute
@@ -105,6 +113,7 @@ export interface FileRoutesByTo {
   '/bank-references': typeof AuthenticatedBankReferencesRoute
   '/companies': typeof AuthenticatedCompaniesRoute
   '/dashboard': typeof AuthenticatedDashboardRoute
+  '/performance': typeof AuthenticatedPerformanceRoute
   '/settings': typeof AuthenticatedSettingsRoute
   '/vault': typeof AuthenticatedVaultRoute
   '/tenders/$tenderId': typeof AuthenticatedTendersTenderIdRoute
@@ -119,6 +128,7 @@ export interface FileRoutesById {
   '/_authenticated/bank-references': typeof AuthenticatedBankReferencesRoute
   '/_authenticated/companies': typeof AuthenticatedCompaniesRoute
   '/_authenticated/dashboard': typeof AuthenticatedDashboardRoute
+  '/_authenticated/performance': typeof AuthenticatedPerformanceRoute
   '/_authenticated/settings': typeof AuthenticatedSettingsRoute
   '/_authenticated/tenders': typeof AuthenticatedTendersRouteWithChildren
   '/_authenticated/vault': typeof AuthenticatedVaultRoute
@@ -134,6 +144,7 @@ export interface FileRouteTypes {
     | '/bank-references'
     | '/companies'
     | '/dashboard'
+    | '/performance'
     | '/settings'
     | '/tenders'
     | '/vault'
@@ -147,6 +158,7 @@ export interface FileRouteTypes {
     | '/bank-references'
     | '/companies'
     | '/dashboard'
+    | '/performance'
     | '/settings'
     | '/vault'
     | '/tenders/$tenderId'
@@ -160,6 +172,7 @@ export interface FileRouteTypes {
     | '/_authenticated/bank-references'
     | '/_authenticated/companies'
     | '/_authenticated/dashboard'
+    | '/_authenticated/performance'
     | '/_authenticated/settings'
     | '/_authenticated/tenders'
     | '/_authenticated/vault'
@@ -225,6 +238,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedDashboardRouteImport
       parentRoute: typeof AuthenticatedRouteRoute
     }
+    '/_authenticated/performance': {
+      id: '/_authenticated/performance'
+      path: '/performance'
+      fullPath: '/performance'
+      preLoaderRoute: typeof AuthenticatedPerformanceRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
     '/_authenticated/settings': {
       id: '/_authenticated/settings'
       path: '/settings'
@@ -280,6 +300,7 @@ interface AuthenticatedRouteRouteChildren {
   AuthenticatedBankReferencesRoute: typeof AuthenticatedBankReferencesRoute
   AuthenticatedCompaniesRoute: typeof AuthenticatedCompaniesRoute
   AuthenticatedDashboardRoute: typeof AuthenticatedDashboardRoute
+  AuthenticatedPerformanceRoute: typeof AuthenticatedPerformanceRoute
   AuthenticatedSettingsRoute: typeof AuthenticatedSettingsRoute
   AuthenticatedTendersRoute: typeof AuthenticatedTendersRouteWithChildren
   AuthenticatedVaultRoute: typeof AuthenticatedVaultRoute
@@ -289,6 +310,7 @@ const AuthenticatedRouteRouteChildren: AuthenticatedRouteRouteChildren = {
   AuthenticatedBankReferencesRoute: AuthenticatedBankReferencesRoute,
   AuthenticatedCompaniesRoute: AuthenticatedCompaniesRoute,
   AuthenticatedDashboardRoute: AuthenticatedDashboardRoute,
+  AuthenticatedPerformanceRoute: AuthenticatedPerformanceRoute,
   AuthenticatedSettingsRoute: AuthenticatedSettingsRoute,
   AuthenticatedTendersRoute: AuthenticatedTendersRouteWithChildren,
   AuthenticatedVaultRoute: AuthenticatedVaultRoute,
