@@ -239,7 +239,7 @@ begin
      or p_mime_type <> 'application/pdf'
      or p_file_size <= 0
      or p_file_size > 20971520
-     or p_sha256_hash !~ '^[0-9a-f]{64}
+     or p_sha256_hash !~ ('^[0-9a-f]{64}' || chr(36))
 
      or p_storage_path not like
        v_company_id::text || '/' || v_tender_id::text || '/affidavits/' || p_request_id::text || '/%' then
