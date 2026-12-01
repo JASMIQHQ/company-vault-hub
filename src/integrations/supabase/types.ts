@@ -56,9 +56,14 @@ export type Database = {
           created_at: string | null
           id: string
           organization_id: string
+          prepared_at: string | null;
           prepared_by: string | null
+          signed_at: string | null;
+          signed_by: string | null;
           status: string | null
           storage_path: string | null
+          submitted_at: string | null;
+          submitted_by: string | null;
           tender_id: string
           updated_at: string | null
         }
@@ -67,9 +72,14 @@ export type Database = {
           created_at?: string | null
           id?: string
           organization_id: string
+          prepared_at?: string | null;
           prepared_by?: string | null
+          signed_at?: string | null;
+          signed_by?: string | null;
           status?: string | null
           storage_path?: string | null
+          submitted_at?: string | null;
+          submitted_by?: string | null;
           tender_id: string
           updated_at?: string | null
         }
@@ -78,9 +88,14 @@ export type Database = {
           created_at?: string | null
           id?: string
           organization_id?: string
+          prepared_at?: string | null;
           prepared_by?: string | null
+          signed_at?: string | null;
+          signed_by?: string | null;
           status?: string | null
           storage_path?: string | null
+          submitted_at?: string | null;
+          submitted_by?: string | null;
           tender_id?: string
           updated_at?: string | null
         }
@@ -3528,6 +3543,18 @@ export type Database = {
       }
       current_organization_id: { Args: never; Returns: string }
       current_profile_id: { Args: never; Returns: string }
+      attach_affidavit_file: {
+        Args: {
+          p_file_name: string;
+          p_file_size: number;
+          p_mime_type: string;
+          p_request_id: string;
+          p_sha256_hash: string;
+          p_status: string;
+          p_storage_path: string;
+        };
+        Returns: string;
+      };
       list_tender_task_assignees: {
         Args: { p_tender_id: string };
         Returns: { display_name: string | null; profile_id: string }[];
