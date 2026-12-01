@@ -4,7 +4,9 @@ begin;
 alter table public.affidavit_requests
   add column if not exists prepared_at timestamptz,
   add column if not exists signed_at timestamptz,
-  add column if not exists submitted_at timestamptz;
+  add column if not exists submitted_at timestamptz,
+  add column if not exists signed_by uuid references public.profiles(id) on delete set null,
+  add column if not exists submitted_by uuid references public.profiles(id) on delete set null;
 
 create or replace function private.enforce_affidavit_request_integrity()
 returns trigger
@@ -19,6 +21,14 @@ declare
   v_storage_file_exists boolean;
 begin
   v_profile_id := public.current_profile_id();
+
+  if new.status is null then
+    if tg_op = 'UPDATE' then
+      new.status := coalesce(old.status, 'draft');
+    else
+      new.status := 'draft';
+    end if;
+  end if;
 
   if v_profile_id is null then
     raise exception 'authenticated profile is required to manage an affidavit request'
@@ -69,6 +79,8 @@ begin
     new.prepared_at := null;
     new.signed_at := null;
     new.submitted_at := null;
+    new.signed_by := null;
+    new.submitted_by := null;
     new.updated_at := now();
 
     insert into public.activity_log (
@@ -86,9 +98,11 @@ begin
     end if;
 
     new.prepared_by := old.prepared_by;
+    new.signed_by := old.signed_by;
+    new.submitted_by := old.submitted_by;
     new.updated_at := now();
 
-    if old.status = 'submitted' and (
+    if coalesce(old.status, 'draft') = 'submitted' and (
       new.status is distinct from old.status
       or new.storage_path is distinct from old.storage_path
     ) then
@@ -97,18 +111,20 @@ begin
     end if;
 
     if new.status is distinct from old.status then
-      if old.status = 'draft' and new.status = 'prepared'
+      if coalesce(old.status, 'draft') = 'draft' and new.status = 'prepared'
          and new.storage_path is not null
          and new.storage_path is distinct from old.storage_path then
         new.prepared_at := now();
-      elsif old.status = 'prepared' and new.status = 'signed'
+      elsif coalesce(old.status, 'draft') = 'prepared' and new.status = 'signed'
          and new.storage_path is not null
          and new.storage_path is distinct from old.storage_path then
         new.signed_at := now();
-      elsif old.status = 'signed' and new.status = 'submitted'
+        new.signed_by := v_profile_id;
+      elsif coalesce(old.status, 'draft') = 'signed' and new.status = 'submitted'
          and new.storage_path is not distinct from old.storage_path
          and new.storage_path is not null then
         new.submitted_at := now();
+        new.submitted_by := v_profile_id;
       else
         raise exception 'invalid affidavit status transition: % -> %', old.status, new.status
           using errcode = '22023';
@@ -129,7 +145,7 @@ begin
       ) values (
         new.organization_id, v_profile_id, 'affidavit.status_changed',
         'affidavit_request', new.id, 'Affidavit status updated',
-        old.status || ' → ' || new.status
+        coalesce(old.status, 'draft') || ' → ' || new.status
       );
     end if;
   end if;
