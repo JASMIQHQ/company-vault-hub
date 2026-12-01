@@ -1,4 +1,4 @@
-import { useMemo, useState } from "react";
+import { useMemo, useState, type FormEvent } from "react";
 import { CalendarClock, CheckCircle2, ClipboardList, Loader2, Plus, UserRound } from "lucide-react";
 import { toast } from "sonner";
 import { Badge } from "@/components/ui/badge";
@@ -50,7 +50,7 @@ export function TenderTaskPanel({
     [assigneesQuery.data],
   );
 
-  const submit = async (event: React.FormEvent<HTMLFormElement>) => {
+  const submit = async (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
     if (!task.trim()) {
       toast.error("Enter a task before saving.");
