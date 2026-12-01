@@ -33,6 +33,12 @@ begin
     raise exception 'Task trigger is missing membership, lifecycle, database-owned completion time or audit checks';
   end if;
 
+  if has_function_privilege('authenticated', v_trigger, 'EXECUTE')
+     or has_function_privilege('anon', v_trigger, 'EXECUTE')
+     or has_function_privilege('service_role', v_trigger, 'EXECUTE') then
+    raise exception 'Trigger function must not be directly executable by API roles';
+  end if;
+
   v_assignees := 'private.list_tender_task_assignees_internal(uuid)'::regprocedure;
   v_public_assignees := 'public.list_tender_task_assignees(uuid)'::regprocedure;
 
