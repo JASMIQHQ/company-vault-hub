@@ -6,6 +6,8 @@ declare
   v_trigger oid;
   v_assignees oid;
   v_public_assignees oid;
+  v_helper_owner name;
+  v_helper_config text[];
   v_owner name;
   v_definer boolean;
   v_config text[];
@@ -32,9 +34,21 @@ begin
   v_assignees := 'private.list_tender_task_assignees_internal(uuid)'::regprocedure;
   v_public_assignees := 'public.list_tender_task_assignees(uuid)'::regprocedure;
 
-  if not (select prosecdef from pg_proc where oid=v_assignees)
+  select pg_get_userbyid(proowner), proconfig
+    into v_helper_owner, v_helper_config
+    from pg_proc where oid=v_assignees;
+
+  if v_helper_owner <> 'postgres'
+     or not (select prosecdef from pg_proc where oid=v_assignees)
+     or not ('search_path=""' = any(coalesce(v_helper_config, array[]::text[])))
      or (select prosecdef from pg_proc where oid=v_public_assignees) then
-    raise exception 'Assignee discovery must use a private definer helper and public invoker wrapper';
+    raise exception 'Assignee discovery must use a postgres-owned private definer helper and public invoker wrapper';
+  end if;
+
+  if not has_function_privilege('authenticated',v_assignees,'EXECUTE')
+     or has_function_privilege('anon',v_assignees,'EXECUTE')
+     or has_function_privilege('service_role',v_assignees,'EXECUTE') then
+    raise exception 'Private assignee helper must be executable only by authenticated callers with membership validation';
   end if;
 
   if not has_function_privilege('authenticated',v_public_assignees,'EXECUTE')
