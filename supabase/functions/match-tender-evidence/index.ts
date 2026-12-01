@@ -179,16 +179,6 @@ Deno.serve(async (req) => {
         .map((fact) => fact.document_id),
     );
 
-    const { error: cleanupError } = await admin
-      .from("compliance_matches")
-      .delete()
-      .eq("tender_id", tenderRow.id)
-      .eq("organization_id", tenderRow.organization_id);
-    if (cleanupError) {
-      console.error("match-tender-evidence could not clear previous match rows", cleanupError);
-      throw new Error("Previous evidence matches could not be safely refreshed. No new match results were written.");
-    }
-
     const results: Array<{
       requirement_id: string;
       status: Status;
@@ -213,39 +203,6 @@ Deno.serve(async (req) => {
         asOf: today(),
       });
       const matchedDocumentId = decision.candidate?.id ?? null;
-      const row = {
-        organization_id: tenderRow.organization_id,
-        tender_id: tenderRow.id,
-        document_id: matchedDocumentId,
-        requirement: [requirement.requirement_name, requirement.requirement_text]
-          .filter(Boolean)
-          .join(". "),
-        requirement_type: requirement.category ?? "general",
-        status: decision.status,
-        confidence: decision.confidence,
-        notes: JSON.stringify({
-          match_basis: decision.matchBasis,
-          candidate_document_id: matchedDocumentId,
-          verification_required: decision.status === "manual_review" && matchedDocumentId !== null,
-        }),
-      };
-      const { error: matchError } = await admin.from("compliance_matches").insert(row);
-      if (matchError) throw matchError;
-
-      const { error: requirementError } = await admin
-        .from("tender_requirements")
-        .update({
-          status: decision.status,
-          matched_document_id: matchedDocumentId,
-          confidence_score: decision.confidence,
-          explanation: decision.explanation,
-          match_basis: decision.matchBasis,
-        })
-        .eq("id", requirement.id)
-        .eq("tender_id", tenderRow.id)
-        .eq("organization_id", tenderRow.organization_id);
-      if (requirementError) throw requirementError;
-
       results.push({
         requirement_id: requirement.id,
         status: decision.status,
@@ -256,33 +213,24 @@ Deno.serve(async (req) => {
       });
     }
 
-    const total = results.length;
-    const satisfied = results.filter((result) => result.status === "matched").length;
-    const needsReview = results.filter((result) => result.status === "manual_review").length;
-    const missing = results.filter((result) => result.status === "missing").length;
-    const expired = results.filter((result) => result.status === "expired").length;
-    const compliancePercentage = total === 0 ? 0 : Math.round((satisfied / total) * 100);
-    const finalMatchingStatus = needsReview > 0 ? "MATCHING_REVIEW" : "MATCHED";
-
-    const { error: tenderUpdateError } = await admin
-      .from("tenders")
-      .update({ compliance_percentage: compliancePercentage, matching_status: finalMatchingStatus })
-      .eq("id", tenderRow.id)
-      .eq("organization_id", tenderRow.organization_id)
-      .eq("company_id", tenderRow.company_id);
-    if (tenderUpdateError) throw tenderUpdateError;
+    const { data: persistedSummary, error: persistenceError } = await admin.rpc(
+      "replace_tender_evidence_match_results",
+      {
+        p_tender_id: tenderRow.id,
+        p_results: results,
+      },
+    );
+    if (persistenceError) {
+      console.error("match-tender-evidence atomic replacement failed", persistenceError);
+      throw new Error(
+        "Evidence matches could not be safely replaced. The previous complete result set was preserved.",
+      );
+    }
 
     return json({
       tender_id: tenderRow.id,
       company_id: tenderRow.company_id,
-      summary: {
-        total,
-        satisfied,
-        needs_review: needsReview,
-        missing,
-        expired,
-        compliance_percentage: compliancePercentage,
-      },
+      summary: persistedSummary,
       results,
     });
   } catch (error) {
