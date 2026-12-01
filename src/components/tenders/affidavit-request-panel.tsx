@@ -23,6 +23,10 @@ const AFFIDAVIT_TYPES = [
 ];
 
 const MAX_PDF_SIZE = 20 * 1024 * 1024;
+const AFFIDAVIT_INTRO_COPY =
+  "Prepare, sign and track tender affidavits. Use solicitor-approved wording before submission.";
+const AFFIDAVIT_LEGAL_NOTICE =
+  "PDF only, maximum 20 MB. The signed file is stored privately under this company and tender. This tracker does not replace legal review or witnessing before a Commissioner for Oaths.";
 
 function formatDate(value: string | null) {
   if (!value) return "—";
@@ -188,11 +192,7 @@ export function AffidavitRequestPanel({
             <ShieldCheck className="size-5 text-primary" />
             <h2 className="text-lg font-semibold">Affidavit requests</h2>
           </div>
-          <p className="mt-1 text-sm text-muted-foreground">
-            {
-              "Prepare, sign and track tender affidavits. Use solicitor-approved wording before submission."
-            }
-          </p>
+          <p className="mt-1 text-sm text-muted-foreground">{AFFIDAVIT_INTRO_COPY}</p>
         </div>
         <Badge variant="outline" className="w-fit rounded-full">
           {requests.length} total
@@ -226,9 +226,7 @@ export function AffidavitRequestPanel({
       </form>
 
       <div className="border-b border-border/50 bg-muted/5 px-5 py-3 text-xs text-muted-foreground sm:px-6">
-        {
-          "PDF only, maximum 20 MB. The signed file is stored privately under this company and tender. This tracker does not replace legal review or witnessing before a Commissioner for Oaths."
-        }
+        {AFFIDAVIT_LEGAL_NOTICE}
       </div>
 
       {requestsQuery.isPending ? (
