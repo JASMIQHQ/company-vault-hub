@@ -3,22 +3,22 @@ const STAGING_SUPABASE_PUBLISHABLE_KEY = "sb_publishable_mYy7yluAFfyKb2DFcJ7ooA_
 
 export interface SupabaseEnvironmentInput {
   vercelEnv?: string;
-  previewUrl?: string;
-  previewKey?: string;
   defaultUrl?: string;
   defaultKey?: string;
 }
 
 /**
- * Vercel Preview is deliberately pinned to the non-production staging project.
+ * Vercel Preview is hard-pinned to the non-production staging project.
+ * Preview environment overrides are intentionally not accepted, preventing
+ * a shared or misconfigured variable from redirecting Preview to Production.
  * Production and local development continue using their existing settings.
  * The publishable key is designed for browser use; access remains governed by RLS.
  */
 export function resolveSupabaseEnvironment(input: SupabaseEnvironmentInput) {
   if (input.vercelEnv === "preview") {
     return {
-      url: input.previewUrl?.trim() || STAGING_SUPABASE_URL,
-      key: input.previewKey?.trim() || STAGING_SUPABASE_PUBLISHABLE_KEY,
+      url: STAGING_SUPABASE_URL,
+      key: STAGING_SUPABASE_PUBLISHABLE_KEY,
     };
   }
 
