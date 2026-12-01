@@ -38,7 +38,9 @@ function statusLabel(status: string | null) {
 
 async function sha256(file: File) {
   const digest = await crypto.subtle.digest("SHA-256", await file.arrayBuffer());
-  return Array.from(new Uint8Array(digest), (byte) => byte.toString(16).padStart(2, "0")).join("");
+  return Array.from(new Uint8Array(digest), (byte) =>
+    byte.toString(16).padStart(2, "0"),
+  ).join("");
 }
 
 export function AffidavitRequestPanel({
@@ -64,7 +66,9 @@ export function AffidavitRequestPanel({
       await createRequest.mutateAsync(affidavitType);
       toast.success("Affidavit request created.");
     } catch (error) {
-      toast.error(error instanceof Error ? error.message : "Could not create affidavit request.");
+      toast.error(
+        error instanceof Error ? error.message : "Could not create affidavit request.",
+      );
     }
   };
 
@@ -78,7 +82,8 @@ export function AffidavitRequestPanel({
       return;
     }
 
-    const safeName = file.name.replace(/[^a-zA-Z0-9._-]/g, "_").slice(-180) || "affidavit.pdf";
+    const safeName =
+      file.name.replace(/[^a-zA-Z0-9._-]/g, "_").slice(-180) || "affidavit.pdf";
     const storagePath = `${companyId}/${tenderId}/affidavits/${request.id}/${status}-${Date.now()}-${safeName}`;
     const uploadKey = `${request.id}:${status}`;
     setUploadingId(uploadKey);
@@ -113,8 +118,8 @@ export function AffidavitRequestPanel({
         if (!readError && current?.status === status && current.storage_path === storagePath) {
           await requestsQuery.refetch();
           toast.success(
-            status === "prepared" ? "Prepared affidavit saved." : "Signed affidavit saved.",
-          );
+        status === "prepared" ? "Prepared affidavit saved." : "Signed affidavit saved.",
+      );
           return;
         }
 
@@ -242,7 +247,9 @@ export function AffidavitRequestPanel({
         <div className="divide-y divide-border/50">
           {requests.map((request) => {
             const status = (request.status ?? "draft") as AffidavitStatus;
-            const isUploading = uploadingId === `${request.id}:prepared` || uploadingId === `${request.id}:signed`;
+            const isUploading =
+              uploadingId === `${request.id}:prepared` ||
+              uploadingId === `${request.id}:signed`;
             return (
               <article key={request.id} className="flex flex-col gap-3 p-5 sm:p-6">
                 <div className="flex flex-wrap items-center justify-between gap-2">
