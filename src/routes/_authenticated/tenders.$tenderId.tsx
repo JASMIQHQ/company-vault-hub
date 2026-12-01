@@ -23,6 +23,7 @@ import { TenderDetailsDialog } from "@/components/tenders/tender-details-dialog"
 import { featureFlags } from "@/lib/feature-flags";
 import { TenderLotManager, useTenderLots } from "@/components/tenders/tender-lot-manager";
 import { TenderActionPlan } from "@/components/tenders/tender-action-plan";
+import { SimilarTenderIntelligence } from "@/components/tenders/similar-tender-intelligence";
 import { TenderOutcomePanel } from "@/components/tenders/tender-outcome-panel";
 import { CompanyPicker } from "@/components/vault/company-picker";
 import { StatusBadge } from "@/components/vault/status-badge";
@@ -420,6 +421,8 @@ function TenderWorkspacePage() {
       />
 
       <TenderOutcomePanel tenderId={tender.id} organizationId={tender.organization_id} />
+
+      <SimilarTenderIntelligence tenderId={tender.id} organizationId={tender.organization_id} companyId={tender.company_id} />
 
       <section className="glass-panel mt-5 rounded-2xl p-4 sm:p-5">
         <div className="flex flex-wrap items-center gap-x-5 gap-y-2 text-sm">
