@@ -35,9 +35,10 @@ begin
   select t.organization_id, t.company_id, c.is_active
     into v_organization_id, v_company_id, v_company_active
     from public.tenders t
-    join public.companies c on c.id = t.company_id
-   where t.id = p_tender_id
+    join public.companies c
+      on c.id = t.company_id
      and c.organization_id = t.organization_id
+   where t.id = p_tender_id
    for update of t;
 
   if v_organization_id is null or v_company_id is null or v_company_active is not true then
