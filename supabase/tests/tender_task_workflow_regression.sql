@@ -27,8 +27,10 @@ begin
   if position('public.is_org_member' in v_definition) = 0
      or position('private.is_company_member' in v_definition) = 0
      or position('invalid procurement task status transition' in v_definition) = 0
-     or position('public.activity_log' in v_definition) = 0 then
-    raise exception 'Task trigger is missing membership, lifecycle or audit checks';
+     or position('public.activity_log' in v_definition) = 0
+     or position('new.completed_at := now()' in v_definition) = 0
+     or position('new.completed_at := old.completed_at' in v_definition) = 0 then
+    raise exception 'Task trigger is missing membership, lifecycle, database-owned completion time or audit checks';
   end if;
 
   v_assignees := 'private.list_tender_task_assignees_internal(uuid)'::regprocedure;
