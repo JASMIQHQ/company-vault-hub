@@ -27,6 +27,9 @@ begin
 
   if position('private.is_company_member' in v_definition) = 0
      or position('public.tender_files' in v_definition) = 0
+     or position('affidavits/' in v_definition) = 0
+     or position('affidavit_prepared' in v_definition) = 0
+     or position('affidavit_signed' in v_definition) = 0
      or position('invalid affidavit status transition' in v_definition) = 0
      or position('public.activity_log' in v_definition) = 0 then
     raise exception 'Affidavit trigger is missing tenant, file-link, lifecycle or audit safeguards';
