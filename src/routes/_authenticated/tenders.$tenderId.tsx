@@ -204,7 +204,7 @@ function TenderWorkspacePage() {
           throw new Error("This scanned tender has no accessible source file for local OCR.");
         }
 
-        toast.info("Scanned PDF detected. Preparing private, on-device OCR…");
+        toast.info("OCR runs in this browser; the extracted text is sent to the configured tender-analysis service.");
         setOcrProgress({ page: 0, total: 0 });
         const signedUrl = await createTenderSignedUrl(tender.storage_path);
         const response = await fetch(signedUrl);
