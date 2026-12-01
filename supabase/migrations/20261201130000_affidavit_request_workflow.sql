@@ -105,8 +105,11 @@ begin
     end if;
 
     new.prepared_by := old.prepared_by;
+    new.prepared_at := old.prepared_at;
     new.signed_by := old.signed_by;
+    new.signed_at := old.signed_at;
     new.submitted_by := old.submitted_by;
+    new.submitted_at := old.submitted_at;
     new.updated_at := now();
 
     if coalesce(old.status, 'draft') = 'submitted' and (
