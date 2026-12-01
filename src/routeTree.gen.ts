@@ -120,6 +120,7 @@ export interface FileRoutesByTo {
   '/companies': typeof AuthenticatedCompaniesRoute
   '/dashboard': typeof AuthenticatedDashboardRoute
   '/deadlines': typeof AuthenticatedDeadlinesRoute
+  '/performance': typeof AuthenticatedPerformanceRoute
   '/settings': typeof AuthenticatedSettingsRoute
   '/vault': typeof AuthenticatedVaultRoute
   '/tenders/$tenderId': typeof AuthenticatedTendersTenderIdRoute
@@ -167,6 +168,7 @@ export interface FileRouteTypes {
     | '/companies'
     | '/dashboard'
     | '/deadlines'
+    | '/performance'
     | '/settings'
     | '/vault'
     | '/tenders/$tenderId'
