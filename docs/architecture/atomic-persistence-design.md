@@ -48,6 +48,31 @@ A candidate safe design, subject to full migration/grant review, is to keep the 
 
 This candidate must be proven against the full migration and grant history before implementation. Add regression coverage for direct authenticated member calls, non-member rejection, service-role-trigger update, cross-company tender/document rejection, and inability of authenticated/service-role callers to execute the private helper directly. No trigger/function authorization change should be made until the complete migration and grant history is reconciled.
 
+## Trigger authorization: migration history reconciled
+
+The staging ledger and repository migration files now establish the regression path:
+
+- G34 migration `20260928124236_g34_harden_risk_functions_and_read_paths.sql` replaced `public.calculate_tender_compliance(uuid)` with a company-membership-only guard using `private.is_company_member`.
+- Earlier migrations `20260904142508`, `20260904142810`, and `20260904142826` had explicitly supported service-role execution. The latter detected the JWT role from both `request.jwt.claim.role` and `request.jwt.claims`.
+- Migration `20260904143422` made the SECURITY DEFINER trigger set `app.trusted_internal_call` before calling the public calculator.
+- G34 did not preserve either service-role detection or the trusted-GUC bypass in the calculator, while the trigger still sets the GUC. The current trigger therefore calls a calculator that ignores the context established for it.
+- Current staging catalog confirms: `public.refresh_compliance()` is SECURITY DEFINER, owned by `postgres`, and has EXECUTE for `postgres,service_role`; `public.calculate_tender_compliance(uuid)` is SECURITY DEFINER, owned by `postgres`, and has EXECUTE for `postgres,authenticated,service_role`; `private.is_company_member(uuid)` is SECURITY DEFINER, owned by `postgres`, and has EXECUTE for `postgres,authenticated`. Both public functions use an empty search path except the trigger currently uses `public, pg_temp`.
+- The current trigger is attached AFTER INSERT/UPDATE/DELETE on `tender_requirements`. No tender fixtures exist in staging, so no write-path runtime test has been attempted.
+
+This is now a confirmed migration/catalog mismatch, while the actual Edge Function write failure remains unobserved because staging has no tender fixtures.
+
+### Implementation direction
+
+Do not restore the historical caller-settable GUC bypass or service-role role-claim bypass. Both would make a public calculator callable through a generic privileged context. Instead, the narrow fix should:
+
+1. Keep `public.calculate_tender_compliance(uuid)` membership-guarded for authenticated direct calls.
+2. Add a private aggregate-only helper, owned by `postgres`, with a fixed empty search path and EXECUTE revoked from PUBLIC, anon, authenticated, and service_role; grant EXECUTE only to postgres.
+3. Have the existing SECURITY DEFINER trigger call that helper as its owner. The helper derives all aggregate data from the tender ID and does not accept tenant scope or mutate requirement/match rows.
+4. Remove the now-misleading `app.trusted_internal_call` GUC from this trigger path.
+5. Test: authenticated company member can call the public calculator; non-member is rejected; a service-role update to a requirement can complete the trigger refresh; cross-company data cannot be introduced by the matcher RPC; authenticated and service_role cannot execute the private helper directly.
+
+The helper/trigger migration is suitable for a separate feature PR only after these regression tests are authored and reviewed. It must not be applied to staging until the isolated staging workflow is explicitly accepted.
+
 ## A. Tender matching: one transaction
 
 ### Current failure mode
