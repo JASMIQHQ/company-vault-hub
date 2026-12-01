@@ -107,8 +107,8 @@ export interface FileRoutesByFullPath {
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
-  '/legal': typeof LegalRoute
   '/auth': typeof AuthRoute
+  '/legal': typeof LegalRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/bank-references': typeof AuthenticatedBankReferencesRoute
   '/companies': typeof AuthenticatedCompaniesRoute
@@ -121,9 +121,9 @@ export interface FileRoutesByTo {
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
-  '/legal': typeof LegalRoute
   '/_authenticated': typeof AuthenticatedRouteRouteWithChildren
   '/auth': typeof AuthRoute
+  '/legal': typeof LegalRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/_authenticated/bank-references': typeof AuthenticatedBankReferencesRoute
   '/_authenticated/companies': typeof AuthenticatedCompaniesRoute
@@ -152,8 +152,8 @@ export interface FileRouteTypes {
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
-    | '/legal'
     | '/auth'
+    | '/legal'
     | '/sitemap.xml'
     | '/bank-references'
     | '/companies'
@@ -165,9 +165,9 @@ export interface FileRouteTypes {
   id:
     | '__root__'
     | '/'
-    | '/legal'
     | '/_authenticated'
     | '/auth'
+    | '/legal'
     | '/sitemap.xml'
     | '/_authenticated/bank-references'
     | '/_authenticated/companies'
