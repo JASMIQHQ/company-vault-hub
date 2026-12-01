@@ -89,6 +89,9 @@ export function TenderTaskPanel({
   };
 
   const tasks = tasksQuery.data ?? [];
+  const openTaskCount = tasks.filter(
+    (item) => item.status !== "completed" && item.status !== "cancelled",
+  ).length;
 
   return (
     <section className="glass-panel mt-5 overflow-hidden rounded-2xl">
@@ -103,9 +106,7 @@ export function TenderTaskPanel({
           </p>
         </div>
         <Badge variant="outline" className="w-fit rounded-full">
-          {tasks
-            .filter((item) => item.status !== "completed" && item.status !== "cancelled")
-            .length}{" "}
+          {openTaskCount}{" "}
           open
         </Badge>
       </div>
