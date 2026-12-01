@@ -125,7 +125,7 @@ begin
     new.created_by := v_profile_id;
     new.updated_at := now();
     if new.status = 'completed' then
-      new.completed_at := coalesce(new.completed_at, now());
+      new.completed_at := now();
     else
       new.completed_at := null;
     end if;
@@ -153,7 +153,11 @@ begin
     end if;
 
     if new.status = 'completed' then
-      new.completed_at := coalesce(old.completed_at, new.completed_at, now());
+      if coalesce(old.status, 'pending') is distinct from 'completed' then
+        new.completed_at := now();
+      else
+        new.completed_at := old.completed_at;
+      end if;
     else
       new.completed_at := null;
     end if;
