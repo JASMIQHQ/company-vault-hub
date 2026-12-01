@@ -3793,6 +3793,19 @@ export type Database = {
         }
         Returns: string
       }
+      replace_tender_evidence_match_results: {
+        Args: { p_results: Json; p_tender_id: string }
+        Returns: Json
+      }
+      save_generated_proposal_version: {
+        Args: {
+          p_content_markdown: string
+          p_request_id: string
+          p_tender_id: string
+          p_title: string
+        }
+        Returns: Json
+      }
       supersede_existing_document: {
         Args: { p_document_type: string }
         Returns: number
