@@ -313,7 +313,7 @@ export type Database = {
       }
       automation_jobs: {
         Row: {
-          completed_at: string | null
+          completed_at: string | null;
           created_at: string | null
           id: string
           organization_id: string | null
@@ -323,7 +323,7 @@ export type Database = {
           status: string | null
         }
         Insert: {
-          completed_at?: string | null
+          completed_at?: string | null;
           created_at?: string | null
           id?: string
           organization_id?: string | null
@@ -333,7 +333,7 @@ export type Database = {
           status?: string | null
         }
         Update: {
-          completed_at?: string | null
+          completed_at?: string | null;
           created_at?: string | null
           id?: string
           organization_id?: string | null
@@ -498,7 +498,7 @@ export type Database = {
           registration_number: string | null
           tax_expiry_date: string | null
           tax_identification_number: string | null
-          updated_at: string
+          updated_at: string;
         }
         Insert: {
           created_at?: string
@@ -509,7 +509,7 @@ export type Database = {
           registration_number?: string | null
           tax_expiry_date?: string | null
           tax_identification_number?: string | null
-          updated_at?: string
+          updated_at?: string;
         }
         Update: {
           created_at?: string
@@ -520,7 +520,7 @@ export type Database = {
           registration_number?: string | null
           tax_expiry_date?: string | null
           tax_identification_number?: string | null
-          updated_at?: string
+          updated_at?: string;
         }
         Relationships: [
           {
@@ -568,7 +568,7 @@ export type Database = {
           original_filename: string | null
           sha256_hash: string
           storage_path: string
-          updated_at: string
+          updated_at: string;
           uploaded_by: string | null
           verified_at: string | null
           version: number | null
@@ -596,7 +596,7 @@ export type Database = {
           original_filename?: string | null
           sha256_hash: string
           storage_path: string
-          updated_at?: string
+          updated_at?: string;
           uploaded_by?: string | null
           verified_at?: string | null
           version?: number | null
@@ -624,7 +624,7 @@ export type Database = {
           original_filename?: string | null
           sha256_hash?: string
           storage_path?: string
-          updated_at?: string
+          updated_at?: string;
           uploaded_by?: string | null
           verified_at?: string | null
           version?: number | null
@@ -1014,7 +1014,7 @@ export type Database = {
           approved: boolean | null
           content_markdown: string | null
           created_at: string | null
-          created_by: string | null
+          created_by: string | null;
           document_type: string
           id: string
           organization_id: string
@@ -1028,7 +1028,7 @@ export type Database = {
           approved?: boolean | null
           content_markdown?: string | null
           created_at?: string | null
-          created_by?: string | null
+          created_by?: string | null;
           document_type: string
           id?: string
           organization_id: string
@@ -1042,7 +1042,7 @@ export type Database = {
           approved?: boolean | null
           content_markdown?: string | null
           created_at?: string | null
-          created_by?: string | null
+          created_by?: string | null;
           document_type?: string
           id?: string
           organization_id?: string
@@ -1643,7 +1643,7 @@ export type Database = {
       procurement_events: {
         Row: {
           created_at: string | null
-          created_by: string | null
+          created_by: string | null;
           description: string | null
           event_date: string | null
           event_type: string | null
@@ -1655,7 +1655,7 @@ export type Database = {
         }
         Insert: {
           created_at?: string | null
-          created_by?: string | null
+          created_by?: string | null;
           description?: string | null
           event_date?: string | null
           event_type?: string | null
@@ -1667,7 +1667,7 @@ export type Database = {
         }
         Update: {
           created_at?: string | null
-          created_by?: string | null
+          created_by?: string | null;
           description?: string | null
           event_date?: string | null
           event_type?: string | null
@@ -1805,7 +1805,9 @@ export type Database = {
       procurement_tasks: {
         Row: {
           assigned_to: string | null
+          completed_at: string | null;
           created_at: string | null
+          created_by: string | null;
           due_date: string | null
           id: string
           organization_id: string | null
@@ -1813,10 +1815,13 @@ export type Database = {
           status: string | null
           task: string | null
           tender_id: string | null
+          updated_at: string;
         }
         Insert: {
           assigned_to?: string | null
+          completed_at?: string | null;
           created_at?: string | null
+          created_by?: string | null;
           due_date?: string | null
           id?: string
           organization_id?: string | null
@@ -1824,10 +1829,13 @@ export type Database = {
           status?: string | null
           task?: string | null
           tender_id?: string | null
+          updated_at?: string;
         }
         Update: {
           assigned_to?: string | null
+          completed_at?: string | null;
           created_at?: string | null
+          created_by?: string | null;
           due_date?: string | null
           id?: string
           organization_id?: string | null
@@ -1835,6 +1843,7 @@ export type Database = {
           status?: string | null
           task?: string | null
           tender_id?: string | null
+          updated_at?: string;
         }
         Relationships: []
       }
@@ -1919,7 +1928,7 @@ export type Database = {
       proposal_templates: {
         Row: {
           created_at: string | null
-          created_by: string | null
+          created_by: string | null;
           id: string
           is_default: boolean | null
           organization_id: string | null
@@ -1930,7 +1939,7 @@ export type Database = {
         }
         Insert: {
           created_at?: string | null
-          created_by?: string | null
+          created_by?: string | null;
           id?: string
           is_default?: boolean | null
           organization_id?: string | null
@@ -1941,7 +1950,7 @@ export type Database = {
         }
         Update: {
           created_at?: string | null
-          created_by?: string | null
+          created_by?: string | null;
           id?: string
           is_default?: boolean | null
           organization_id?: string | null
@@ -2580,7 +2589,7 @@ export type Database = {
           company_id: string
           compliance_percentage: number | null
           created_at: string | null
-          created_by: string | null
+          created_by: string | null;
           id: string
           industry: string | null
           lot_description: string | null
@@ -2609,7 +2618,7 @@ export type Database = {
           company_id: string
           compliance_percentage?: number | null
           created_at?: string | null
-          created_by?: string | null
+          created_by?: string | null;
           id?: string
           industry?: string | null
           lot_description?: string | null
@@ -2638,7 +2647,7 @@ export type Database = {
           company_id?: string
           compliance_percentage?: number | null
           created_at?: string | null
-          created_by?: string | null
+          created_by?: string | null;
           id?: string
           industry?: string | null
           lot_description?: string | null
@@ -3519,6 +3528,10 @@ export type Database = {
       }
       current_organization_id: { Args: never; Returns: string }
       current_profile_id: { Args: never; Returns: string }
+      list_tender_task_assignees: {
+        Args: { p_tender_id: string };
+        Returns: { display_name: string | null; profile_id: string }[];
+      }
       current_role_id: { Args: never; Returns: string }
       document_exists: { Args: { p_sha256_hash: string }; Returns: boolean }
       expiring_document_count: {
@@ -3573,7 +3586,7 @@ export type Database = {
           original_filename: string | null
           sha256_hash: string
           storage_path: string
-          updated_at: string
+          updated_at: string;
           uploaded_by: string | null
           verified_at: string | null
           version: number | null
@@ -3608,7 +3621,7 @@ export type Database = {
           original_filename: string | null
           sha256_hash: string
           storage_path: string
-          updated_at: string
+          updated_at: string;
           uploaded_by: string | null
           verified_at: string | null
           version: number | null
@@ -3643,7 +3656,7 @@ export type Database = {
           original_filename: string | null
           sha256_hash: string
           storage_path: string
-          updated_at: string
+          updated_at: string;
           uploaded_by: string | null
           verified_at: string | null
           version: number | null
@@ -3681,7 +3694,7 @@ export type Database = {
               original_filename: string | null
               sha256_hash: string
               storage_path: string
-              updated_at: string
+              updated_at: string;
               uploaded_by: string | null
               verified_at: string | null
               version: number | null
@@ -3730,7 +3743,7 @@ export type Database = {
           original_filename: string | null
           sha256_hash: string
           storage_path: string
-          updated_at: string
+          updated_at: string;
           uploaded_by: string | null
           verified_at: string | null
           version: number | null
