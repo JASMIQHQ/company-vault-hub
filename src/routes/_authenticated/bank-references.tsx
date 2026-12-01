@@ -77,21 +77,26 @@ function BankReferencesPage() {
   const [company, setCompany] = useState("all");
   const [tender, setTender] = useState("all");
 
-  const requests = requestsQuery.data ?? [];
-  const templates = templatesQuery.data ?? [];
+  const requests = useMemo(() => requestsQuery.data ?? [], [requestsQuery.data]);
+  const templates = useMemo(() => templatesQuery.data ?? [], [templatesQuery.data]);
   const companies = companiesQuery.data ?? [];
   const tenders = tendersQuery.data ?? [];
 
   const loading = org.bootstrapping || requestsQuery.isPending || templatesQuery.isPending || companiesQuery.isPending || tendersQuery.isPending;
   const error = org.error ?? (requestsQuery.error as Error | null) ?? (templatesQuery.error as Error | null);
 
-  const kpis = useMemo(() => ({
-    total: requests.length,
-    pending: requests.filter((r) => r.status === "draft" || r.status === "pending" || r.status === "requested").length,
-    processing: requests.filter((r) => r.status === "processing").length,
-    received: requests.filter((r) => r.status === "received" && !isExpired(r)).length,
-    expired: requests.filter(isExpired).length,
-  }), [requests]);
+  const kpis = useMemo(
+    () => ({
+      total: requests.length,
+      pending: requests.filter(
+        (r) => r.status === "draft" || r.status === "pending" || r.status === "requested",
+      ).length,
+      processing: requests.filter((r) => r.status === "processing").length,
+      received: requests.filter((r) => r.status === "received" && !isExpired(r)).length,
+      expired: requests.filter(isExpired).length,
+    }),
+    [requests],
+  );
 
   const filteredRequests = useMemo(
     () => requests.filter((item) => matches(item, search, status, company, tender)),
@@ -103,7 +108,10 @@ function BankReferencesPage() {
   );
 
 
-  const handleStatusChange = async (item: BankReferenceListItem, nextStatus: BankReferenceStatus) => {
+  const handleStatusChange = async (
+    item: BankReferenceListItem,
+    nextStatus: BankReferenceStatus,
+  ) => {
     if (!org.activeOrgId) return;
     try {
       await updateStatus.mutateAsync({
@@ -113,7 +121,11 @@ function BankReferencesPage() {
       });
       toast.success(`Bank reference moved to ${nextStatus.replace(/_/g, " ")}.`);
     } catch (error) {
-      toast.error(error instanceof Error ? error.message : "Could not update bank reference status.");
+      toast.error(
+        error instanceof Error
+          ? error.message
+          : "Could not update bank reference status.",
+      );
     }
   };
 
@@ -188,7 +200,11 @@ function BankReferencesPage() {
           </select>
           <select className="h-10 rounded-xl border border-input bg-background px-3 text-sm" value={company} onChange={(e) => setCompany(e.target.value)} aria-label="Filter by company">
             <option value="all">All companies</option>
-            {companies.map((item) => <option key={item.id} value={item.id}>{item.legal_name}</option>)}
+            {companies.map((item) => (
+              <option key={item.id} value={item.id}>
+                {item.legal_name}
+              </option>
+            ))}
           </select>
           <select className="h-10 rounded-xl border border-input bg-background px-3 text-sm" value={tender} onChange={(e) => setTender(e.target.value)} aria-label="Filter by tender">
             <option value="all">All tenders</option>
