@@ -25,6 +25,12 @@ begin
     raise exception 'Affidavit trigger must be postgres-owned SECURITY DEFINER with empty search_path';
   end if;
 
+  if has_function_privilege('authenticated',v_trigger,'EXECUTE')
+     or has_function_privilege('anon',v_trigger,'EXECUTE')
+     or has_function_privilege('service_role',v_trigger,'EXECUTE') then
+    raise exception 'Affidavit trigger function must not be directly executable by API roles';
+  end if;
+
   if position('private.is_company_member' in v_definition) = 0
      or position('public.tender_files' in v_definition) = 0
      or position('affidavits/' in v_definition) = 0
