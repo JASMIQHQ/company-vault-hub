@@ -3,6 +3,8 @@ import {
   deriveTenderReadiness,
   type TenderReadiness,
 } from "./tender-readiness";
+import { nextProcurementTaskStatuses } from "./procurement-tasks";
+import { nextAffidavitStatuses } from "./affidavit-requests";
 
 interface TestCase {
   name: string;
@@ -70,4 +72,32 @@ describe("deriveTenderReadiness", () => {
       expect(deriveTenderReadiness(requirements)).toBe(testCase.expected);
     });
   }
+});
+
+
+describe("procurement task lifecycle", () => {
+  test("pending tasks can start, complete or be cancelled", () => {
+    expect(nextProcurementTaskStatuses("pending")).toEqual([
+      "in_progress",
+      "completed",
+      "cancelled",
+    ]);
+  });
+
+  test("completed and cancelled tasks only reopen through their permitted state", () => {
+    expect(nextProcurementTaskStatuses("completed")).toEqual(["in_progress"]);
+    expect(nextProcurementTaskStatuses("cancelled")).toEqual(["pending"]);
+  });
+});
+
+describe("affidavit request lifecycle", () => {
+  test("draft, prepared and signed stages move in order", () => {
+    expect(nextAffidavitStatuses("draft")).toEqual(["prepared"]);
+    expect(nextAffidavitStatuses("prepared")).toEqual(["signed"]);
+    expect(nextAffidavitStatuses("signed")).toEqual(["submitted"]);
+  });
+
+  test("submitted affidavits are terminal", () => {
+    expect(nextAffidavitStatuses("submitted")).toEqual([]);
+  });
 });
