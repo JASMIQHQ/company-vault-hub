@@ -32,7 +32,7 @@ export const OVERDUE_DEADLINE_GRACE_DAYS = 7;
 
 export function daysUntil(value: string | null, now = Date.now()): number | null {
   if (!value) return null;
-  const dateOnly = /^\\d{4}-\\d{2}-\\d{2}$/.test(value);
+  const dateOnly = /^\d{4}-\d{2}-\d{2}$/.test(value);
   const due = new Date(dateOnly ? `${value}T00:00:00` : value);
   if (Number.isNaN(due.getTime())) return null;
   if (dateOnly) {
@@ -126,6 +126,7 @@ export function buildMissions(
         title: `Renew ${doc.document_name}`,
         detail: "Expiring within 30 days — renew before your next submission.",
         deadline: doc.expiry_date,
+        deadlineKind: "expiry",
         action: { label: "Open Company Vault", to: "/vault" },
       });
     }
@@ -177,6 +178,7 @@ export function buildMissions(
         title: "Close tender requirement gaps",
         detail: `${label} — ${missing} missing and ${expiredReq} expired requirement${missing + expiredReq === 1 ? "" : "s"}.`,
         deadline: tender.submission_deadline,
+        deadlineKind: "submission",
         action: { label: "Review Tender", to: "/tenders" },
       });
     }
@@ -187,6 +189,7 @@ export function buildMissions(
         title: "Review tender requirements",
         detail: `${label} — ${review} requirement${review === 1 ? "" : "s"} need human verification.`,
         deadline: tender.submission_deadline,
+        deadlineKind: "submission",
         action: { label: "Review Tender", to: "/tenders" },
       });
     }
@@ -201,6 +204,7 @@ export function buildMissions(
         title: "Prepare tender-specific documents",
         detail: `${label} requires: ${specific.join(", ")}. These must be obtained for this tender.`,
         deadline: tender.submission_deadline,
+        deadlineKind: "submission",
         action: { label: "Open Tender Command", to: "/tenders" },
       });
   }
