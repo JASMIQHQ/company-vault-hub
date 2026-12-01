@@ -179,11 +179,15 @@ Deno.serve(async (req) => {
         .map((fact) => fact.document_id),
     );
 
-    await admin
+    const { error: cleanupError } = await admin
       .from("compliance_matches")
       .delete()
       .eq("tender_id", tenderRow.id)
       .eq("organization_id", tenderRow.organization_id);
+    if (cleanupError) {
+      console.error("match-tender-evidence could not clear previous match rows", cleanupError);
+      throw new Error("Previous evidence matches could not be safely refreshed. No new match results were written.");
+    }
 
     const results: Array<{
       requirement_id: string;
