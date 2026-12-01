@@ -173,11 +173,12 @@ function TenderWorkspacePage() {
     (summary, requirement) => {
       if (requirement.status === "matched") summary.matched += 1;
       if (requirement.status === "manual_review") summary.manualReview += 1;
+      if (requirement.status === "pending") summary.pending += 1;
       if (requirement.status === "missing") summary.missing += 1;
       if (requirement.status === "expired") summary.expired += 1;
       return summary;
     },
-    { matched: 0, manualReview: 0, missing: 0, expired: 0 },
+    { matched: 0, manualReview: 0, pending: 0, missing: 0, expired: 0 },
   );
   const analyzeNow = async () => {
     if (isProcessing) return;
@@ -425,6 +426,7 @@ function TenderWorkspacePage() {
           <span className="font-medium">{displayRequirements.length} Requirements</span>
           <span className="text-success">✓ {counts.matched} Matched</span>
           <span className="text-warning">⚠ {counts.manualReview} Manual Review</span>
+          <span className="text-muted-foreground">◷ {counts.pending} Awaiting match</span>
           <span className="text-destructive">✕ {counts.missing} Missing</span>
           <span className="text-warning">⏱ {counts.expired} Expired</span>
         </div>
@@ -559,9 +561,17 @@ function TenderWorkspacePage() {
                   {requirement.matched_document_id ? (
                     <Badge
                       variant="outline"
-                      className="rounded-full border-success/25 bg-success-soft text-success"
+                      className={
+                        requirement.status === "matched"
+                          ? "rounded-full border-success/25 bg-success-soft text-success"
+                          : "rounded-full border-warning/25 bg-warning-soft text-warning"
+                      }
                     >
-                      Evidence linked
+                      {requirement.status === "matched"
+                        ? "Confirmed evidence match"
+                        : requirement.status === "expired"
+                          ? "Linked evidence expired"
+                          : "Candidate evidence · review required"}
                     </Badge>
                   ) : null}
                 </div>
