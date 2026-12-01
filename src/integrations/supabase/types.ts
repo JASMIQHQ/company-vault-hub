@@ -17,7 +17,7 @@ export type Database = {
       activity_log: {
         Row: {
           activity_type: string | null;
-          created_at: string | null;
+          created_at: string | null
           description: string | null;
           entity_id: string | null;
           entity_type: string | null;
@@ -28,7 +28,7 @@ export type Database = {
         }
         Insert: {
           activity_type?: string | null;
-          created_at?: string | null;
+          created_at?: string | null
           description?: string | null;
           entity_id?: string | null;
           entity_type?: string | null;
@@ -39,7 +39,7 @@ export type Database = {
         }
         Update: {
           activity_type?: string | null;
-          created_at?: string | null;
+          created_at?: string | null
           description?: string | null;
           entity_id?: string | null;
           entity_type?: string | null;
@@ -52,52 +52,52 @@ export type Database = {
       }
       affidavit_requests: {
         Row: {
-          affidavit_type: string | null;
-          created_at: string | null;
+          affidavit_type: string | null
+          created_at: string | null
           id: string
           organization_id: string
           prepared_at: string | null;
           prepared_by: string | null;
           signed_at: string | null;
           signed_by: string | null;
-          status: string | null;
-          storage_path: string | null;
+          status: string | null
+          storage_path: string | null
           submitted_at: string | null;
           submitted_by: string | null;
           tender_id: string
-          updated_at: string | null;
+          updated_at: string | null
         }
         Insert: {
-          affidavit_type?: string | null;
-          created_at?: string | null;
+          affidavit_type?: string | null
+          created_at?: string | null
           id?: string
           organization_id: string
           prepared_at?: string | null;
           prepared_by?: string | null;
           signed_at?: string | null;
           signed_by?: string | null;
-          status?: string | null;
-          storage_path?: string | null;
+          status?: string | null
+          storage_path?: string | null
           submitted_at?: string | null;
           submitted_by?: string | null;
           tender_id: string
-          updated_at?: string | null;
+          updated_at?: string | null
         }
         Update: {
-          affidavit_type?: string | null;
-          created_at?: string | null;
+          affidavit_type?: string | null
+          created_at?: string | null
           id?: string
           organization_id?: string
           prepared_at?: string | null;
           prepared_by?: string | null;
           signed_at?: string | null;
           signed_by?: string | null;
-          status?: string | null;
-          storage_path?: string | null;
+          status?: string | null
+          storage_path?: string | null
           submitted_at?: string | null;
           submitted_by?: string | null;
           tender_id?: string
-          updated_at?: string | null;
+          updated_at?: string | null
         }
         Relationships: [
           {
@@ -154,21 +154,21 @@ export type Database = {
       ai_cache: {
         Row: {
           cache_key: string | null;
-          created_at: string | null;
+          created_at: string | null
           id: string
           prompt_hash: string | null;
           response: Json | null;
         }
         Insert: {
           cache_key?: string | null;
-          created_at?: string | null;
+          created_at?: string | null
           id?: string
           prompt_hash?: string | null;
           response?: Json | null;
         }
         Update: {
           cache_key?: string | null;
-          created_at?: string | null;
+          created_at?: string | null
           id?: string
           prompt_hash?: string | null;
           response?: Json | null;
@@ -178,7 +178,7 @@ export type Database = {
       ai_recommendations: {
         Row: {
           completed: boolean | null;
-          created_at: string | null;
+          created_at: string | null
           dismissed: boolean | null;
           id: string
           message: string
@@ -188,7 +188,7 @@ export type Database = {
         }
         Insert: {
           completed?: boolean | null;
-          created_at?: string | null;
+          created_at?: string | null
           dismissed?: boolean | null;
           id?: string
           message: string
@@ -198,7 +198,7 @@ export type Database = {
         }
         Update: {
           completed?: boolean | null;
-          created_at?: string | null;
+          created_at?: string | null
           dismissed?: boolean | null;
           id?: string
           message?: string
@@ -257,7 +257,7 @@ export type Database = {
       audit_log: {
         Row: {
           action: string | null;
-          created_at: string | null;
+          created_at: string | null
           id: string
           new_data: Json | null;
           old_data: Json | null;
@@ -268,7 +268,7 @@ export type Database = {
         }
         Insert: {
           action?: string | null;
-          created_at?: string | null;
+          created_at?: string | null
           id?: string
           new_data?: Json | null;
           old_data?: Json | null;
@@ -279,7 +279,7 @@ export type Database = {
         }
         Update: {
           action?: string | null;
-          created_at?: string | null;
+          created_at?: string | null
           id?: string
           new_data?: Json | null;
           old_data?: Json | null;
@@ -293,7 +293,7 @@ export type Database = {
       audit_logs: {
         Row: {
           action: string | null;
-          created_at: string | null;
+          created_at: string | null
           description: string | null;
           entity_id: string | null;
           entity_type: string | null;
@@ -304,7 +304,7 @@ export type Database = {
         }
         Insert: {
           action?: string | null;
-          created_at?: string | null;
+          created_at?: string | null
           description?: string | null;
           entity_id?: string | null;
           entity_type?: string | null;
@@ -315,7 +315,7 @@ export type Database = {
         }
         Update: {
           action?: string | null;
-          created_at?: string | null;
+          created_at?: string | null
           description?: string | null;
           entity_id?: string | null;
           entity_type?: string | null;
@@ -329,40 +329,40 @@ export type Database = {
       automation_jobs: {
         Row: {
           completed_at: string | null;
-          created_at: string | null;
+          created_at: string | null
           id: string
           organization_id: string | null;
           payload: Json | null;
           rule_id: string | null;
           started_at: string | null;
-          status: string | null;
+          status: string | null
         }
         Insert: {
           completed_at?: string | null;
-          created_at?: string | null;
+          created_at?: string | null
           id?: string
           organization_id?: string | null;
           payload?: Json | null;
           rule_id?: string | null;
           started_at?: string | null;
-          status?: string | null;
+          status?: string | null
         }
         Update: {
           completed_at?: string | null;
-          created_at?: string | null;
+          created_at?: string | null
           id?: string
           organization_id?: string | null;
           payload?: Json | null;
           rule_id?: string | null;
           started_at?: string | null;
-          status?: string | null;
+          status?: string | null
         }
         Relationships: []
       }
       automation_rules: {
         Row: {
           action_type: string | null;
-          created_at: string | null;
+          created_at: string | null
           enabled: boolean | null;
           id: string
           organization_id: string | null;
@@ -371,7 +371,7 @@ export type Database = {
         }
         Insert: {
           action_type?: string | null;
-          created_at?: string | null;
+          created_at?: string | null
           enabled?: boolean | null;
           id?: string
           organization_id?: string | null;
@@ -380,7 +380,7 @@ export type Database = {
         }
         Update: {
           action_type?: string | null;
-          created_at?: string | null;
+          created_at?: string | null
           enabled?: boolean | null;
           id?: string
           organization_id?: string | null;
@@ -393,7 +393,7 @@ export type Database = {
         Row: {
           bank_name: string | null;
           company_id: string | null;
-          created_at: string | null;
+          created_at: string | null
           expected_date: string | null;
           expiry_date: string | null;
           id: string
@@ -404,14 +404,14 @@ export type Database = {
           request_date: string | null;
           request_metadata: Json
           requested_by: string | null;
-          status: string | null;
+          status: string | null
           tender_id: string | null;
-          updated_at: string | null;
+          updated_at: string | null
         }
         Insert: {
           bank_name?: string | null;
           company_id?: string | null;
-          created_at?: string | null;
+          created_at?: string | null
           expected_date?: string | null;
           expiry_date?: string | null;
           id?: string
@@ -422,14 +422,14 @@ export type Database = {
           request_date?: string | null;
           request_metadata?: Json
           requested_by?: string | null;
-          status?: string | null;
+          status?: string | null
           tender_id?: string | null;
-          updated_at?: string | null;
+          updated_at?: string | null
         }
         Update: {
           bank_name?: string | null;
           company_id?: string | null;
-          created_at?: string | null;
+          created_at?: string | null
           expected_date?: string | null;
           expiry_date?: string | null;
           id?: string
@@ -440,9 +440,9 @@ export type Database = {
           request_date?: string | null;
           request_metadata?: Json
           requested_by?: string | null;
-          status?: string | null;
+          status?: string | null
           tender_id?: string | null;
-          updated_at?: string | null;
+          updated_at?: string | null
         }
         Relationships: [
           {
@@ -685,7 +685,7 @@ export type Database = {
       compliance_matches: {
         Row: {
           confidence: number | null;
-          created_at: string | null;
+          created_at: string | null
           document_id: string | null;
           id: string
           notes: string | null;
@@ -694,11 +694,11 @@ export type Database = {
           requirement_type: string | null;
           status: string
           tender_id: string
-          updated_at: string | null;
+          updated_at: string | null
         }
         Insert: {
           confidence?: number | null;
-          created_at?: string | null;
+          created_at?: string | null
           document_id?: string | null;
           id?: string
           notes?: string | null;
@@ -707,11 +707,11 @@ export type Database = {
           requirement_type?: string | null;
           status?: string
           tender_id: string
-          updated_at?: string | null;
+          updated_at?: string | null
         }
         Update: {
           confidence?: number | null;
-          created_at?: string | null;
+          created_at?: string | null
           document_id?: string | null;
           id?: string
           notes?: string | null;
@@ -720,7 +720,7 @@ export type Database = {
           requirement_type?: string | null;
           status?: string
           tender_id?: string
-          updated_at?: string | null;
+          updated_at?: string | null
         }
         Relationships: [
           {
@@ -797,28 +797,28 @@ export type Database = {
       }
       dashboard_preferences: {
         Row: {
-          created_at: string | null;
+          created_at: string | null
           id: string
           layout: Json | null;
           organization_id: string | null;
           profile_id: string | null;
-          updated_at: string | null;
+          updated_at: string | null
         }
         Insert: {
-          created_at?: string | null;
+          created_at?: string | null
           id?: string
           layout?: Json | null;
           organization_id?: string | null;
           profile_id?: string | null;
-          updated_at?: string | null;
+          updated_at?: string | null
         }
         Update: {
-          created_at?: string | null;
+          created_at?: string | null
           id?: string
           layout?: Json | null;
           organization_id?: string | null;
           profile_id?: string | null;
-          updated_at?: string | null;
+          updated_at?: string | null
         }
         Relationships: [
           {
@@ -853,7 +853,7 @@ export type Database = {
       }
       document_templates: {
         Row: {
-          created_at: string | null;
+          created_at: string | null
           document_type: string | null;
           id: string
           organization_id: string | null;
@@ -862,7 +862,7 @@ export type Database = {
           version: number | null;
         }
         Insert: {
-          created_at?: string | null;
+          created_at?: string | null
           document_type?: string | null;
           id?: string
           organization_id?: string | null;
@@ -871,7 +871,7 @@ export type Database = {
           version?: number | null;
         }
         Update: {
-          created_at?: string | null;
+          created_at?: string | null
           document_type?: string | null;
           id?: string
           organization_id?: string | null;
@@ -910,7 +910,7 @@ export type Database = {
       }
       document_usage_history: {
         Row: {
-          created_at: string | null;
+          created_at: string | null
           document_id: string
           id: string
           organization_id: string
@@ -918,7 +918,7 @@ export type Database = {
           tender_id: string
         }
         Insert: {
-          created_at?: string | null;
+          created_at?: string | null
           document_id: string
           id?: string
           organization_id: string
@@ -926,7 +926,7 @@ export type Database = {
           tender_id: string
         }
         Update: {
-          created_at?: string | null;
+          created_at?: string | null
           document_id?: string
           id?: string
           organization_id?: string
@@ -1028,43 +1028,43 @@ export type Database = {
         Row: {
           approved: boolean | null;
           content_markdown: string | null;
-          created_at: string | null;
+          created_at: string | null
           created_by: string | null;
           document_type: string
           id: string
           organization_id: string
-          storage_path: string | null;
+          storage_path: string | null
           tender_id: string | null;
           title: string | null;
-          updated_at: string | null;
+          updated_at: string | null
           version: number | null;
         }
         Insert: {
           approved?: boolean | null;
           content_markdown?: string | null;
-          created_at?: string | null;
+          created_at?: string | null
           created_by?: string | null;
           document_type: string
           id?: string
           organization_id: string
-          storage_path?: string | null;
+          storage_path?: string | null
           tender_id?: string | null;
           title?: string | null;
-          updated_at?: string | null;
+          updated_at?: string | null
           version?: number | null;
         }
         Update: {
           approved?: boolean | null;
           content_markdown?: string | null;
-          created_at?: string | null;
+          created_at?: string | null
           created_by?: string | null;
           document_type?: string
           id?: string
           organization_id?: string
-          storage_path?: string | null;
+          storage_path?: string | null
           tender_id?: string | null;
           title?: string | null;
-          updated_at?: string | null;
+          updated_at?: string | null
           version?: number | null;
         }
         Relationships: [
@@ -1180,7 +1180,7 @@ export type Database = {
       }
       notification_queue: {
         Row: {
-          created_at: string | null;
+          created_at: string | null
           id: string
           is_sent: boolean | null;
           message: string | null;
@@ -1190,7 +1190,7 @@ export type Database = {
           title: string | null;
         }
         Insert: {
-          created_at?: string | null;
+          created_at?: string | null
           id?: string
           is_sent?: boolean | null;
           message?: string | null;
@@ -1200,7 +1200,7 @@ export type Database = {
           title?: string | null;
         }
         Update: {
-          created_at?: string | null;
+          created_at?: string | null
           id?: string
           is_sent?: boolean | null;
           message?: string | null;
@@ -1214,7 +1214,7 @@ export type Database = {
       notifications: {
         Row: {
           body: string | null;
-          created_at: string | null;
+          created_at: string | null
           id: string
           metadata: Json | null;
           organization_id: string | null;
@@ -1226,7 +1226,7 @@ export type Database = {
         }
         Insert: {
           body?: string | null;
-          created_at?: string | null;
+          created_at?: string | null
           id?: string
           metadata?: Json | null;
           organization_id?: string | null;
@@ -1238,7 +1238,7 @@ export type Database = {
         }
         Update: {
           body?: string | null;
-          created_at?: string | null;
+          created_at?: string | null
           id?: string
           metadata?: Json | null;
           organization_id?: string | null;
@@ -1379,7 +1379,7 @@ export type Database = {
           proposals_generated: number | null;
           tenders_analyzed: number | null;
           tenders_uploaded: number | null;
-          updated_at: string | null;
+          updated_at: string | null
         }
         Insert: {
           active_documents?: number | null;
@@ -1391,7 +1391,7 @@ export type Database = {
           proposals_generated?: number | null;
           tenders_analyzed?: number | null;
           tenders_uploaded?: number | null;
-          updated_at?: string | null;
+          updated_at?: string | null
         }
         Update: {
           active_documents?: number | null;
@@ -1403,7 +1403,7 @@ export type Database = {
           proposals_generated?: number | null;
           tenders_analyzed?: number | null;
           tenders_uploaded?: number | null;
-          updated_at?: string | null;
+          updated_at?: string | null
         }
         Relationships: [
           {
@@ -1436,7 +1436,7 @@ export type Database = {
           id: string
           organization_id: string
           readiness_score: number
-          readiness_status: string | null;
+          readiness_status: string | null
         }
         Insert: {
           assessed_at?: string | null;
@@ -1444,7 +1444,7 @@ export type Database = {
           id?: string
           organization_id: string
           readiness_score: number
-          readiness_status?: string | null;
+          readiness_status?: string | null
         }
         Update: {
           assessed_at?: string | null;
@@ -1452,7 +1452,7 @@ export type Database = {
           id?: string
           organization_id?: string
           readiness_score?: number
-          readiness_status?: string | null;
+          readiness_status?: string | null
         }
         Relationships: [
           {
@@ -1487,7 +1487,7 @@ export type Database = {
           readiness_average: number | null;
           total_documents: number | null;
           total_tenders: number | null;
-          updated_at: string | null;
+          updated_at: string | null
           won_tenders: number | null;
         }
         Insert: {
@@ -1498,7 +1498,7 @@ export type Database = {
           readiness_average?: number | null;
           total_documents?: number | null;
           total_tenders?: number | null;
-          updated_at?: string | null;
+          updated_at?: string | null
           won_tenders?: number | null;
         }
         Update: {
@@ -1509,7 +1509,7 @@ export type Database = {
           readiness_average?: number | null;
           total_documents?: number | null;
           total_tenders?: number | null;
-          updated_at?: string | null;
+          updated_at?: string | null
           won_tenders?: number | null;
         }
         Relationships: []
@@ -1519,7 +1519,7 @@ export type Database = {
           address: string | null;
           city: string | null;
           country: string | null;
-          created_at: string | null;
+          created_at: string | null
           currency: string | null;
           email: string | null;
           id: string
@@ -1533,20 +1533,20 @@ export type Database = {
           phone: string | null;
           primary_color: string | null;
           readiness_score: number | null;
-          readiness_status: string | null;
+          readiness_status: string | null
           secondary_color: string | null;
           slug: string
           state: string | null;
           status: Database["public"]["Enums"]["record_status"] | null;
           timezone: string | null;
-          updated_at: string | null;
+          updated_at: string | null
           website: string | null;
         }
         Insert: {
           address?: string | null;
           city?: string | null;
           country?: string | null;
-          created_at?: string | null;
+          created_at?: string | null
           currency?: string | null;
           email?: string | null;
           id?: string
@@ -1560,20 +1560,20 @@ export type Database = {
           phone?: string | null;
           primary_color?: string | null;
           readiness_score?: number | null;
-          readiness_status?: string | null;
+          readiness_status?: string | null
           secondary_color?: string | null;
           slug: string
           state?: string | null;
           status?: Database["public"]["Enums"]["record_status"] | null;
           timezone?: string | null;
-          updated_at?: string | null;
+          updated_at?: string | null
           website?: string | null;
         }
         Update: {
           address?: string | null;
           city?: string | null;
           country?: string | null;
-          created_at?: string | null;
+          created_at?: string | null
           currency?: string | null;
           email?: string | null;
           id?: string
@@ -1587,20 +1587,20 @@ export type Database = {
           phone?: string | null;
           primary_color?: string | null;
           readiness_score?: number | null;
-          readiness_status?: string | null;
+          readiness_status?: string | null
           secondary_color?: string | null;
           slug?: string
           state?: string | null;
           status?: Database["public"]["Enums"]["record_status"] | null;
           timezone?: string | null;
-          updated_at?: string | null;
+          updated_at?: string | null
           website?: string | null;
         }
         Relationships: []
       }
       permissions: {
         Row: {
-          created_at: string | null;
+          created_at: string | null
           description: string | null;
           id: string
           module: string | null;
@@ -1608,7 +1608,7 @@ export type Database = {
           permission_key: string
         }
         Insert: {
-          created_at?: string | null;
+          created_at?: string | null
           description?: string | null;
           id?: string
           module?: string | null;
@@ -1616,7 +1616,7 @@ export type Database = {
           permission_key: string
         }
         Update: {
-          created_at?: string | null;
+          created_at?: string | null
           description?: string | null;
           id?: string
           module?: string | null;
@@ -1627,7 +1627,7 @@ export type Database = {
       }
       procurement_calendar: {
         Row: {
-          created_at: string | null;
+          created_at: string | null
           event_date: string | null;
           event_type: string | null;
           id: string
@@ -1636,7 +1636,7 @@ export type Database = {
           title: string | null;
         }
         Insert: {
-          created_at?: string | null;
+          created_at?: string | null
           event_date?: string | null;
           event_type?: string | null;
           id?: string
@@ -1645,7 +1645,7 @@ export type Database = {
           title?: string | null;
         }
         Update: {
-          created_at?: string | null;
+          created_at?: string | null
           event_date?: string | null;
           event_type?: string | null;
           id?: string
@@ -1657,7 +1657,7 @@ export type Database = {
       }
       procurement_events: {
         Row: {
-          created_at: string | null;
+          created_at: string | null
           created_by: string | null;
           description: string | null;
           event_date: string | null;
@@ -1669,7 +1669,7 @@ export type Database = {
           title: string | null;
         }
         Insert: {
-          created_at?: string | null;
+          created_at?: string | null
           created_by?: string | null;
           description?: string | null;
           event_date?: string | null;
@@ -1681,7 +1681,7 @@ export type Database = {
           title?: string | null;
         }
         Update: {
-          created_at?: string | null;
+          created_at?: string | null
           created_by?: string | null;
           description?: string | null;
           event_date?: string | null;
@@ -1721,7 +1721,7 @@ export type Database = {
           category: string | null;
           confidence: number | null;
           content: string | null;
-          created_at: string | null;
+          created_at: string | null
           id: string
           metadata: Json | null;
           organization_id: string | null;
@@ -1732,7 +1732,7 @@ export type Database = {
           category?: string | null;
           confidence?: number | null;
           content?: string | null;
-          created_at?: string | null;
+          created_at?: string | null
           id?: string
           metadata?: Json | null;
           organization_id?: string | null;
@@ -1743,7 +1743,7 @@ export type Database = {
           category?: string | null;
           confidence?: number | null;
           content?: string | null;
-          created_at?: string | null;
+          created_at?: string | null
           id?: string
           metadata?: Json | null;
           organization_id?: string | null;
@@ -1754,7 +1754,7 @@ export type Database = {
       }
       procurement_notifications: {
         Row: {
-          created_at: string | null;
+          created_at: string | null
           id: string
           is_read: boolean | null;
           message: string | null;
@@ -1765,7 +1765,7 @@ export type Database = {
           title: string | null;
         }
         Insert: {
-          created_at?: string | null;
+          created_at?: string | null
           id?: string
           is_read?: boolean | null;
           message?: string | null;
@@ -1776,7 +1776,7 @@ export type Database = {
           title?: string | null;
         }
         Update: {
-          created_at?: string | null;
+          created_at?: string | null
           id?: string
           is_read?: boolean | null;
           message?: string | null;
@@ -1821,13 +1821,13 @@ export type Database = {
         Row: {
           assigned_to: string | null;
           completed_at: string | null;
-          created_at: string | null;
+          created_at: string | null
           created_by: string | null;
           due_date: string | null;
           id: string
           organization_id: string | null;
           priority: string | null;
-          status: string | null;
+          status: string | null
           task: string | null;
           tender_id: string | null;
           updated_at: string;
@@ -1835,13 +1835,13 @@ export type Database = {
         Insert: {
           assigned_to?: string | null;
           completed_at?: string | null;
-          created_at?: string | null;
+          created_at?: string | null
           created_by?: string | null;
           due_date?: string | null;
           id?: string
           organization_id?: string | null;
           priority?: string | null;
-          status?: string | null;
+          status?: string | null
           task?: string | null;
           tender_id?: string | null;
           updated_at?: string;
@@ -1849,13 +1849,13 @@ export type Database = {
         Update: {
           assigned_to?: string | null;
           completed_at?: string | null;
-          created_at?: string | null;
+          created_at?: string | null
           created_by?: string | null;
           due_date?: string | null;
           id?: string
           organization_id?: string | null;
           priority?: string | null;
-          status?: string | null;
+          status?: string | null
           task?: string | null;
           tender_id?: string | null;
           updated_at?: string;
@@ -1867,7 +1867,7 @@ export type Database = {
           active: boolean | null;
           category: string | null;
           color: string | null;
-          created_at: string | null;
+          created_at: string | null
           display_order: number | null;
           icon: string | null;
           id: string
@@ -1878,7 +1878,7 @@ export type Database = {
           active?: boolean | null;
           category?: string | null;
           color?: string | null;
-          created_at?: string | null;
+          created_at?: string | null
           display_order?: number | null;
           icon?: string | null;
           id?: string
@@ -1889,7 +1889,7 @@ export type Database = {
           active?: boolean | null;
           category?: string | null;
           color?: string | null;
-          created_at?: string | null;
+          created_at?: string | null
           display_order?: number | null;
           icon?: string | null;
           id?: string
@@ -1902,7 +1902,7 @@ export type Database = {
         Row: {
           auth_user_id: string
           avatar_url: string | null;
-          created_at: string | null;
+          created_at: string | null
           default_organization_id: string | null;
           display_name: string | null;
           first_name: string | null;
@@ -1910,12 +1910,12 @@ export type Database = {
           last_name: string | null;
           phone: string | null;
           status: Database["public"]["Enums"]["record_status"] | null;
-          updated_at: string | null;
+          updated_at: string | null
         }
         Insert: {
           auth_user_id: string
           avatar_url?: string | null;
-          created_at?: string | null;
+          created_at?: string | null
           default_organization_id?: string | null;
           display_name?: string | null;
           first_name?: string | null;
@@ -1923,12 +1923,12 @@ export type Database = {
           last_name?: string | null;
           phone?: string | null;
           status?: Database["public"]["Enums"]["record_status"] | null;
-          updated_at?: string | null;
+          updated_at?: string | null
         }
         Update: {
           auth_user_id?: string
           avatar_url?: string | null;
-          created_at?: string | null;
+          created_at?: string | null
           default_organization_id?: string | null;
           display_name?: string | null;
           first_name?: string | null;
@@ -1936,41 +1936,41 @@ export type Database = {
           last_name?: string | null;
           phone?: string | null;
           status?: Database["public"]["Enums"]["record_status"] | null;
-          updated_at?: string | null;
+          updated_at?: string | null
         }
         Relationships: []
       }
       proposal_templates: {
         Row: {
-          created_at: string | null;
+          created_at: string | null
           created_by: string | null;
           id: string
           is_default: boolean | null;
           organization_id: string | null;
           proposal_type: string | null;
-          storage_path: string | null;
+          storage_path: string | null
           template_name: string
           version: number | null;
         }
         Insert: {
-          created_at?: string | null;
+          created_at?: string | null
           created_by?: string | null;
           id?: string
           is_default?: boolean | null;
           organization_id?: string | null;
           proposal_type?: string | null;
-          storage_path?: string | null;
+          storage_path?: string | null
           template_name: string
           version?: number | null;
         }
         Update: {
-          created_at?: string | null;
+          created_at?: string | null
           created_by?: string | null;
           id?: string
           is_default?: boolean | null;
           organization_id?: string | null;
           proposal_type?: string | null;
-          storage_path?: string | null;
+          storage_path?: string | null
           template_name?: string
           version?: number | null;
         }
@@ -2007,29 +2007,29 @@ export type Database = {
       }
       proposal_versions: {
         Row: {
-          created_at: string | null;
+          created_at: string | null
           generated_by: string | null;
           id: string
           organization_id: string | null;
-          storage_path: string | null;
+          storage_path: string | null
           tender_id: string | null;
           version_number: number | null;
         }
         Insert: {
-          created_at?: string | null;
+          created_at?: string | null
           generated_by?: string | null;
           id?: string
           organization_id?: string | null;
-          storage_path?: string | null;
+          storage_path?: string | null
           tender_id?: string | null;
           version_number?: number | null;
         }
         Update: {
-          created_at?: string | null;
+          created_at?: string | null
           generated_by?: string | null;
           id?: string
           organization_id?: string | null;
-          storage_path?: string | null;
+          storage_path?: string | null
           tender_id?: string | null;
           version_number?: number | null;
         }
@@ -2087,7 +2087,7 @@ export type Database = {
       }
       readiness_history: {
         Row: {
-          created_at: string | null;
+          created_at: string | null
           expired: number | null;
           id: string
           matched: number | null;
@@ -2097,7 +2097,7 @@ export type Database = {
           tender_id: string | null;
         }
         Insert: {
-          created_at?: string | null;
+          created_at?: string | null
           expired?: number | null;
           id?: string
           matched?: number | null;
@@ -2107,7 +2107,7 @@ export type Database = {
           tender_id?: string | null;
         }
         Update: {
-          created_at?: string | null;
+          created_at?: string | null
           expired?: number | null;
           id?: string
           matched?: number | null;
@@ -2150,34 +2150,34 @@ export type Database = {
       }
       roles: {
         Row: {
-          created_at: string | null;
+          created_at: string | null
           description: string | null;
           id: string
           is_system_role: boolean | null;
           name: string
           organization_id: string | null;
           status: Database["public"]["Enums"]["record_status"] | null;
-          updated_at: string | null;
+          updated_at: string | null
         }
         Insert: {
-          created_at?: string | null;
+          created_at?: string | null
           description?: string | null;
           id?: string
           is_system_role?: boolean | null;
           name: string
           organization_id?: string | null;
           status?: Database["public"]["Enums"]["record_status"] | null;
-          updated_at?: string | null;
+          updated_at?: string | null
         }
         Update: {
-          created_at?: string | null;
+          created_at?: string | null
           description?: string | null;
           id?: string
           is_system_role?: boolean | null;
           name?: string
           organization_id?: string | null;
           status?: Database["public"]["Enums"]["record_status"] | null;
-          updated_at?: string | null;
+          updated_at?: string | null
         }
         Relationships: [
           {
@@ -2205,7 +2205,7 @@ export type Database = {
       }
       tender_decisions: {
         Row: {
-          created_at: string | null;
+          created_at: string | null
           decision: string | null;
           id: string
           organization_id: string | null;
@@ -2213,7 +2213,7 @@ export type Database = {
           tender_id: string | null;
         }
         Insert: {
-          created_at?: string | null;
+          created_at?: string | null
           decision?: string | null;
           id?: string
           organization_id?: string | null;
@@ -2221,7 +2221,7 @@ export type Database = {
           tender_id?: string | null;
         }
         Update: {
-          created_at?: string | null;
+          created_at?: string | null
           decision?: string | null;
           id?: string
           organization_id?: string | null;
@@ -2266,7 +2266,7 @@ export type Database = {
       tender_files: {
         Row: {
           analysis_json: Json | null;
-          created_at: string | null;
+          created_at: string | null
           extracted_text: string | null;
           file_name: string
           file_size: number | null;
@@ -2277,12 +2277,12 @@ export type Database = {
           sha256_hash: string | null;
           storage_path: string
           tender_id: string
-          updated_at: string | null;
+          updated_at: string | null
           uploaded_by: string | null;
         }
         Insert: {
           analysis_json?: Json | null;
-          created_at?: string | null;
+          created_at?: string | null
           extracted_text?: string | null;
           file_name: string
           file_size?: number | null;
@@ -2293,12 +2293,12 @@ export type Database = {
           sha256_hash?: string | null;
           storage_path: string
           tender_id: string
-          updated_at?: string | null;
+          updated_at?: string | null
           uploaded_by?: string | null;
         }
         Update: {
           analysis_json?: Json | null;
-          created_at?: string | null;
+          created_at?: string | null
           extracted_text?: string | null;
           file_name?: string
           file_size?: number | null;
@@ -2309,7 +2309,7 @@ export type Database = {
           sha256_hash?: string | null;
           storage_path?: string
           tender_id?: string
-          updated_at?: string | null;
+          updated_at?: string | null
           uploaded_by?: string | null;
         }
         Relationships: [
@@ -2367,7 +2367,7 @@ export type Database = {
       tender_outcomes: {
         Row: {
           contract_value: number | null;
-          created_at: string | null;
+          created_at: string | null
           entered_by: string | null;
           id: string
           lessons_learned: string | null;
@@ -2375,12 +2375,12 @@ export type Database = {
           outcome: string
           reason_for_loss: string | null;
           tender_id: string
-          updated_at: string | null;
+          updated_at: string | null
           winning_company: string | null;
         }
         Insert: {
           contract_value?: number | null;
-          created_at?: string | null;
+          created_at?: string | null
           entered_by?: string | null;
           id?: string
           lessons_learned?: string | null;
@@ -2388,12 +2388,12 @@ export type Database = {
           outcome: string
           reason_for_loss?: string | null;
           tender_id: string
-          updated_at?: string | null;
+          updated_at?: string | null
           winning_company?: string | null;
         }
         Update: {
           contract_value?: number | null;
-          created_at?: string | null;
+          created_at?: string | null
           entered_by?: string | null;
           id?: string
           lessons_learned?: string | null;
@@ -2401,7 +2401,7 @@ export type Database = {
           outcome?: string
           reason_for_loss?: string | null;
           tender_id?: string
-          updated_at?: string | null;
+          updated_at?: string | null
           winning_company?: string | null;
         }
         Relationships: [
@@ -2453,7 +2453,7 @@ export type Database = {
         Row: {
           category: string
           confidence_score: number | null;
-          created_at: string | null;
+          created_at: string | null
           display_order: number | null;
           explanation: string | null;
           id: string
@@ -2464,12 +2464,12 @@ export type Database = {
           source: Database["public"]["Enums"]["requirement_source"] | null;
           status: Database["public"]["Enums"]["requirement_status"] | null;
           tender_id: string
-          updated_at: string | null;
+          updated_at: string | null
         }
         Insert: {
           category: string
           confidence_score?: number | null;
-          created_at?: string | null;
+          created_at?: string | null
           display_order?: number | null;
           explanation?: string | null;
           id?: string
@@ -2480,12 +2480,12 @@ export type Database = {
           source?: Database["public"]["Enums"]["requirement_source"] | null;
           status?: Database["public"]["Enums"]["requirement_status"] | null;
           tender_id: string
-          updated_at?: string | null;
+          updated_at?: string | null
         }
         Update: {
           category?: string
           confidence_score?: number | null;
-          created_at?: string | null;
+          created_at?: string | null
           display_order?: number | null;
           explanation?: string | null;
           id?: string
@@ -2496,7 +2496,7 @@ export type Database = {
           source?: Database["public"]["Enums"]["requirement_source"] | null;
           status?: Database["public"]["Enums"]["requirement_status"] | null;
           tender_id?: string
-          updated_at?: string | null;
+          updated_at?: string | null
         }
         Relationships: [
           {
@@ -2573,21 +2573,21 @@ export type Database = {
       }
       tender_similarity: {
         Row: {
-          created_at: string | null;
+          created_at: string | null
           id: string
           similar_tender_id: string
           similarity_score: number | null;
           tender_id: string
         }
         Insert: {
-          created_at?: string | null;
+          created_at?: string | null
           id?: string
           similar_tender_id: string
           similarity_score?: number | null;
           tender_id: string
         }
         Update: {
-          created_at?: string | null;
+          created_at?: string | null
           id?: string
           similar_tender_id?: string
           similarity_score?: number | null;
@@ -2599,11 +2599,11 @@ export type Database = {
         Row: {
           analysis_error: string | null;
           analysis_json: Json | null;
-          analysis_status: string | null;
+          analysis_status: string | null
           analyzed_at: string | null;
           company_id: string
           compliance_percentage: number | null;
-          created_at: string | null;
+          created_at: string | null
           created_by: string | null;
           id: string
           industry: string | null;
@@ -2623,16 +2623,16 @@ export type Database = {
           submission_deadline: string | null;
           tender_type: string | null;
           title: string
-          updated_at: string | null;
+          updated_at: string | null
         }
         Insert: {
           analysis_error?: string | null;
           analysis_json?: Json | null;
-          analysis_status?: string | null;
+          analysis_status?: string | null
           analyzed_at?: string | null;
           company_id: string
           compliance_percentage?: number | null;
-          created_at?: string | null;
+          created_at?: string | null
           created_by?: string | null;
           id?: string
           industry?: string | null;
@@ -2652,16 +2652,16 @@ export type Database = {
           submission_deadline?: string | null;
           tender_type?: string | null;
           title: string
-          updated_at?: string | null;
+          updated_at?: string | null
         }
         Update: {
           analysis_error?: string | null;
           analysis_json?: Json | null;
-          analysis_status?: string | null;
+          analysis_status?: string | null
           analyzed_at?: string | null;
           company_id?: string
           compliance_percentage?: number | null;
-          created_at?: string | null;
+          created_at?: string | null
           created_by?: string | null;
           id?: string
           industry?: string | null;
@@ -2681,7 +2681,7 @@ export type Database = {
           submission_deadline?: string | null;
           tender_type?: string | null;
           title?: string
-          updated_at?: string | null;
+          updated_at?: string | null
         }
         Relationships: [
           {
@@ -2724,7 +2724,7 @@ export type Database = {
       workspace_activity: {
         Row: {
           activity: string | null;
-          created_at: string | null;
+          created_at: string | null
           entity_id: string | null;
           entity_type: string | null;
           id: string
@@ -2733,7 +2733,7 @@ export type Database = {
         }
         Insert: {
           activity?: string | null;
-          created_at?: string | null;
+          created_at?: string | null
           entity_id?: string | null;
           entity_type?: string | null;
           id?: string
@@ -2742,7 +2742,7 @@ export type Database = {
         }
         Update: {
           activity?: string | null;
-          created_at?: string | null;
+          created_at?: string | null
           entity_id?: string | null;
           entity_type?: string | null;
           id?: string
@@ -2775,33 +2775,33 @@ export type Database = {
       }
       workspace_settings: {
         Row: {
-          created_at: string | null;
+          created_at: string | null
           default_company: boolean | null;
           organization_id: string
           show_ai_brief: boolean | null;
           show_procurement_tip: boolean | null;
           theme: string | null;
-          updated_at: string | null;
+          updated_at: string | null
           workspace_name: string | null;
         }
         Insert: {
-          created_at?: string | null;
+          created_at?: string | null
           default_company?: boolean | null;
           organization_id: string
           show_ai_brief?: boolean | null;
           show_procurement_tip?: boolean | null;
           theme?: string | null;
-          updated_at?: string | null;
+          updated_at?: string | null
           workspace_name?: string | null;
         }
         Update: {
-          created_at?: string | null;
+          created_at?: string | null
           default_company?: boolean | null;
           organization_id?: string
           show_ai_brief?: boolean | null;
           show_procurement_tip?: boolean | null;
           theme?: string | null;
-          updated_at?: string | null;
+          updated_at?: string | null
           workspace_name?: string | null;
         }
         Relationships: [
@@ -3209,25 +3209,25 @@ export type Database = {
       }
       tender_summary: {
         Row: {
-          analysis_status: string | null;
+          analysis_status: string | null
           analyzed_at: string | null;
-          created_at: string | null;
+          created_at: string | null
           id: string | null;
           organization_id: string | null;
           title: string | null;
         }
         Insert: {
-          analysis_status?: string | null;
+          analysis_status?: string | null
           analyzed_at?: string | null;
-          created_at?: string | null;
+          created_at?: string | null
           id?: string | null;
           organization_id?: string | null;
           title?: string | null;
         }
         Update: {
-          analysis_status?: string | null;
+          analysis_status?: string | null
           analyzed_at?: string | null;
-          created_at?: string | null;
+          created_at?: string | null
           id?: string | null;
           organization_id?: string | null;
           title?: string | null;
@@ -3460,9 +3460,9 @@ export type Database = {
       }
       vw_tender_dashboard: {
         Row: {
-          analysis_status: string | null;
+          analysis_status: string | null
           compliance_percentage: number | null;
-          created_at: string | null;
+          created_at: string | null
           id: string | null;
           lot_number: string | null;
           organization_id: string | null;
@@ -3475,9 +3475,9 @@ export type Database = {
           title: string | null;
         }
         Insert: {
-          analysis_status?: string | null;
+          analysis_status?: string | null
           compliance_percentage?: number | null;
-          created_at?: string | null;
+          created_at?: string | null
           id?: string | null;
           lot_number?: string | null;
           organization_id?: string | null;
@@ -3490,9 +3490,9 @@ export type Database = {
           title?: string | null;
         }
         Update: {
-          analysis_status?: string | null;
+          analysis_status?: string | null
           compliance_percentage?: number | null;
-          created_at?: string | null;
+          created_at?: string | null
           id?: string | null;
           lot_number?: string | null;
           organization_id?: string | null;
