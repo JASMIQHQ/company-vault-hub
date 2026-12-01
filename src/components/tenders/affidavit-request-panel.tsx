@@ -112,7 +112,9 @@ export function AffidavitRequestPanel({
 
         if (!readError && current?.status === status && current.storage_path === storagePath) {
           await requestsQuery.refetch();
-          toast.success(status === "prepared" ? "Prepared affidavit saved." : "Signed affidavit saved.");
+          toast.success(
+            status === "prepared" ? "Prepared affidavit saved." : "Signed affidavit saved.",
+          );
           return;
         }
 
@@ -122,7 +124,9 @@ export function AffidavitRequestPanel({
         throw attachError;
       }
 
-      toast.success(status === "prepared" ? "Prepared affidavit saved." : "Signed affidavit saved.");
+      toast.success(
+            status === "prepared" ? "Prepared affidavit saved." : "Signed affidavit saved.",
+          );
     } catch (error) {
       toast.error(error instanceof Error ? error.message : "Could not upload affidavit PDF.");
     } finally {
@@ -192,7 +196,10 @@ export function AffidavitRequestPanel({
         </Badge>
       </div>
 
-      <form onSubmit={handleCreate} className="flex flex-col gap-3 border-b border-border/50 bg-muted/10 p-5 sm:flex-row sm:items-center sm:p-6">
+      <form
+        onSubmit={handleCreate}
+        className="flex flex-col gap-3 border-b border-border/50 bg-muted/10 p-5 sm:flex-row sm:items-center sm:p-6"
+      >
         <select
           className="h-10 min-w-0 flex-1 rounded-xl border border-input bg-background px-3 text-sm"
           value={affidavitType}
@@ -200,7 +207,9 @@ export function AffidavitRequestPanel({
           aria-label="Affidavit type"
         >
           {AFFIDAVIT_TYPES.map((value) => (
-            <option key={value} value={value}>{value}</option>
+            <option key={value} value={value}>
+              {value}
+            </option>
           ))}
         </select>
         <Button type="submit" size="sm" className="rounded-xl" disabled={createRequest.isPending}>
@@ -225,7 +234,9 @@ export function AffidavitRequestPanel({
         <div className="p-8 text-center">
           <FileCheck2 className="mx-auto size-7 text-muted-foreground" />
           <p className="mt-3 text-sm font-medium">No affidavit requests yet.</p>
-          <p className="mt-1 text-sm text-muted-foreground">Create the first request for this tender.</p>
+          <p className="mt-1 text-sm text-muted-foreground">
+            Create the first request for this tender.
+          </p>
         </div>
       ) : (
         <div className="divide-y divide-border/50">
@@ -241,11 +252,19 @@ export function AffidavitRequestPanel({
                       Created {formatDate(request.created_at)}
                     </p>
                   </div>
-                  <Badge variant="outline" className="rounded-full capitalize">{statusLabel(status)}</Badge>
+                  <Badge variant="outline" className="rounded-full capitalize">
+                    {statusLabel(status)}
+                  </Badge>
                 </div>
                 <div className="flex flex-wrap items-center gap-2">
                   {request.storage_path ? (
-                    <Button type="button" size="sm" variant="outline" className="rounded-xl" onClick={() => void openLatestFile(request)}>
+                    <Button
+                      type="button"
+                      size="sm"
+                      variant="outline"
+                      className="rounded-xl"
+                      onClick={() => void openLatestFile(request)}
+                    >
                       <FileCheck2 className="mr-2 size-4" />
                       View latest PDF
                     </Button>
@@ -297,7 +316,9 @@ export function AffidavitRequestPanel({
                   ) : null}
 
                   {status === "submitted" ? (
-                    <Badge variant="secondary" className="rounded-full">Submission recorded</Badge>
+                    <Badge variant="secondary" className="rounded-full">
+                      Submission recorded
+                    </Badge>
                   ) : null}
                 </div>
                 <div className="grid gap-1 text-xs text-muted-foreground sm:grid-cols-3">
