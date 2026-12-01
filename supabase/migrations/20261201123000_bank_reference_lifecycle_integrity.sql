@@ -89,20 +89,14 @@ begin
     new.received_date := current_date;
   end if;
 
-  if tg_op = 'UPDATE' and old.status is distinct from new.status then
+  if tg_op = 'UPDATE' and coalesce(old.status, 'pending') is distinct from new.status then
     if not (
-      (old.status = 'draft' and new.status in ('requested', 'cancelled'))
-      or (old.status = 'pending' and new.status in ('requested', 'processing', 'received', 'cancelled'))
-      or (old.status = 'requested' and new.status in ('processing', 'received', 'cancelled'))
-      or (old.status = 'processing' and new.status in ('received', 'cancelled'))
-      or (
-        old.status = 'received'
-        and new.status = 'expired'
-        and new.expiry_date is not null
-        and new.expiry_date < current_date
-      )
+      (coalesce(old.status, 'pending') = 'draft' and new.status in ('requested', 'cancelled'))
+      or (coalesce(old.status, 'pending') = 'pending' and new.status in ('requested', 'processing', 'received', 'cancelled'))
+      or (coalesce(old.status, 'pending') = 'requested' and new.status in ('processing', 'received', 'cancelled'))
+      or (coalesce(old.status, 'pending') = 'processing' and new.status in ('received', 'cancelled'))
     ) then
-      raise exception 'invalid bank reference status transition: % -> %', old.status, new.status
+      raise exception 'invalid bank reference status transition: % -> %', coalesce(old.status, 'pending'), new.status
         using errcode = '22023';
     end if;
   end if;
@@ -118,13 +112,13 @@ begin
       case when new.is_template then 'Reusable bank reference template created'
            else 'Bank reference request created with status ' || new.status end
     );
-  elsif old.status is distinct from new.status then
+  elsif coalesce(old.status, 'pending') is distinct from new.status then
     insert into public.activity_log (
       organization_id, profile_id, activity_type, entity_type, entity_id, title, description
     ) values (
       new.organization_id, v_profile_id, 'bank_reference.status_changed',
       'bank_reference_request', new.id, 'Bank reference status updated',
-      old.status || ' → ' || new.status
+      coalesce(old.status, 'pending') || ' → ' || new.status
     );
   end if;
 
