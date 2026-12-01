@@ -20,9 +20,7 @@ describe("date-only deadline handling", () => {
 
 describe("AI credit exhaustion guard", () => {
   test("recognizes the provider credit exhaustion message", () => {
-    expect(
-      isAiCreditsExhausted("AI credits exhausted. Please top up the workspace."),
-    ).toBe(true);
+    expect(isAiCreditsExhausted("AI credits exhausted. Please top up the workspace.")).toBe(true);
   });
 
   test("does not block retry for unrelated analysis errors", () => {
