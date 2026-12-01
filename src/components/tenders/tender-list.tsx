@@ -12,13 +12,21 @@ import { RequirementStatusBadge } from "@/components/tenders/requirement-status-
 import { TenderBidStructure } from "@/components/tenders/tender-bid-structure";
 import { StatusBadge } from "@/components/vault/status-badge";
 import { createTenderSignedUrl, useAnalyzeTender, useTenderRequirements } from "@/hooks/use-tenders";
-import type { TenderListItem } from "@/lib/tenders";
+import { isAiCreditsExhausted, type TenderListItem } from "@/lib/tenders";
 import { formatDate } from "@/lib/vault";
 import type { Session } from "@supabase/supabase-js";
 
 function deadlineState(value: string | null) {
   if (!value) return null;
-  const diffDays = Math.ceil((new Date(value).getTime() - Date.now()) / 86400000);
+  const dateOnly = /^\\d{4}-\\d{2}-\\d{2}$/.test(value);
+  const due = new Date(dateOnly ? `${value}T00:00:00` : value);
+  if (Number.isNaN(due.getTime())) return null;
+  const now = Date.now();
+  const current = new Date(now);
+  const today = new Date(current.getFullYear(), current.getMonth(), current.getDate());
+  const diffDays = dateOnly
+    ? Math.round((due.getTime() - today.getTime()) / 86400000)
+    : Math.ceil((due.getTime() - now) / 86400000);
   if (diffDays < 0) return { label: "Overdue", className: "text-destructive" };
   if (diffDays <= 30) return { label: "Critical", className: "text-warning" };
   if (diffDays <= 60) return { label: "Upcoming", className: "text-warning" };
@@ -45,19 +53,87 @@ function AnalyzeButton({ tender, onAnalyze }: { tender: TenderListItem; onAnalyz
   const analyze = useAnalyzeTender();
   const status = tender.analysis_status ?? "pending";
   const processing = status === "processing" || analyze.isPending;
-  const label = processing ? "Analyzing..." : status === "analyzed" || status === "requires_review" ? "Re-analyze" : "Analyze";
-  return <Button variant="outline" size="sm" className="rounded-lg" disabled={processing} onClick={async () => { try { await analyze.mutateAsync(tender.id); toast.success("Analysis started"); } catch (error) { toast.error(error instanceof Error ? error.message : "Analysis failed"); } await onAnalyze(tender.id); }}>{processing ? <Loader2 className="size-4 animate-spin" /> : <Sparkles className="size-4" />}<span className="ml-1.5">{label}</span></Button>;
+  const creditsExhausted = isAiCreditsExhausted(tender.analysis_error);
+  const label = processing
+    ? "Analyzing..."
+    : creditsExhausted
+      ? "AI credits required"
+      : status === "failed"
+        ? "Retry analysis"
+        : status === "analyzed" || status === "requires_review"
+          ? "Re-analyze"
+          : "Analyze";
+  return (
+    <Button
+      variant="outline"
+      size="sm"
+      className="rounded-lg"
+      disabled={processing || creditsExhausted}
+      title={
+        creditsExhausted
+          ? "AI credits are exhausted. Retry is paused to avoid unexpected paid usage."
+          : undefined
+      }
+      onClick={async () => {
+        try {
+          await analyze.mutateAsync(tender.id);
+          toast.success("Analysis started");
+        } catch (error) {
+          toast.error(error instanceof Error ? error.message : "Analysis failed");
+        }
+        await onAnalyze(tender.id);
+      }}
+    >
+      {processing ? <Loader2 className="size-4 animate-spin" /> : <Sparkles className="size-4" />}
+      <span className="ml-1.5">{label}</span>
+    </Button>
+  );
 }
 
 function RequirementChecklist({ session, tender }: { session: Session | null; tender: TenderListItem }) {
   const requirements = useTenderRequirements(session, tender.id);
-  if (tender.analysis_status === "failed") return <div className="space-y-2"><p className="text-sm font-medium text-destructive">Analysis failed.</p>{tender.analysis_error ? <p className="text-sm text-muted-foreground">{tender.analysis_error}</p> : null}</div>;
+  if (tender.analysis_status === "failed") {
+    const creditsExhausted = isAiCreditsExhausted(tender.analysis_error);
+    return (
+      <div className="space-y-2">
+        <p className="text-sm font-medium text-destructive">Analysis failed.</p>
+        {tender.analysis_error ? (
+          <p className="text-sm text-muted-foreground">{tender.analysis_error}</p>
+        ) : (
+          <p className="text-sm text-muted-foreground">No diagnostic details were saved.</p>
+        )}
+        {creditsExhausted ? (
+          <p className="text-xs text-warning">
+            Retry is paused to avoid unexpected paid AI usage. No automatic retry has been made.
+          </p>
+        ) : null}
+      </div>
+    );
+  }
   if (requirements.isPending) return <Skeleton className="h-16 w-full rounded-xl" />;
   if (requirements.error) return <p className="text-sm text-muted-foreground">{(requirements.error as Error).message}</p>;
   if ((requirements.data ?? []).length === 0) return <p className="text-sm text-muted-foreground">No requirements extracted.</p>;
   const rows = requirements.data!;
-  const counts = { matched: rows.filter((row) => Boolean(row.matched_document_id)).length, missing: rows.filter((row) => !row.matched_document_id).length, review: rows.filter((row) => row.status === "requires_review").length };
-  return <div className="space-y-3"><div className="flex flex-wrap gap-2 text-xs"><span className="rounded-full border border-success/25 bg-success-soft px-2.5 py-0.5 font-medium text-success">{counts.matched} Evidence linked</span><span className="rounded-full border border-border/60 bg-muted/40 px-2.5 py-0.5 font-medium text-muted-foreground">{counts.missing} No evidence linked</span>{counts.review ? <span className="rounded-full border border-warning/25 bg-warning-soft px-2.5 py-0.5 font-medium text-warning">{counts.review} Requires review</span> : null}</div><p className="text-xs text-muted-foreground">AI assists. This list reflects stored analysis only; it does not create recommendations.</p><ul className="space-y-3">{rows.map((requirement) => <li key={requirement.id} className="rounded-xl border border-border/60 bg-background/40 p-3"><div className="flex flex-wrap items-center gap-2"><RequirementStatusBadge status={requirement.status} /><CategoryBadge category={requirement.category} />{requirement.requirement_name ? <span className="text-sm font-medium">{requirement.requirement_name}</span> : null}</div><p className="mt-1.5 text-sm text-muted-foreground">{requirement.requirement_text}</p>{requirement.explanation ? <p className="mt-1 text-xs text-muted-foreground">{requirement.explanation}</p> : null}{typeof requirement.confidence_score === "number" ? <p className="mt-1 text-xs text-muted-foreground">Stored confidence: {Math.round(requirement.confidence_score * 100)}%</p> : null}</li>)}</ul></div>;
+  const counts = {
+    matched: rows.filter((row) => row.status === "matched").length,
+    review: rows.filter((row) => row.status === "manual_review" || row.status === "pending").length,
+    missing: rows.filter((row) => row.status === "missing").length,
+    expired: rows.filter((row) => row.status === "expired").length,
+  };
+  return <div className="space-y-3"><div className="flex flex-wrap gap-2 text-xs">
+      <span className="rounded-full border border-success/25 bg-success-soft px-2.5 py-0.5 font-medium text-success">
+        {counts.matched} Confirmed matches
+      </span>
+      <span className="rounded-full border border-warning/25 bg-warning-soft px-2.5 py-0.5 font-medium text-warning">
+        {counts.review} Needs review
+      </span>
+      <span className="rounded-full border border-border/60 bg-muted/40 px-2.5 py-0.5 font-medium text-muted-foreground">
+        {counts.missing} Missing
+      </span>
+      <span className="rounded-full border border-border/60 bg-muted/40 px-2.5 py-0.5 font-medium text-muted-foreground">
+        {counts.expired} Expired
+      </span>
+    </div><p className="text-xs text-muted-foreground">AI assists. This list reflects stored analysis only; it does not create recommendations.</p><ul className="space-y-3">{rows.map((requirement) => <li key={requirement.id} className="rounded-xl border border-border/60 bg-background/40 p-3"><div className="flex flex-wrap items-center gap-2"><RequirementStatusBadge status={requirement.status} /><CategoryBadge category={requirement.category} />{requirement.requirement_name ? <span className="text-sm font-medium">{requirement.requirement_name}</span> : null}</div><p className="mt-1.5 text-sm text-muted-foreground">{requirement.requirement_text}</p>{requirement.explanation ? <p className="mt-1 text-xs text-muted-foreground">{requirement.explanation}</p> : null}{typeof requirement.confidence_score === "number" ? <p className="mt-1 text-xs text-muted-foreground">Stored confidence: {Math.round(requirement.confidence_score * 100)}%</p> : null}</li>)}</ul></div>;
 }
 
 function TenderSpecificRequirements({ tender }: { tender: TenderListItem }) {
