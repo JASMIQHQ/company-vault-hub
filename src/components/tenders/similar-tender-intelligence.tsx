@@ -30,8 +30,9 @@ export function SimilarTenderIntelligence({ tenderId, organizationId }: Props) {
       if (similarityError) throw similarityError;
 
       const rows = similarityRows ?? [];
-      const ids = [...new Set(rows.map((row) => row.similar_tender_id))]
-        .filter((id) => id !== tenderId);
+      const ids = [...new Set(rows.map((row) => row.similar_tender_id))].filter(
+        (id) => id !== tenderId,
+      );
       if (ids.length === 0) return [];
 
       const { data: tenders, error: tendersError } = await supabase
@@ -68,7 +69,9 @@ export function SimilarTenderIntelligence({ tenderId, organizationId }: Props) {
             Previously recorded tenders in this company workspace with stored similarity scores.
           </p>
         </div>
-        <Badge variant="outline" className="rounded-full">Internal records</Badge>
+        <Badge variant="outline" className="rounded-full">
+          Internal records
+        </Badge>
       </div>
 
       {query.isPending ? (
@@ -110,9 +113,8 @@ export function SimilarTenderIntelligence({ tenderId, organizationId }: Props) {
                 </div>
                 <h3 className="mt-2 text-sm font-semibold">{tender.title}</h3>
                 <p className="mt-1 text-xs text-muted-foreground">
-                  {[tender.procuring_entity, tender.reference_number]
-                    .filter(Boolean)
-                    .join(" · ") || "Procuring entity and reference not recorded"}
+                  {[tender.procuring_entity, tender.reference_number].filter(Boolean).join(" · ") ||
+                    "Procuring entity and reference not recorded"}
                 </p>
                 {tender.submission_deadline ? (
                   <p className="mt-1 text-xs text-muted-foreground">
@@ -120,7 +122,12 @@ export function SimilarTenderIntelligence({ tenderId, organizationId }: Props) {
                   </p>
                 ) : null}
               </div>
-              <Button asChild variant="outline" size="sm" className="shrink-0 rounded-xl">
+              <Button
+                asChild
+                variant="outline"
+                size="sm"
+                className="shrink-0 rounded-xl"
+              >
                 <Link to="/tenders/$tenderId" params={{ tenderId: tender.id }}>
                   Open tender <ArrowUpRight className="ml-1.5 size-4" />
                 </Link>
