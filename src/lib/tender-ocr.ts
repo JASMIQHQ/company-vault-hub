@@ -137,8 +137,8 @@ export async function extractScannedTenderPdfText(
     throw new Error("Local OCR is available only in a browser.");
   }
   if (source.size === 0) throw new Error("The tender PDF is empty.");
-  if (source.size > 25 * 1024 * 1024) {
-    throw new Error("The tender PDF exceeds the 25MB local OCR limit.");
+  if (source.size > 20 * 1024 * 1024) {
+    throw new Error("The tender PDF exceeds the 20MB local OCR limit.");
   }
 
   const [pdfJs, tesseract] = await Promise.all([loadPdfJs(), loadTesseract()]);
