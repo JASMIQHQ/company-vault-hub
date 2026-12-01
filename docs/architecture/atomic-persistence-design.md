@@ -15,11 +15,23 @@ Read-only inspection of staging project `rmtoaaxnuwsecmajhwjx` on 2026-12-01 con
 
 These observations are staging-only and must be rechecked against the repository migration chain before any migration is authored.
 
+## Migration-history finding: do not resurrect the old matcher RPC
+
+The staging migration ledger includes these historical entries:
+
+- `20260904143352_add_matcher_write_transaction_rpc`
+- `20260904143403_harden_matcher_write_transaction_rpc_caller_boundary`
+- `20260904143428_remove_unused_matcher_write_transaction_rpc`
+
+The repository history confirms that `public.matcher_write_requirement_and_match(...)` was introduced to update one requirement and insert/upsert one compliance-match row, then removed as unused. It was not an atomic whole-tender replacement boundary and did not update the tender summary. The current Edge Function also performs a separate delete, per-row inserts, per-row requirement updates and final tender update; notably, its delete response is not checked for an error.
+
+Therefore, do not simply restore the retired function. Design a new whole-tender replacement RPC, reconcile it against the current private-schema and trusted-trigger conventions, and make the transaction cover the complete result set plus summary.
+
 ## A. Tender matching: one transaction
 
 ### Current failure mode
 
-The Edge Function currently deletes prior `compliance_matches`, inserts result rows one by one, updates each `tender_requirements` row separately, then updates the tender summary. A failure between requests can leave a partial state.
+The Edge Function deletes prior `compliance_matches`, inserts result rows one by one, updates each `tender_requirements` row separately, then updates the tender summary. A failure between requests can leave a partial state. The delete error is not currently checked before subsequent writes.
 
 ### Proposed write boundary
 
@@ -47,6 +59,7 @@ The Edge Function remains responsible for deterministic classification and match
 - Explicit execution grants; no `anon` or `authenticated` execution if the Edge Function invokes it with service role.
 - Do not expose service-role credentials to the browser.
 - Validate the tender's company/organization relationship inside the function.
+- Preserve the repository's trusted internal trigger context only where its audited pattern requires it; do not set trusted GUCs from browser-controlled input.
 - Keep existing RLS and policies intact; do not broaden browser access.
 
 ### Required regression tests
@@ -59,6 +72,7 @@ The Edge Function remains responsible for deterministic classification and match
 - Procedural declarations remain unlinked and do not inflate evidence readiness.
 - Metadata-only candidates remain review-only.
 - Expired verified evidence remains expired, not matched.
+- A failed delete/insert/update cannot produce a partial visible result.
 
 ## B. Proposal Studio: atomic version allocation
 
