@@ -2,6 +2,7 @@ import { useState, type ReactNode } from "react";
 import { Link, useRouter, useRouterState } from "@tanstack/react-router";
 import {
   Banknote,
+  BarChart3,
   BrainCircuit,
   Building2,
   FileStack,
@@ -21,7 +22,14 @@ import { cn } from "@/lib/utils";
 
 type NavItem = {
   label: string;
-  to?: "/dashboard" | "/vault" | "/tenders" | "/companies" | "/bank-references" | "/settings";
+  to?:
+    | "/dashboard"
+    | "/vault"
+    | "/tenders"
+    | "/performance"
+    | "/companies"
+    | "/bank-references"
+    | "/settings";
   icon: typeof LayoutDashboard;
 };
 
@@ -29,6 +37,7 @@ const NAV_ITEMS: NavItem[] = [
   { label: "Dashboard", to: "/dashboard", icon: LayoutDashboard },
   { label: "Vault", to: "/vault", icon: ShieldCheck },
   { label: "Tenders", to: "/tenders", icon: FileStack },
+  { label: "Performance", to: "/performance", icon: BarChart3 },
   { label: "Companies", to: "/companies", icon: Building2 },
   { label: "Bank References", to: "/bank-references", icon: Banknote },
   { label: "Settings", to: "/settings", icon: Settings },
