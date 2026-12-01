@@ -84,6 +84,7 @@ export function AffidavitRequestPanel({
     setUploadingId(uploadKey);
 
     try {
+      const hash = await sha256(file);
       const { error: uploadError } = await supabase.storage
         .from("tender-files")
         .upload(storagePath, file, {
@@ -91,8 +92,6 @@ export function AffidavitRequestPanel({
           upsert: false,
         });
       if (uploadError) throw uploadError;
-
-      const hash = await sha256(file);
       try {
         await attachFile.mutateAsync({
           requestId: request.id,
@@ -112,6 +111,7 @@ export function AffidavitRequestPanel({
           .single();
 
         if (!readError && current?.status === status && current.storage_path === storagePath) {
+          await requestsQuery.refetch();
           toast.success(status === "prepared" ? "Prepared affidavit saved." : "Signed affidavit saved.");
           return;
         }
