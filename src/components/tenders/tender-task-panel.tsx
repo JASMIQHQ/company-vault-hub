@@ -106,8 +106,7 @@ export function TenderTaskPanel({
           </p>
         </div>
         <Badge variant="outline" className="w-fit rounded-full">
-          {openTaskCount}{" "}
-          open
+          {openTaskCount} open
         </Badge>
       </div>
 
