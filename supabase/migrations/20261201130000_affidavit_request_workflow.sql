@@ -110,7 +110,7 @@ begin
         using errcode = '22023';
     end if;
 
-    if new.status is distinct from old.status then
+    if new.status is distinct from coalesce(old.status, 'draft') then
       if coalesce(old.status, 'draft') = 'draft' and new.status = 'prepared'
          and new.storage_path is not null
          and new.storage_path is distinct from old.storage_path then
@@ -126,7 +126,7 @@ begin
         new.submitted_at := now();
         new.submitted_by := v_profile_id;
       else
-        raise exception 'invalid affidavit status transition: % -> %', old.status, new.status
+        raise exception 'invalid affidavit status transition: % -> %', coalesce(old.status, 'draft'), new.status
           using errcode = '22023';
       end if;
     elsif new.storage_path is distinct from old.storage_path then
@@ -139,7 +139,7 @@ begin
         using errcode = '22023';
     end if;
 
-    if old.status is distinct from new.status then
+    if coalesce(old.status, 'draft') is distinct from new.status then
       insert into public.activity_log (
         organization_id, profile_id, activity_type, entity_type, entity_id, title, description
       ) values (
