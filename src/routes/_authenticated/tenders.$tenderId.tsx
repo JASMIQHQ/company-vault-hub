@@ -422,7 +422,9 @@ function TenderWorkspacePage() {
         tenderId={tender.id}
       />
 
-      <TenderOutcomePanel tenderId={tender.id} organizationId={tender.organization_id} />
+      {featureFlags.tenderOutcomeLearning ? (
+        <TenderOutcomePanel tenderId={tender.id} organizationId={tender.organization_id} />
+      ) : null}
 
       <TenderSubmissionManifest
         tenderId={tender.id}
