@@ -94,7 +94,10 @@ function DeadlineCommandPage() {
 
       const tasks: DeadlineItem[] = (tasksResult.data ?? [])
         .filter(
-          (task) => !["completed", "done", "cancelled"].includes((task.status ?? "").toLowerCase()),
+          (task) =>
+            !["completed", "done", "cancelled"].includes(
+              (task.status ?? "").toLowerCase(),
+            ),
         )
         .map((task) => ({
           id: task.id,
@@ -109,7 +112,9 @@ function DeadlineCommandPage() {
       const tenders: DeadlineItem[] = (tendersResult.data ?? [])
         .filter(
           (tender) =>
-            !["cancelled", "archived"].includes(String(tender.status ?? "").toLowerCase()),
+            !["cancelled", "archived"].includes(
+              String(tender.status ?? "").toLowerCase(),
+            ),
         )
         .map((tender) => ({
           id: tender.id,
@@ -138,7 +143,9 @@ function DeadlineCommandPage() {
     },
     { overdue: 0, today: 0, week: 0, later: 0 },
   );
-  const visible = items.filter((item) => filter === "all" || classify(item.dueAt, now) === filter);
+  const visible = items.filter(
+    (item) => filter === "all" || classify(item.dueAt, now) === filter,
+  );
 
   const bootstrapping = org.bootstrapping;
   const orgMissing =
@@ -158,8 +165,8 @@ function DeadlineCommandPage() {
             Deadline Command
           </h1>
           <p className="mt-1.5 max-w-2xl text-sm text-muted-foreground">
-            One live view of tender closing dates and assigned procurement task deadlines for this
-            workspace.
+            One live view of tender closing dates and assigned procurement task
+            deadlines for this workspace.
           </p>
         </div>
         <Button
@@ -168,7 +175,9 @@ function DeadlineCommandPage() {
           onClick={() => void deadlinesQuery.refetch()}
           disabled={deadlinesQuery.isFetching}
         >
-          <RefreshCw className={ />
+          <RefreshCw
+            className={`mr-2 size-4 ${deadlinesQuery.isFetching ? "animate-spin" : ""}`}
+          />
           Refresh
         </Button>
       </header>
@@ -181,7 +190,9 @@ function DeadlineCommandPage() {
           </p>
         </div>
       ) : org.error ? (
-        <div className="glass-panel mt-6 p-8 text-sm text-destructive">{org.error.message}</div>
+        <div className="glass-panel mt-6 p-8 text-sm text-destructive">
+          {org.error.message}
+        </div>
       ) : (
         <>
           <div className="mt-6 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
@@ -223,15 +234,16 @@ function DeadlineCommandPage() {
                 {(["all", "overdue", "today", "week", "later"] as Filter[]).map(
                   (value) => (
                     <Button
-                    key={value}
-                    size="sm"
+                      key={value}
+                      size="sm"
                       variant={filter === value ? "default" : "outline"}
                       className="h-8 rounded-lg px-2.5 text-xs capitalize"
                       onClick={() => setFilter(value)}
                     >
                       {value === "week" ? "Next 7 days" : value}
                     </Button>
-                ))}
+                  ),
+                )}
               </div>
             </div>
 
@@ -260,7 +272,9 @@ function DeadlineCommandPage() {
               <div className="p-10 text-center">
                 <CheckCircle2 className="mx-auto size-7 text-success" />
                 <p className="mt-3 text-sm font-medium">
-                  {items.length === 0 ? "No recorded deadlines yet" : "Nothing in this time range"}
+                  {items.length === 0
+                    ? "No recorded deadlines yet"
+                    : "Nothing in this time range"}
                 </p>
                 <p className="mt-1 text-sm text-muted-foreground">
                   {items.length === 0
@@ -288,7 +302,9 @@ function DeadlineCommandPage() {
                         <div className="min-w-0">
                           <div className="flex flex-wrap items-center gap-2">
                             <Badge variant="outline" className="rounded-full">
-                              {item.kind === "tender" ? "Tender closing" : "Task due"}
+                              {item.kind === "tender"
+                                ? "Tender closing"
+                                : "Task due"}
                             </Badge>
                             <Badge
                               variant="outline"
@@ -302,15 +318,25 @@ function DeadlineCommandPage() {
                               </span>
                             ) : null}
                           </div>
-                          <h3 className="mt-2 truncate text-sm font-semibold">{item.title}</h3>
+                          <h3 className="mt-2 truncate text-sm font-semibold">
+                            {item.title}
+                          </h3>
                           <p className="mt-1 text-xs text-muted-foreground">
                             {dateLabel(item.dueAt)}
                           </p>
                         </div>
                       </div>
                       {item.tenderId ? (
-                        <Button asChild variant="outline" size="sm" className="shrink-0 rounded-xl">
-                          <Link to="/tenders/$tenderId" params={{ tenderId: item.tenderId }}>
+                        <Button
+                          asChild
+                          variant="outline"
+                          size="sm"
+                          className="shrink-0 rounded-xl"
+                        >
+                          <Link
+                            to="/tenders/$tenderId"
+                            params={{ tenderId: item.tenderId }}
+                          >
                             Open tender
                           </Link>
                         </Button>
@@ -322,9 +348,10 @@ function DeadlineCommandPage() {
             )}
           </section>
           <p className="mt-4 text-xs text-muted-foreground">
-            This view reads existing tender and task records. It does not send email or create
-            reminder notifications; automated reminders will be added only after the notification
-            delivery and scheduling controls are verified.
+            This view reads existing tender and task records. It does not send
+            email or create reminder notifications; automated reminders will be
+            added only after the notification delivery and scheduling controls
+            are verified.
           </p>
         </>
       )}
