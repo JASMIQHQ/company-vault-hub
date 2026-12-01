@@ -76,21 +76,15 @@ function PerformanceInsightsPage() {
   const pending = rows.filter((row) => row.outcome === "pending");
   const decided = won.length + lost.length;
   const winRate = decided > 0 ? Math.round((won.length / decided) * 100) : null;
-  const awardedValue = won.reduce(
-    (total, row) => total + Number(row.contract_value ?? 0),
-    0,
-  );
+  const awardedValue = won.reduce((total, row) => total + Number(row.contract_value ?? 0), 0);
   const visible = rows.filter(
     (row) =>
       filter === "all" ||
-      (filter === "pending"
-        ? row.outcome === "pending"
-        : row.outcome === filter),
+      (filter === "pending" ? row.outcome === "pending" : row.outcome === filter),
   );
 
   const bootstrapping = org.bootstrapping;
-  const orgMissing =
-    !bootstrapping && !org.error && Boolean(session) && !organizationId;
+  const orgMissing = !bootstrapping && !org.error && Boolean(session) && !organizationId;
 
   return (
     <div className="mx-auto max-w-6xl px-4 py-8 sm:px-6 sm:py-12">
@@ -106,7 +100,8 @@ function PerformanceInsightsPage() {
             Performance Insights
           </h1>
           <p className="mt-1.5 max-w-2xl text-sm text-muted-foreground">
-            Learn from recorded bid outcomes and build a clearer picture of your procurement performance.
+            Learn from recorded bid outcomes and build a clearer picture of your procurement
+            performance.
           </p>
         </div>
         <Button
@@ -115,9 +110,7 @@ function PerformanceInsightsPage() {
           onClick={() => void outcomesQuery.refetch()}
           disabled={outcomesQuery.isFetching}
         >
-          <RefreshCw
-            className={`mr-2 size-4 ${outcomesQuery.isFetching ? "animate-spin" : ""}`}
-          />
+          <RefreshCw className={`mr-2 size-4 ${outcomesQuery.isFetching ? "animate-spin" : ""}`} />
           Refresh
         </Button>
       </header>
@@ -130,9 +123,7 @@ function PerformanceInsightsPage() {
           </p>
         </div>
       ) : org.error ? (
-        <div className="glass-panel mt-6 p-8 text-sm text-destructive">
-          {org.error.message}
-        </div>
+        <div className="glass-panel mt-6 p-8 text-sm text-destructive">{org.error.message}</div>
       ) : (
         <>
           <div className="mt-6 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
@@ -171,19 +162,17 @@ function PerformanceInsightsPage() {
                 </p>
               </div>
               <div className="flex flex-wrap gap-1.5">
-                {(["all", "won", "lost", "pending"] as OutcomeFilter[]).map(
-                  (value) => (
-                    <Button
-                      key={value}
-                      size="sm"
-                      variant={filter === value ? "default" : "outline"}
-                      className="h-8 rounded-lg px-2.5 text-xs capitalize"
-                      onClick={() => setFilter(value)}
-                    >
-                      {value}
-                    </Button>
-                  ),
-                )}
+                {(["all", "won", "lost", "pending"] as OutcomeFilter[]).map((value) => (
+                  <Button
+                    key={value}
+                    size="sm"
+                    variant={filter === value ? "default" : "outline"}
+                    className="h-8 rounded-lg px-2.5 text-xs capitalize"
+                    onClick={() => setFilter(value)}
+                  >
+                    {value}
+                  </Button>
+                ))}
               </div>
             </div>
 
@@ -204,7 +193,8 @@ function PerformanceInsightsPage() {
                     : "No outcomes in this filter"}
                 </p>
                 <p className="mt-1 text-sm text-muted-foreground">
-                  Record a tender result in its workspace to start building your performance history.
+                  Record a tender result in its workspace to start building your performance
+                  history.
                 </p>
               </div>
             ) : (
@@ -214,10 +204,7 @@ function PerformanceInsightsPage() {
                     <div className="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
                       <div className="min-w-0">
                         <div className="flex flex-wrap items-center gap-2">
-                          <Badge
-                            variant="outline"
-                            className="rounded-full capitalize"
-                          >
+                          <Badge variant="outline" className="rounded-full capitalize">
                             {String(row.outcome).replaceAll("_", " ")}
                           </Badge>
                           {row.contract_value !== null ? (
@@ -253,16 +240,8 @@ function PerformanceInsightsPage() {
                         ) : null}
                       </div>
                       {row.tender ? (
-                        <Button
-                          asChild
-                          size="sm"
-                          variant="outline"
-                          className="shrink-0 rounded-xl"
-                        >
-                          <Link
-                            to="/tenders/$tenderId"
-                            params={{ tenderId: row.tender_id }}
-                          >
+                        <Button asChild size="sm" variant="outline" className="shrink-0 rounded-xl">
+                          <Link to="/tenders/$tenderId" params={{ tenderId: row.tender_id }}>
                             Open tender
                           </Link>
                         </Button>
@@ -274,7 +253,8 @@ function PerformanceInsightsPage() {
             )}
           </section>
           <p className="mt-4 text-xs text-muted-foreground">
-            These metrics reflect only outcomes entered into JASMIQ. They are not independently verified market statistics, and missing contract values are not estimated.
+            These metrics reflect only outcomes entered into JASMIQ. They are not independently
+            verified market statistics, and missing contract values are not estimated.
           </p>
         </>
       )}
