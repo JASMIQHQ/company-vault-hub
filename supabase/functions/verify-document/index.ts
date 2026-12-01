@@ -10,6 +10,8 @@ import {
   canUseAiStub,
   isValidIsoCalendarDate,
   resolveVerificationOutcome,
+  resolveVerificationProvider,
+  type VerificationProvider,
 } from "../_shared/verification-decision.ts";
 
 const CORS_HEADERS = {
@@ -19,7 +21,7 @@ const CORS_HEADERS = {
 };
 const MAX_PDF_BYTES = 20 * 1024 * 1024;
 
-type Provider = "gemini" | "anthropic" | "stub";
+type Provider = VerificationProvider;
 type VerificationStatus = "verified" | "mismatch" | "failed";
 
 interface CompanyDocumentRow {
@@ -82,13 +84,8 @@ const parse = (value: string): Record<string, unknown> | null => {
 const validType = (value: unknown): value is VerifiedDocType =>
   typeof value === "string" && (DOCUMENT_TYPES as readonly string[]).includes(value);
 
-const provider = (): Provider | null => {
-  const configured = (Deno.env.get("AI_PROVIDER") ?? "gemini").toLowerCase();
-  if (configured === "gemini" || configured === "anthropic" || configured === "stub") {
-    return configured;
-  }
-  return null;
-};
+const provider = (): Provider | null =>
+  resolveVerificationProvider(Deno.env.get("AI_PROVIDER"));
 
 const prompt = () =>
   `You are JASMIQ's document verification engine for Nigerian procurement compliance. Inspect the supplied PDF itself. Classify it conservatively using ONLY this enum: ${DOCUMENT_TYPES.join(", ")}. Extract the document year when explicitly present, otherwise null. Extract an explicit expiry date as YYYY-MM-DD when present, otherwise null. Return JSON only with exactly: {"doc_type":"ENUM","year":integer|null,"expiry_date":"YYYY-MM-DD"|null,"confidence":"high"|"low"}. Do not infer a year from today's date or filename alone. If ambiguous or unrelated, use OTHER and low confidence.`;
@@ -274,7 +271,7 @@ Deno.serve(async (req) => {
   const serviceKey = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY");
   const selectedProvider = provider();
   if (!selectedProvider) {
-    return json({ error: "Unsupported AI_PROVIDER configuration." }, 500);
+    return json({ error: "AI_PROVIDER must be explicitly configured as gemini, anthropic, or stub." }, 500);
   }
   const key =
     selectedProvider === "stub"
