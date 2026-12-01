@@ -35,3 +35,5 @@ jobs:
             git commit -m "style: format changed TypeScript files [skip ci]"
             git push origin "HEAD:$GITHUB_REF_NAME"
           fi
+
+# Temporary formatter only; remove before merging this branch.
