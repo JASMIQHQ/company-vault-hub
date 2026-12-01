@@ -56,9 +56,14 @@ export type Database = {
           created_at: string | null
           id: string
           organization_id: string
+          prepared_at: string | null;
           prepared_by: string | null
+          signed_at: string | null;
+          signed_by: string | null;
           status: string | null
           storage_path: string | null
+          submitted_at: string | null;
+          submitted_by: string | null;
           tender_id: string
           updated_at: string | null
         }
@@ -67,9 +72,14 @@ export type Database = {
           created_at?: string | null
           id?: string
           organization_id: string
+          prepared_at?: string | null;
           prepared_by?: string | null
+          signed_at?: string | null;
+          signed_by?: string | null;
           status?: string | null
           storage_path?: string | null
+          submitted_at?: string | null;
+          submitted_by?: string | null;
           tender_id: string
           updated_at?: string | null
         }
@@ -78,9 +88,14 @@ export type Database = {
           created_at?: string | null
           id?: string
           organization_id?: string
+          prepared_at?: string | null;
           prepared_by?: string | null
+          signed_at?: string | null;
+          signed_by?: string | null;
           status?: string | null
           storage_path?: string | null
+          submitted_at?: string | null;
+          submitted_by?: string | null;
           tender_id?: string
           updated_at?: string | null
         }
