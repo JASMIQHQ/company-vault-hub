@@ -11,7 +11,7 @@ declare
   v_definition text;
   v_constraint text;
 begin
-  select conbin::text
+  select pg_get_constraintdef(oid)
     into v_constraint
     from pg_constraint
    where conrelid = 'public.bank_reference_requests'::regclass
@@ -21,13 +21,14 @@ begin
     raise exception 'Bank Reference status constraint is missing';
   end if;
 
-  if not (
-    select bool_and(status_value = any (
-      array['pending','draft','requested','processing','received','expired','cancelled']::text[]
-    ))
-    from unnest(array['pending','draft','requested','processing','received','expired','cancelled']) status_value
-  ) then
-    raise exception 'Bank Reference lifecycle status contract is incomplete';
+  if position('pending' in v_constraint) = 0
+     or position('draft' in v_constraint) = 0
+     or position('requested' in v_constraint) = 0
+     or position('processing' in v_constraint) = 0
+     or position('received' in v_constraint) = 0
+     or position('expired' in v_constraint) = 0
+     or position('cancelled' in v_constraint) = 0 then
+    raise exception 'Bank Reference lifecycle status contract is incomplete: %', v_constraint;
   end if;
 
   v_trigger := 'private.enforce_bank_reference_request_integrity()'::regprocedure;
