@@ -42,26 +42,27 @@ type DeadlineItem = {
 };
 
 function dateLabel(value: string) {
-  const date = new Date(value);
+  const dateOnly = /^\d{4}-\d{2}-\d{2}$/.test(value);
+  const date = new Date(dateOnly ? `${value}T00:00:00` : value);
   if (Number.isNaN(date.getTime())) return "Invalid date";
   return new Intl.DateTimeFormat("en-NG", {
     weekday: "short",
     day: "numeric",
     month: "short",
     year: "numeric",
-    hour: "numeric",
-    minute: "2-digit",
+    ...(dateOnly ? {} : { hour: "numeric", minute: "2-digit" }),
   }).format(date);
 }
 
 function classify(value: string, now: number) {
-  const due = new Date(value).getTime();
+  const dateOnly = /^\d{4}-\d{2}-\d{2}$/.test(value);
+  const due = new Date(dateOnly ? `${value}T00:00:00` : value).getTime();
   if (!Number.isFinite(due)) return "later";
   const startToday = new Date();
   startToday.setHours(0, 0, 0, 0);
   const startTomorrow = new Date(startToday);
   startTomorrow.setDate(startTomorrow.getDate() + 1);
-  if (due < now) return "overdue";
+  if (due < startToday.getTime() || (!dateOnly && due < now)) return "overdue";
   if (due < startTomorrow.getTime()) return "today";
   if (due <= now + 7 * 24 * 60 * 60 * 1000) return "week";
   return "later";
@@ -93,11 +94,8 @@ function DeadlineCommandPage() {
       if (tendersResult.error) throw tendersResult.error;
 
       const tasks: DeadlineItem[] = (tasksResult.data ?? [])
-        .filter(
-          (task) =>
-            !["completed", "done", "cancelled"].includes(
-              (task.status ?? "").toLowerCase(),
-            ),
+        .filter((task) =>
+          !["completed", "done", "cancelled"].includes((task.status ?? "").toLowerCase()),
         )
         .map((task) => ({
           id: task.id,
@@ -110,11 +108,8 @@ function DeadlineCommandPage() {
         }));
 
       const tenders: DeadlineItem[] = (tendersResult.data ?? [])
-        .filter(
-          (tender) =>
-            !["cancelled", "archived"].includes(
-              String(tender.status ?? "").toLowerCase(),
-            ),
+        .filter((tender) =>
+          !["cancelled", "archived"].includes(String(tender.status ?? "").toLowerCase()),
         )
         .map((tender) => ({
           id: tender.id,
@@ -143,9 +138,7 @@ function DeadlineCommandPage() {
     },
     { overdue: 0, today: 0, week: 0, later: 0 },
   );
-  const visible = items.filter(
-    (item) => filter === "all" || classify(item.dueAt, now) === filter,
-  );
+  const visible = items.filter((item) => filter === "all" || classify(item.dueAt, now) === filter);
 
   const bootstrapping = org.bootstrapping;
   const orgMissing =
@@ -165,8 +158,8 @@ function DeadlineCommandPage() {
             Deadline Command
           </h1>
           <p className="mt-1.5 max-w-2xl text-sm text-muted-foreground">
-            One live view of tender closing dates and assigned procurement task
-            deadlines for this workspace.
+            One live view of tender closing dates and assigned procurement task deadlines
+            for this workspace.
           </p>
         </div>
         <Button
@@ -175,9 +168,7 @@ function DeadlineCommandPage() {
           onClick={() => void deadlinesQuery.refetch()}
           disabled={deadlinesQuery.isFetching}
         >
-          <RefreshCw
-            className={`mr-2 size-4 ${deadlinesQuery.isFetching ? "animate-spin" : ""}`}
-          />
+          <RefreshCw className={`mr-2 size-4 ${deadlinesQuery.isFetching ? "animate-spin" : ""}`} />
           Refresh
         </Button>
       </header>
@@ -190,9 +181,7 @@ function DeadlineCommandPage() {
           </p>
         </div>
       ) : org.error ? (
-        <div className="glass-panel mt-6 p-8 text-sm text-destructive">
-          {org.error.message}
-        </div>
+        <div className="glass-panel mt-6 p-8 text-sm text-destructive">{org.error.message}</div>
       ) : (
         <>
           <div className="mt-6 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
