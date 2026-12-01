@@ -54,3 +54,19 @@ export function isValidIsoCalendarDate(value: unknown): value is string {
     date.getUTCDate() === day
   );
 }
+
+export type VerificationProvider = "gemini" | "anthropic" | "stub";
+
+/**
+ * No provider is selected implicitly. External AI processing must be an
+ * explicit deployment configuration decision.
+ */
+export function resolveVerificationProvider(
+  value: string | null | undefined,
+): VerificationProvider | null {
+  const configured = value?.trim().toLowerCase();
+  if (configured === "gemini" || configured === "anthropic" || configured === "stub") {
+    return configured;
+  }
+  return null;
+}
