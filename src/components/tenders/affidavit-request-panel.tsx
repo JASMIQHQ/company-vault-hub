@@ -245,8 +245,7 @@ export function AffidavitRequestPanel({
           {requests.map((request) => {
             const status = (request.status ?? "draft") as AffidavitStatus;
             const isUploading =
-              uploadingId === `${request.id}:prepared` ||
-              uploadingId === `${request.id}:signed`;
+              uploadingId === `${request.id}:prepared` || uploadingId === `${request.id}:signed`;
             return (
               <article key={request.id} className="flex flex-col gap-3 p-5 sm:p-6">
                 <div className="flex flex-wrap items-center justify-between gap-2">
