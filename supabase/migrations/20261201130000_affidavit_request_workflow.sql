@@ -187,6 +187,7 @@ declare
   v_organization_id uuid;
   v_tender_id uuid;
   v_company_id uuid;
+  v_tender_organization_id uuid;
   v_current_status text;
   v_current_path text;
   v_profile_id uuid;
@@ -199,14 +200,15 @@ begin
 
   v_profile_id := public.current_profile_id();
 
-  select a.organization_id, a.tender_id, t.company_id, a.status, a.storage_path
-    into v_organization_id, v_tender_id, v_company_id, v_current_status, v_current_path
+  select a.organization_id, a.tender_id, t.company_id, t.organization_id, a.status, a.storage_path
+    into v_organization_id, v_tender_id, v_company_id, v_tender_organization_id, v_current_status, v_current_path
     from public.affidavit_requests a
     join public.tenders t on t.id = a.tender_id
    where a.id = p_request_id
    for update of a;
 
   if v_tender_id is null
+     or v_tender_organization_id is distinct from v_organization_id
      or not private.is_company_member(v_company_id) then
     raise exception 'affidavit request access denied' using errcode = '42501';
   end if;
