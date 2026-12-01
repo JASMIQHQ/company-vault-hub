@@ -25,6 +25,12 @@ function displayStatus(value: string | null | undefined) {
   return (value ?? "not recorded").replaceAll("_", " ");
 }
 
+function isFutureDeadline(value: string) {
+  const dateOnly = /^\d{4}-\d{2}-\d{2}$/.test(value);
+  const deadline = new Date(dateOnly ? `${value}T23:59:59` : value).getTime();
+  return Number.isFinite(deadline) && deadline > Date.now();
+}
+
 function ChecklistRow({
   icon,
   title,
@@ -141,7 +147,8 @@ export function TenderSubmissionManifest({
   const latestAffidavit = data?.affidavits[0];
   const latestProposal = data?.proposals[0];
   const bankStatus = latestBank
-    ? latestBank.received_date &&
+    ? latestBank.status === "received" &&
+      Boolean(latestBank.received_date) &&
       (!latestBank.expiry_date ||
         latestBank.expiry_date >= new Date().toISOString().slice(0, 10))
       ? "ready"
@@ -149,7 +156,7 @@ export function TenderSubmissionManifest({
     : "missing";
   const affidavitStatus = latestAffidavit ? "review" : "missing";
   const deadlineStatus = submissionDeadline
-    ? new Date(submissionDeadline).getTime() > Date.now()
+    ? isFutureDeadline(submissionDeadline)
       ? "ready"
       : "review"
     : "missing";
