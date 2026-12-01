@@ -114,8 +114,8 @@ export function AffidavitRequestPanel({
         if (!readError && current?.status === status && current.storage_path === storagePath) {
           await requestsQuery.refetch();
           toast.success(
-        status === "prepared" ? "Prepared affidavit saved." : "Signed affidavit saved.",
-      );
+            status === "prepared" ? "Prepared affidavit saved." : "Signed affidavit saved.",
+          );
           return;
         }
 
@@ -126,8 +126,8 @@ export function AffidavitRequestPanel({
       }
 
       toast.success(
-            status === "prepared" ? "Prepared affidavit saved." : "Signed affidavit saved.",
-          );
+        status === "prepared" ? "Prepared affidavit saved." : "Signed affidavit saved.",
+      );
     } catch (error) {
       toast.error(error instanceof Error ? error.message : "Could not upload affidavit PDF.");
     } finally {
