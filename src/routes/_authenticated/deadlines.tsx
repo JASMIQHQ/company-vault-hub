@@ -94,10 +94,8 @@ function DeadlineCommandPage() {
       if (tendersResult.error) throw tendersResult.error;
 
       const tasks: DeadlineItem[] = (tasksResult.data ?? [])
-        .filter((task) =>
-          !["completed", "done", "cancelled"].includes(
-            (task.status ?? "").toLowerCase(),
-          ),
+        .filter(
+          (task) => !["completed", "done", "cancelled"].includes((task.status ?? "").toLowerCase()),
         )
         .map((task) => ({
           id: task.id,
@@ -110,10 +108,9 @@ function DeadlineCommandPage() {
         }));
 
       const tenders: DeadlineItem[] = (tendersResult.data ?? [])
-        .filter((tender) =>
-          !["cancelled", "archived"].includes(
-            String(tender.status ?? "").toLowerCase(),
-          ),
+        .filter(
+          (tender) =>
+            !["cancelled", "archived"].includes(String(tender.status ?? "").toLowerCase()),
         )
         .map((tender) => ({
           id: tender.id,
@@ -126,8 +123,7 @@ function DeadlineCommandPage() {
         }));
 
       return [...tasks, ...tenders].sort(
-        (a, b) =>
-          new Date(a.dueAt).getTime() - new Date(b.dueAt).getTime(),
+        (a, b) => new Date(a.dueAt).getTime() - new Date(b.dueAt).getTime(),
       );
     },
   });
@@ -145,8 +141,7 @@ function DeadlineCommandPage() {
   const visible = items.filter((item) => filter === "all" || classify(item.dueAt, now) === filter);
 
   const bootstrapping = org.bootstrapping;
-  const orgMissing =
-    !bootstrapping && !org.error && Boolean(session) && !organizationId;
+  const orgMissing = !bootstrapping && !org.error && Boolean(session) && !organizationId;
 
   return (
     <div className="mx-auto max-w-6xl px-4 py-8 sm:px-6 sm:py-12">
@@ -224,19 +219,17 @@ function DeadlineCommandPage() {
                 </p>
               </div>
               <div className="flex flex-wrap gap-1.5">
-                {(["all", "overdue", "today", "week", "later"] as Filter[]).map(
-                  (value) => (
-                    <Button
-                      key={value}
-                      size="sm"
-                      variant={filter === value ? "default" : "outline"}
-                      className="h-8 rounded-lg px-2.5 text-xs capitalize"
-                      onClick={() => setFilter(value)}
-                    >
-                      {value === "week" ? "Next 7 days" : value}
-                    </Button>
-                  ),
-                )}
+                {(["all", "overdue", "today", "week", "later"] as Filter[]).map((value) => (
+                  <Button
+                    key={value}
+                    size="sm"
+                    variant={filter === value ? "default" : "outline"}
+                    className="h-8 rounded-lg px-2.5 text-xs capitalize"
+                    onClick={() => setFilter(value)}
+                  >
+                    {value === "week" ? "Next 7 days" : value}
+                  </Button>
+                ))}
               </div>
             </div>
 
