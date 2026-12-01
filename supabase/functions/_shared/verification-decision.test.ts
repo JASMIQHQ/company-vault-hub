@@ -2,6 +2,7 @@ import {
   canUseAiStub,
   isValidIsoCalendarDate,
   resolveVerificationOutcome,
+  resolveVerificationProvider,
 } from "./verification-decision.ts";
 
 Deno.test("high-confidence matching document type can be verified", () => {
@@ -104,5 +105,25 @@ Deno.test("ISO expiry dates must be real calendar dates", () => {
   }
   for (const value of invalid) {
     if (isValidIsoCalendarDate(value)) throw new Error("Accepted invalid date: " + String(value));
+  }
+});
+
+Deno.test("verification AI provider must be explicitly configured", () => {
+  if (resolveVerificationProvider(undefined) !== null) {
+    throw new Error("Missing AI_PROVIDER must not select a paid provider implicitly.");
+  }
+  if (resolveVerificationProvider(null) !== null || resolveVerificationProvider("") !== null) {
+    throw new Error("Empty AI_PROVIDER must not select a provider.");
+  }
+  if (resolveVerificationProvider("unexpected") !== null) {
+    throw new Error("Unknown AI_PROVIDER must be rejected.");
+  }
+  for (const provider of ["gemini", "anthropic", "stub"] as const) {
+    if (resolveVerificationProvider(provider) !== provider) {
+      throw new Error("Explicit provider was not accepted: " + provider);
+    }
+  }
+  if (resolveVerificationProvider(" GEMINI ") !== "gemini") {
+    throw new Error("Provider configuration should be normalized.");
   }
 });
