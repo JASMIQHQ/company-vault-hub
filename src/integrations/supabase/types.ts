@@ -2,7 +2,7 @@ export type Json =
   | string
   | number
   | boolean
-  | null
+  | null;
   | { [key: string]: Json | undefined }
   | Json[]
 
@@ -16,88 +16,88 @@ export type Database = {
     Tables: {
       activity_log: {
         Row: {
-          activity_type: string | null
-          created_at: string | null
-          description: string | null
-          entity_id: string | null
-          entity_type: string | null
+          activity_type: string | null;
+          created_at: string | null;
+          description: string | null;
+          entity_id: string | null;
+          entity_type: string | null;
           id: string
-          organization_id: string | null
-          profile_id: string | null
-          title: string | null
+          organization_id: string | null;
+          profile_id: string | null;
+          title: string | null;
         }
         Insert: {
-          activity_type?: string | null
-          created_at?: string | null
-          description?: string | null
-          entity_id?: string | null
-          entity_type?: string | null
+          activity_type?: string | null;
+          created_at?: string | null;
+          description?: string | null;
+          entity_id?: string | null;
+          entity_type?: string | null;
           id?: string
-          organization_id?: string | null
-          profile_id?: string | null
-          title?: string | null
+          organization_id?: string | null;
+          profile_id?: string | null;
+          title?: string | null;
         }
         Update: {
-          activity_type?: string | null
-          created_at?: string | null
-          description?: string | null
-          entity_id?: string | null
-          entity_type?: string | null
+          activity_type?: string | null;
+          created_at?: string | null;
+          description?: string | null;
+          entity_id?: string | null;
+          entity_type?: string | null;
           id?: string
-          organization_id?: string | null
-          profile_id?: string | null
-          title?: string | null
+          organization_id?: string | null;
+          profile_id?: string | null;
+          title?: string | null;
         }
         Relationships: []
       }
       affidavit_requests: {
         Row: {
-          affidavit_type: string | null
-          created_at: string | null
+          affidavit_type: string | null;
+          created_at: string | null;
           id: string
           organization_id: string
           prepared_at: string | null;
-          prepared_by: string | null
+          prepared_by: string | null;
           signed_at: string | null;
           signed_by: string | null;
-          status: string | null
-          storage_path: string | null
+          status: string | null;
+          storage_path: string | null;
           submitted_at: string | null;
           submitted_by: string | null;
           tender_id: string
-          updated_at: string | null
+          updated_at: string | null;
         }
         Insert: {
-          affidavit_type?: string | null
-          created_at?: string | null
+          affidavit_type?: string | null;
+          created_at?: string | null;
           id?: string
           organization_id: string
           prepared_at?: string | null;
-          prepared_by?: string | null
+          prepared_by?: string | null;
           signed_at?: string | null;
           signed_by?: string | null;
-          status?: string | null
-          storage_path?: string | null
+          status?: string | null;
+          storage_path?: string | null;
           submitted_at?: string | null;
           submitted_by?: string | null;
           tender_id: string
-          updated_at?: string | null
+          updated_at?: string | null;
         }
         Update: {
-          affidavit_type?: string | null
-          created_at?: string | null
+          affidavit_type?: string | null;
+          created_at?: string | null;
           id?: string
           organization_id?: string
           prepared_at?: string | null;
-          prepared_by?: string | null
+          prepared_by?: string | null;
           signed_at?: string | null;
           signed_by?: string | null;
-          status?: string | null
-          storage_path?: string | null
+          status?: string | null;
+          storage_path?: string | null;
           submitted_at?: string | null;
           submitted_by?: string | null;
           tender_id?: string
-          updated_at?: string | null
+          updated_at?: string | null;
         }
         Relationships: [
           {
@@ -153,57 +153,57 @@ export type Database = {
       }
       ai_cache: {
         Row: {
-          cache_key: string | null
-          created_at: string | null
+          cache_key: string | null;
+          created_at: string | null;
           id: string
-          prompt_hash: string | null
-          response: Json | null
+          prompt_hash: string | null;
+          response: Json | null;
         }
         Insert: {
-          cache_key?: string | null
-          created_at?: string | null
+          cache_key?: string | null;
+          created_at?: string | null;
           id?: string
-          prompt_hash?: string | null
-          response?: Json | null
+          prompt_hash?: string | null;
+          response?: Json | null;
         }
         Update: {
-          cache_key?: string | null
-          created_at?: string | null
+          cache_key?: string | null;
+          created_at?: string | null;
           id?: string
-          prompt_hash?: string | null
-          response?: Json | null
+          prompt_hash?: string | null;
+          response?: Json | null;
         }
         Relationships: []
       }
       ai_recommendations: {
         Row: {
-          completed: boolean | null
-          created_at: string | null
-          dismissed: boolean | null
+          completed: boolean | null;
+          created_at: string | null;
+          dismissed: boolean | null;
           id: string
           message: string
           organization_id: string
-          priority: number | null
+          priority: number | null;
           title: string
         }
         Insert: {
-          completed?: boolean | null
-          created_at?: string | null
-          dismissed?: boolean | null
+          completed?: boolean | null;
+          created_at?: string | null;
+          dismissed?: boolean | null;
           id?: string
           message: string
           organization_id: string
-          priority?: number | null
+          priority?: number | null;
           title: string
         }
         Update: {
-          completed?: boolean | null
-          created_at?: string | null
-          dismissed?: boolean | null
+          completed?: boolean | null;
+          created_at?: string | null;
+          dismissed?: boolean | null;
           id?: string
           message?: string
           organization_id?: string
-          priority?: number | null
+          priority?: number | null;
           title?: string
         }
         Relationships: [
@@ -232,217 +232,217 @@ export type Database = {
       }
       ai_settings: {
         Row: {
-          enabled: boolean | null
+          enabled: boolean | null;
           id: string
-          model: string | null
-          provider: string | null
-          temperature: number | null
+          model: string | null;
+          provider: string | null;
+          temperature: number | null;
         }
         Insert: {
-          enabled?: boolean | null
+          enabled?: boolean | null;
           id?: string
-          model?: string | null
-          provider?: string | null
-          temperature?: number | null
+          model?: string | null;
+          provider?: string | null;
+          temperature?: number | null;
         }
         Update: {
-          enabled?: boolean | null
+          enabled?: boolean | null;
           id?: string
-          model?: string | null
-          provider?: string | null
-          temperature?: number | null
+          model?: string | null;
+          provider?: string | null;
+          temperature?: number | null;
         }
         Relationships: []
       }
       audit_log: {
         Row: {
-          action: string | null
-          created_at: string | null
+          action: string | null;
+          created_at: string | null;
           id: string
-          new_data: Json | null
-          old_data: Json | null
-          organization_id: string | null
-          profile_id: string | null
-          record_id: string | null
-          table_name: string | null
+          new_data: Json | null;
+          old_data: Json | null;
+          organization_id: string | null;
+          profile_id: string | null;
+          record_id: string | null;
+          table_name: string | null;
         }
         Insert: {
-          action?: string | null
-          created_at?: string | null
+          action?: string | null;
+          created_at?: string | null;
           id?: string
-          new_data?: Json | null
-          old_data?: Json | null
-          organization_id?: string | null
-          profile_id?: string | null
-          record_id?: string | null
-          table_name?: string | null
+          new_data?: Json | null;
+          old_data?: Json | null;
+          organization_id?: string | null;
+          profile_id?: string | null;
+          record_id?: string | null;
+          table_name?: string | null;
         }
         Update: {
-          action?: string | null
-          created_at?: string | null
+          action?: string | null;
+          created_at?: string | null;
           id?: string
-          new_data?: Json | null
-          old_data?: Json | null
-          organization_id?: string | null
-          profile_id?: string | null
-          record_id?: string | null
-          table_name?: string | null
+          new_data?: Json | null;
+          old_data?: Json | null;
+          organization_id?: string | null;
+          profile_id?: string | null;
+          record_id?: string | null;
+          table_name?: string | null;
         }
         Relationships: []
       }
       audit_logs: {
         Row: {
-          action: string | null
-          created_at: string | null
-          description: string | null
-          entity_id: string | null
-          entity_type: string | null
+          action: string | null;
+          created_at: string | null;
+          description: string | null;
+          entity_id: string | null;
+          entity_type: string | null;
           id: string
-          metadata: Json | null
-          organization_id: string | null
-          profile_id: string | null
+          metadata: Json | null;
+          organization_id: string | null;
+          profile_id: string | null;
         }
         Insert: {
-          action?: string | null
-          created_at?: string | null
-          description?: string | null
-          entity_id?: string | null
-          entity_type?: string | null
+          action?: string | null;
+          created_at?: string | null;
+          description?: string | null;
+          entity_id?: string | null;
+          entity_type?: string | null;
           id?: string
-          metadata?: Json | null
-          organization_id?: string | null
-          profile_id?: string | null
+          metadata?: Json | null;
+          organization_id?: string | null;
+          profile_id?: string | null;
         }
         Update: {
-          action?: string | null
-          created_at?: string | null
-          description?: string | null
-          entity_id?: string | null
-          entity_type?: string | null
+          action?: string | null;
+          created_at?: string | null;
+          description?: string | null;
+          entity_id?: string | null;
+          entity_type?: string | null;
           id?: string
-          metadata?: Json | null
-          organization_id?: string | null
-          profile_id?: string | null
+          metadata?: Json | null;
+          organization_id?: string | null;
+          profile_id?: string | null;
         }
         Relationships: []
       }
       automation_jobs: {
         Row: {
           completed_at: string | null;
-          created_at: string | null
+          created_at: string | null;
           id: string
-          organization_id: string | null
-          payload: Json | null
-          rule_id: string | null
-          started_at: string | null
-          status: string | null
+          organization_id: string | null;
+          payload: Json | null;
+          rule_id: string | null;
+          started_at: string | null;
+          status: string | null;
         }
         Insert: {
           completed_at?: string | null;
-          created_at?: string | null
+          created_at?: string | null;
           id?: string
-          organization_id?: string | null
-          payload?: Json | null
-          rule_id?: string | null
-          started_at?: string | null
-          status?: string | null
+          organization_id?: string | null;
+          payload?: Json | null;
+          rule_id?: string | null;
+          started_at?: string | null;
+          status?: string | null;
         }
         Update: {
           completed_at?: string | null;
-          created_at?: string | null
+          created_at?: string | null;
           id?: string
-          organization_id?: string | null
-          payload?: Json | null
-          rule_id?: string | null
-          started_at?: string | null
-          status?: string | null
+          organization_id?: string | null;
+          payload?: Json | null;
+          rule_id?: string | null;
+          started_at?: string | null;
+          status?: string | null;
         }
         Relationships: []
       }
       automation_rules: {
         Row: {
-          action_type: string | null
-          created_at: string | null
-          enabled: boolean | null
+          action_type: string | null;
+          created_at: string | null;
+          enabled: boolean | null;
           id: string
-          organization_id: string | null
-          rule_name: string | null
-          trigger_type: string | null
+          organization_id: string | null;
+          rule_name: string | null;
+          trigger_type: string | null;
         }
         Insert: {
-          action_type?: string | null
-          created_at?: string | null
-          enabled?: boolean | null
+          action_type?: string | null;
+          created_at?: string | null;
+          enabled?: boolean | null;
           id?: string
-          organization_id?: string | null
-          rule_name?: string | null
-          trigger_type?: string | null
+          organization_id?: string | null;
+          rule_name?: string | null;
+          trigger_type?: string | null;
         }
         Update: {
-          action_type?: string | null
-          created_at?: string | null
-          enabled?: boolean | null
+          action_type?: string | null;
+          created_at?: string | null;
+          enabled?: boolean | null;
           id?: string
-          organization_id?: string | null
-          rule_name?: string | null
-          trigger_type?: string | null
+          organization_id?: string | null;
+          rule_name?: string | null;
+          trigger_type?: string | null;
         }
         Relationships: []
       }
       bank_reference_requests: {
         Row: {
-          bank_name: string | null
-          company_id: string | null
-          created_at: string | null
-          expected_date: string | null
-          expiry_date: string | null
+          bank_name: string | null;
+          company_id: string | null;
+          created_at: string | null;
+          expected_date: string | null;
+          expiry_date: string | null;
           id: string
           is_template: boolean
-          notes: string | null
+          notes: string | null;
           organization_id: string
-          received_date: string | null
-          request_date: string | null
+          received_date: string | null;
+          request_date: string | null;
           request_metadata: Json
-          requested_by: string | null
-          status: string | null
-          tender_id: string | null
-          updated_at: string | null
+          requested_by: string | null;
+          status: string | null;
+          tender_id: string | null;
+          updated_at: string | null;
         }
         Insert: {
-          bank_name?: string | null
-          company_id?: string | null
-          created_at?: string | null
-          expected_date?: string | null
-          expiry_date?: string | null
+          bank_name?: string | null;
+          company_id?: string | null;
+          created_at?: string | null;
+          expected_date?: string | null;
+          expiry_date?: string | null;
           id?: string
           is_template?: boolean
-          notes?: string | null
+          notes?: string | null;
           organization_id: string
-          received_date?: string | null
-          request_date?: string | null
+          received_date?: string | null;
+          request_date?: string | null;
           request_metadata?: Json
-          requested_by?: string | null
-          status?: string | null
-          tender_id?: string | null
-          updated_at?: string | null
+          requested_by?: string | null;
+          status?: string | null;
+          tender_id?: string | null;
+          updated_at?: string | null;
         }
         Update: {
-          bank_name?: string | null
-          company_id?: string | null
-          created_at?: string | null
-          expected_date?: string | null
-          expiry_date?: string | null
+          bank_name?: string | null;
+          company_id?: string | null;
+          created_at?: string | null;
+          expected_date?: string | null;
+          expiry_date?: string | null;
           id?: string
           is_template?: boolean
-          notes?: string | null
+          notes?: string | null;
           organization_id?: string
-          received_date?: string | null
-          request_date?: string | null
+          received_date?: string | null;
+          request_date?: string | null;
           request_metadata?: Json
-          requested_by?: string | null
-          status?: string | null
-          tender_id?: string | null
-          updated_at?: string | null
+          requested_by?: string | null;
+          status?: string | null;
+          tender_id?: string | null;
+          updated_at?: string | null;
         }
         Relationships: [
           {
@@ -510,9 +510,9 @@ export type Database = {
           is_active: boolean
           legal_name: string
           organization_id: string
-          registration_number: string | null
-          tax_expiry_date: string | null
-          tax_identification_number: string | null
+          registration_number: string | null;
+          tax_expiry_date: string | null;
+          tax_identification_number: string | null;
           updated_at: string;
         }
         Insert: {
@@ -521,9 +521,9 @@ export type Database = {
           is_active?: boolean
           legal_name: string
           organization_id: string
-          registration_number?: string | null
-          tax_expiry_date?: string | null
-          tax_identification_number?: string | null
+          registration_number?: string | null;
+          tax_expiry_date?: string | null;
+          tax_identification_number?: string | null;
           updated_at?: string;
         }
         Update: {
@@ -532,9 +532,9 @@ export type Database = {
           is_active?: boolean
           legal_name?: string
           organization_id?: string
-          registration_number?: string | null
-          tax_expiry_date?: string | null
-          tax_identification_number?: string | null
+          registration_number?: string | null;
+          tax_expiry_date?: string | null;
+          tax_identification_number?: string | null;
           updated_at?: string;
         }
         Relationships: [
@@ -569,24 +569,24 @@ export type Database = {
           category: string
           company_id: string
           created_at: string
-          deleted_at: string | null
+          deleted_at: string | null;
           document_name: string
-          document_status: Database["public"]["Enums"]["document_status"] | null
-          document_type: string | null
-          expiry_date: string | null
-          file_size: number | null
+          document_status: Database["public"]["Enums"]["document_status"] | null;
+          document_type: string | null;
+          expiry_date: string | null;
+          file_size: number | null;
           id: string
-          issue_date: string | null
-          mime_type: string | null
-          notes: string | null
+          issue_date: string | null;
+          mime_type: string | null;
+          notes: string | null;
           organization_id: string
-          original_filename: string | null
+          original_filename: string | null;
           sha256_hash: string
           storage_path: string
           updated_at: string;
-          uploaded_by: string | null
-          verified_at: string | null
-          version: number | null
+          uploaded_by: string | null;
+          verified_at: string | null;
+          version: number | null;
         }
         Insert: {
           analysis_json?: Json
@@ -595,26 +595,26 @@ export type Database = {
           category?: string
           company_id: string
           created_at?: string
-          deleted_at?: string | null
+          deleted_at?: string | null;
           document_name: string
           document_status?:
             | Database["public"]["Enums"]["document_status"]
-            | null
-          document_type?: string | null
-          expiry_date?: string | null
-          file_size?: number | null
+            | null;
+          document_type?: string | null;
+          expiry_date?: string | null;
+          file_size?: number | null;
           id?: string
-          issue_date?: string | null
-          mime_type?: string | null
-          notes?: string | null
+          issue_date?: string | null;
+          mime_type?: string | null;
+          notes?: string | null;
           organization_id: string
-          original_filename?: string | null
+          original_filename?: string | null;
           sha256_hash: string
           storage_path: string
           updated_at?: string;
-          uploaded_by?: string | null
-          verified_at?: string | null
-          version?: number | null
+          uploaded_by?: string | null;
+          verified_at?: string | null;
+          version?: number | null;
         }
         Update: {
           analysis_json?: Json
@@ -623,26 +623,26 @@ export type Database = {
           category?: string
           company_id?: string
           created_at?: string
-          deleted_at?: string | null
+          deleted_at?: string | null;
           document_name?: string
           document_status?:
             | Database["public"]["Enums"]["document_status"]
-            | null
-          document_type?: string | null
-          expiry_date?: string | null
-          file_size?: number | null
+            | null;
+          document_type?: string | null;
+          expiry_date?: string | null;
+          file_size?: number | null;
           id?: string
-          issue_date?: string | null
-          mime_type?: string | null
-          notes?: string | null
+          issue_date?: string | null;
+          mime_type?: string | null;
+          notes?: string | null;
           organization_id?: string
-          original_filename?: string | null
+          original_filename?: string | null;
           sha256_hash?: string
           storage_path?: string
           updated_at?: string;
-          uploaded_by?: string | null
-          verified_at?: string | null
-          version?: number | null
+          uploaded_by?: string | null;
+          verified_at?: string | null;
+          version?: number | null;
         }
         Relationships: [
           {
@@ -684,43 +684,43 @@ export type Database = {
       }
       compliance_matches: {
         Row: {
-          confidence: number | null
-          created_at: string | null
-          document_id: string | null
+          confidence: number | null;
+          created_at: string | null;
+          document_id: string | null;
           id: string
-          notes: string | null
+          notes: string | null;
           organization_id: string
           requirement: string
-          requirement_type: string | null
+          requirement_type: string | null;
           status: string
           tender_id: string
-          updated_at: string | null
+          updated_at: string | null;
         }
         Insert: {
-          confidence?: number | null
-          created_at?: string | null
-          document_id?: string | null
+          confidence?: number | null;
+          created_at?: string | null;
+          document_id?: string | null;
           id?: string
-          notes?: string | null
+          notes?: string | null;
           organization_id: string
           requirement: string
-          requirement_type?: string | null
+          requirement_type?: string | null;
           status?: string
           tender_id: string
-          updated_at?: string | null
+          updated_at?: string | null;
         }
         Update: {
-          confidence?: number | null
-          created_at?: string | null
-          document_id?: string | null
+          confidence?: number | null;
+          created_at?: string | null;
+          document_id?: string | null;
           id?: string
-          notes?: string | null
+          notes?: string | null;
           organization_id?: string
           requirement?: string
-          requirement_type?: string | null
+          requirement_type?: string | null;
           status?: string
           tender_id?: string
-          updated_at?: string | null
+          updated_at?: string | null;
         }
         Relationships: [
           {
@@ -797,28 +797,28 @@ export type Database = {
       }
       dashboard_preferences: {
         Row: {
-          created_at: string | null
+          created_at: string | null;
           id: string
-          layout: Json | null
-          organization_id: string | null
-          profile_id: string | null
-          updated_at: string | null
+          layout: Json | null;
+          organization_id: string | null;
+          profile_id: string | null;
+          updated_at: string | null;
         }
         Insert: {
-          created_at?: string | null
+          created_at?: string | null;
           id?: string
-          layout?: Json | null
-          organization_id?: string | null
-          profile_id?: string | null
-          updated_at?: string | null
+          layout?: Json | null;
+          organization_id?: string | null;
+          profile_id?: string | null;
+          updated_at?: string | null;
         }
         Update: {
-          created_at?: string | null
+          created_at?: string | null;
           id?: string
-          layout?: Json | null
-          organization_id?: string | null
-          profile_id?: string | null
-          updated_at?: string | null
+          layout?: Json | null;
+          organization_id?: string | null;
+          profile_id?: string | null;
+          updated_at?: string | null;
         }
         Relationships: [
           {
@@ -853,56 +853,56 @@ export type Database = {
       }
       document_templates: {
         Row: {
-          created_at: string | null
-          document_type: string | null
+          created_at: string | null;
+          document_type: string | null;
           id: string
-          organization_id: string | null
-          template: Json | null
-          title: string | null
-          version: number | null
+          organization_id: string | null;
+          template: Json | null;
+          title: string | null;
+          version: number | null;
         }
         Insert: {
-          created_at?: string | null
-          document_type?: string | null
+          created_at?: string | null;
+          document_type?: string | null;
           id?: string
-          organization_id?: string | null
-          template?: Json | null
-          title?: string | null
-          version?: number | null
+          organization_id?: string | null;
+          template?: Json | null;
+          title?: string | null;
+          version?: number | null;
         }
         Update: {
-          created_at?: string | null
-          document_type?: string | null
+          created_at?: string | null;
+          document_type?: string | null;
           id?: string
-          organization_id?: string | null
-          template?: Json | null
-          title?: string | null
-          version?: number | null
+          organization_id?: string | null;
+          template?: Json | null;
+          title?: string | null;
+          version?: number | null;
         }
         Relationships: []
       }
       document_types: {
         Row: {
-          active: boolean | null
+          active: boolean | null;
           behavior: Database["public"]["Enums"]["document_behavior"]
           category: string
-          display_order: number | null
+          display_order: number | null;
           id: string
           name: string
         }
         Insert: {
-          active?: boolean | null
+          active?: boolean | null;
           behavior: Database["public"]["Enums"]["document_behavior"]
           category: string
-          display_order?: number | null
+          display_order?: number | null;
           id?: string
           name: string
         }
         Update: {
-          active?: boolean | null
+          active?: boolean | null;
           behavior?: Database["public"]["Enums"]["document_behavior"]
           category?: string
-          display_order?: number | null
+          display_order?: number | null;
           id?: string
           name?: string
         }
@@ -910,27 +910,27 @@ export type Database = {
       }
       document_usage_history: {
         Row: {
-          created_at: string | null
+          created_at: string | null;
           document_id: string
           id: string
           organization_id: string
-          proposal_id: string | null
+          proposal_id: string | null;
           tender_id: string
         }
         Insert: {
-          created_at?: string | null
+          created_at?: string | null;
           document_id: string
           id?: string
           organization_id: string
-          proposal_id?: string | null
+          proposal_id?: string | null;
           tender_id: string
         }
         Update: {
-          created_at?: string | null
+          created_at?: string | null;
           document_id?: string
           id?: string
           organization_id?: string
-          proposal_id?: string | null
+          proposal_id?: string | null;
           tender_id?: string
         }
         Relationships: [
@@ -1008,64 +1008,64 @@ export type Database = {
       }
       feature_flags: {
         Row: {
-          description: string | null
-          enabled: boolean | null
+          description: string | null;
+          enabled: boolean | null;
           key: string
         }
         Insert: {
-          description?: string | null
-          enabled?: boolean | null
+          description?: string | null;
+          enabled?: boolean | null;
           key: string
         }
         Update: {
-          description?: string | null
-          enabled?: boolean | null
+          description?: string | null;
+          enabled?: boolean | null;
           key?: string
         }
         Relationships: []
       }
       generated_documents: {
         Row: {
-          approved: boolean | null
-          content_markdown: string | null
-          created_at: string | null
+          approved: boolean | null;
+          content_markdown: string | null;
+          created_at: string | null;
           created_by: string | null;
           document_type: string
           id: string
           organization_id: string
-          storage_path: string | null
-          tender_id: string | null
-          title: string | null
-          updated_at: string | null
-          version: number | null
+          storage_path: string | null;
+          tender_id: string | null;
+          title: string | null;
+          updated_at: string | null;
+          version: number | null;
         }
         Insert: {
-          approved?: boolean | null
-          content_markdown?: string | null
-          created_at?: string | null
+          approved?: boolean | null;
+          content_markdown?: string | null;
+          created_at?: string | null;
           created_by?: string | null;
           document_type: string
           id?: string
           organization_id: string
-          storage_path?: string | null
-          tender_id?: string | null
-          title?: string | null
-          updated_at?: string | null
-          version?: number | null
+          storage_path?: string | null;
+          tender_id?: string | null;
+          title?: string | null;
+          updated_at?: string | null;
+          version?: number | null;
         }
         Update: {
-          approved?: boolean | null
-          content_markdown?: string | null
-          created_at?: string | null
+          approved?: boolean | null;
+          content_markdown?: string | null;
+          created_at?: string | null;
           created_by?: string | null;
           document_type?: string
           id?: string
           organization_id?: string
-          storage_path?: string | null
-          tender_id?: string | null
-          title?: string | null
-          updated_at?: string | null
-          version?: number | null
+          storage_path?: string | null;
+          tender_id?: string | null;
+          title?: string | null;
+          updated_at?: string | null;
+          version?: number | null;
         }
         Relationships: [
           {
@@ -1121,52 +1121,52 @@ export type Database = {
       }
       greeting_messages: {
         Row: {
-          active: boolean | null
-          display_order: number | null
-          greeting: string | null
+          active: boolean | null;
+          display_order: number | null;
+          greeting: string | null;
           id: string
         }
         Insert: {
-          active?: boolean | null
-          display_order?: number | null
-          greeting?: string | null
+          active?: boolean | null;
+          display_order?: number | null;
+          greeting?: string | null;
           id?: string
         }
         Update: {
-          active?: boolean | null
-          display_order?: number | null
-          greeting?: string | null
+          active?: boolean | null;
+          display_order?: number | null;
+          greeting?: string | null;
           id?: string
         }
         Relationships: []
       }
       notification_preferences: {
         Row: {
-          analysis_notifications: boolean | null
-          deadline_notifications: boolean | null
-          email_notifications: boolean | null
+          analysis_notifications: boolean | null;
+          deadline_notifications: boolean | null;
+          email_notifications: boolean | null;
           id: string
-          profile_id: string | null
-          proposal_notifications: boolean | null
-          renewal_notifications: boolean | null
+          profile_id: string | null;
+          proposal_notifications: boolean | null;
+          renewal_notifications: boolean | null;
         }
         Insert: {
-          analysis_notifications?: boolean | null
-          deadline_notifications?: boolean | null
-          email_notifications?: boolean | null
+          analysis_notifications?: boolean | null;
+          deadline_notifications?: boolean | null;
+          email_notifications?: boolean | null;
           id?: string
-          profile_id?: string | null
-          proposal_notifications?: boolean | null
-          renewal_notifications?: boolean | null
+          profile_id?: string | null;
+          proposal_notifications?: boolean | null;
+          renewal_notifications?: boolean | null;
         }
         Update: {
-          analysis_notifications?: boolean | null
-          deadline_notifications?: boolean | null
-          email_notifications?: boolean | null
+          analysis_notifications?: boolean | null;
+          deadline_notifications?: boolean | null;
+          email_notifications?: boolean | null;
           id?: string
-          profile_id?: string | null
-          proposal_notifications?: boolean | null
-          renewal_notifications?: boolean | null
+          profile_id?: string | null;
+          proposal_notifications?: boolean | null;
+          renewal_notifications?: boolean | null;
         }
         Relationships: [
           {
@@ -1180,106 +1180,106 @@ export type Database = {
       }
       notification_queue: {
         Row: {
-          created_at: string | null
+          created_at: string | null;
           id: string
-          is_sent: boolean | null
-          message: string | null
-          notification_type: string | null
-          organization_id: string | null
-          profile_id: string | null
-          title: string | null
+          is_sent: boolean | null;
+          message: string | null;
+          notification_type: string | null;
+          organization_id: string | null;
+          profile_id: string | null;
+          title: string | null;
         }
         Insert: {
-          created_at?: string | null
+          created_at?: string | null;
           id?: string
-          is_sent?: boolean | null
-          message?: string | null
-          notification_type?: string | null
-          organization_id?: string | null
-          profile_id?: string | null
-          title?: string | null
+          is_sent?: boolean | null;
+          message?: string | null;
+          notification_type?: string | null;
+          organization_id?: string | null;
+          profile_id?: string | null;
+          title?: string | null;
         }
         Update: {
-          created_at?: string | null
+          created_at?: string | null;
           id?: string
-          is_sent?: boolean | null
-          message?: string | null
-          notification_type?: string | null
-          organization_id?: string | null
-          profile_id?: string | null
-          title?: string | null
+          is_sent?: boolean | null;
+          message?: string | null;
+          notification_type?: string | null;
+          organization_id?: string | null;
+          profile_id?: string | null;
+          title?: string | null;
         }
         Relationships: []
       }
       notifications: {
         Row: {
-          body: string | null
-          created_at: string | null
+          body: string | null;
+          created_at: string | null;
           id: string
-          metadata: Json | null
-          organization_id: string | null
-          priority: string | null
-          read: boolean | null
-          title: string | null
-          type: string | null
-          user_id: string | null
+          metadata: Json | null;
+          organization_id: string | null;
+          priority: string | null;
+          read: boolean | null;
+          title: string | null;
+          type: string | null;
+          user_id: string | null;
         }
         Insert: {
-          body?: string | null
-          created_at?: string | null
+          body?: string | null;
+          created_at?: string | null;
           id?: string
-          metadata?: Json | null
-          organization_id?: string | null
-          priority?: string | null
-          read?: boolean | null
-          title?: string | null
-          type?: string | null
-          user_id?: string | null
+          metadata?: Json | null;
+          organization_id?: string | null;
+          priority?: string | null;
+          read?: boolean | null;
+          title?: string | null;
+          type?: string | null;
+          user_id?: string | null;
         }
         Update: {
-          body?: string | null
-          created_at?: string | null
+          body?: string | null;
+          created_at?: string | null;
           id?: string
-          metadata?: Json | null
-          organization_id?: string | null
-          priority?: string | null
-          read?: boolean | null
-          title?: string | null
-          type?: string | null
-          user_id?: string | null
+          metadata?: Json | null;
+          organization_id?: string | null;
+          priority?: string | null;
+          read?: boolean | null;
+          title?: string | null;
+          type?: string | null;
+          user_id?: string | null;
         }
         Relationships: []
       }
       organization_health: {
         Row: {
-          activity_score: number | null
-          compliance_score: number | null
-          document_score: number | null
-          health_score: number | null
-          last_calculated: string | null
+          activity_score: number | null;
+          compliance_score: number | null;
+          document_score: number | null;
+          health_score: number | null;
+          last_calculated: string | null;
           organization_id: string
-          readiness_score: number | null
-          risk_level: string | null
+          readiness_score: number | null;
+          risk_level: string | null;
         }
         Insert: {
-          activity_score?: number | null
-          compliance_score?: number | null
-          document_score?: number | null
-          health_score?: number | null
-          last_calculated?: string | null
+          activity_score?: number | null;
+          compliance_score?: number | null;
+          document_score?: number | null;
+          health_score?: number | null;
+          last_calculated?: string | null;
           organization_id: string
-          readiness_score?: number | null
-          risk_level?: string | null
+          readiness_score?: number | null;
+          risk_level?: string | null;
         }
         Update: {
-          activity_score?: number | null
-          compliance_score?: number | null
-          document_score?: number | null
-          health_score?: number | null
-          last_calculated?: string | null
+          activity_score?: number | null;
+          compliance_score?: number | null;
+          document_score?: number | null;
+          health_score?: number | null;
+          last_calculated?: string | null;
           organization_id?: string
-          readiness_score?: number | null
-          risk_level?: string | null
+          readiness_score?: number | null;
+          risk_level?: string | null;
         }
         Relationships: [
           {
@@ -1308,27 +1308,27 @@ export type Database = {
       organization_members: {
         Row: {
           id: string
-          is_owner: boolean | null
-          joined_at: string | null
-          organization_id: string | null
-          profile_id: string | null
-          role_id: string | null
+          is_owner: boolean | null;
+          joined_at: string | null;
+          organization_id: string | null;
+          profile_id: string | null;
+          role_id: string | null;
         }
         Insert: {
           id?: string
-          is_owner?: boolean | null
-          joined_at?: string | null
-          organization_id?: string | null
-          profile_id?: string | null
-          role_id?: string | null
+          is_owner?: boolean | null;
+          joined_at?: string | null;
+          organization_id?: string | null;
+          profile_id?: string | null;
+          role_id?: string | null;
         }
         Update: {
           id?: string
-          is_owner?: boolean | null
-          joined_at?: string | null
-          organization_id?: string | null
-          profile_id?: string | null
-          role_id?: string | null
+          is_owner?: boolean | null;
+          joined_at?: string | null;
+          organization_id?: string | null;
+          profile_id?: string | null;
+          role_id?: string | null;
         }
         Relationships: [
           {
@@ -1370,40 +1370,40 @@ export type Database = {
       }
       organization_metrics: {
         Row: {
-          active_documents: number | null
-          average_readiness_score: number | null
-          expired_documents: number | null
-          expiring_documents: number | null
+          active_documents: number | null;
+          average_readiness_score: number | null;
+          expired_documents: number | null;
+          expiring_documents: number | null;
           id: string
           organization_id: string
-          proposals_generated: number | null
-          tenders_analyzed: number | null
-          tenders_uploaded: number | null
-          updated_at: string | null
+          proposals_generated: number | null;
+          tenders_analyzed: number | null;
+          tenders_uploaded: number | null;
+          updated_at: string | null;
         }
         Insert: {
-          active_documents?: number | null
-          average_readiness_score?: number | null
-          expired_documents?: number | null
-          expiring_documents?: number | null
+          active_documents?: number | null;
+          average_readiness_score?: number | null;
+          expired_documents?: number | null;
+          expiring_documents?: number | null;
           id?: string
           organization_id: string
-          proposals_generated?: number | null
-          tenders_analyzed?: number | null
-          tenders_uploaded?: number | null
-          updated_at?: string | null
+          proposals_generated?: number | null;
+          tenders_analyzed?: number | null;
+          tenders_uploaded?: number | null;
+          updated_at?: string | null;
         }
         Update: {
-          active_documents?: number | null
-          average_readiness_score?: number | null
-          expired_documents?: number | null
-          expiring_documents?: number | null
+          active_documents?: number | null;
+          average_readiness_score?: number | null;
+          expired_documents?: number | null;
+          expiring_documents?: number | null;
           id?: string
           organization_id?: string
-          proposals_generated?: number | null
-          tenders_analyzed?: number | null
-          tenders_uploaded?: number | null
-          updated_at?: string | null
+          proposals_generated?: number | null;
+          tenders_analyzed?: number | null;
+          tenders_uploaded?: number | null;
+          updated_at?: string | null;
         }
         Relationships: [
           {
@@ -1431,28 +1431,28 @@ export type Database = {
       }
       organization_readiness_history: {
         Row: {
-          assessed_at: string | null
-          assessed_by: string | null
+          assessed_at: string | null;
+          assessed_by: string | null;
           id: string
           organization_id: string
           readiness_score: number
-          readiness_status: string | null
+          readiness_status: string | null;
         }
         Insert: {
-          assessed_at?: string | null
-          assessed_by?: string | null
+          assessed_at?: string | null;
+          assessed_by?: string | null;
           id?: string
           organization_id: string
           readiness_score: number
-          readiness_status?: string | null
+          readiness_status?: string | null;
         }
         Update: {
-          assessed_at?: string | null
-          assessed_by?: string | null
+          assessed_at?: string | null;
+          assessed_by?: string | null;
           id?: string
           organization_id?: string
           readiness_score?: number
-          readiness_status?: string | null
+          readiness_status?: string | null;
         }
         Relationships: [
           {
@@ -1480,146 +1480,146 @@ export type Database = {
       }
       organization_statistics: {
         Row: {
-          active_documents: number | null
-          expired_documents: number | null
-          lost_tenders: number | null
+          active_documents: number | null;
+          expired_documents: number | null;
+          lost_tenders: number | null;
           organization_id: string
-          readiness_average: number | null
-          total_documents: number | null
-          total_tenders: number | null
-          updated_at: string | null
-          won_tenders: number | null
+          readiness_average: number | null;
+          total_documents: number | null;
+          total_tenders: number | null;
+          updated_at: string | null;
+          won_tenders: number | null;
         }
         Insert: {
-          active_documents?: number | null
-          expired_documents?: number | null
-          lost_tenders?: number | null
+          active_documents?: number | null;
+          expired_documents?: number | null;
+          lost_tenders?: number | null;
           organization_id: string
-          readiness_average?: number | null
-          total_documents?: number | null
-          total_tenders?: number | null
-          updated_at?: string | null
-          won_tenders?: number | null
+          readiness_average?: number | null;
+          total_documents?: number | null;
+          total_tenders?: number | null;
+          updated_at?: string | null;
+          won_tenders?: number | null;
         }
         Update: {
-          active_documents?: number | null
-          expired_documents?: number | null
-          lost_tenders?: number | null
+          active_documents?: number | null;
+          expired_documents?: number | null;
+          lost_tenders?: number | null;
           organization_id?: string
-          readiness_average?: number | null
-          total_documents?: number | null
-          total_tenders?: number | null
-          updated_at?: string | null
-          won_tenders?: number | null
+          readiness_average?: number | null;
+          total_documents?: number | null;
+          total_tenders?: number | null;
+          updated_at?: string | null;
+          won_tenders?: number | null;
         }
         Relationships: []
       }
       organizations: {
         Row: {
-          address: string | null
-          city: string | null
-          country: string | null
-          created_at: string | null
-          currency: string | null
-          email: string | null
+          address: string | null;
+          city: string | null;
+          country: string | null;
+          created_at: string | null;
+          currency: string | null;
+          email: string | null;
           id: string
-          industry: string | null
-          last_assessed_at: string | null
-          logo_url: string | null
+          industry: string | null;
+          last_assessed_at: string | null;
+          logo_url: string | null;
           name: string
           organization_type:
             | Database["public"]["Enums"]["organization_type"]
-            | null
-          phone: string | null
-          primary_color: string | null
-          readiness_score: number | null
-          readiness_status: string | null
-          secondary_color: string | null
+            | null;
+          phone: string | null;
+          primary_color: string | null;
+          readiness_score: number | null;
+          readiness_status: string | null;
+          secondary_color: string | null;
           slug: string
-          state: string | null
-          status: Database["public"]["Enums"]["record_status"] | null
-          timezone: string | null
-          updated_at: string | null
-          website: string | null
+          state: string | null;
+          status: Database["public"]["Enums"]["record_status"] | null;
+          timezone: string | null;
+          updated_at: string | null;
+          website: string | null;
         }
         Insert: {
-          address?: string | null
-          city?: string | null
-          country?: string | null
-          created_at?: string | null
-          currency?: string | null
-          email?: string | null
+          address?: string | null;
+          city?: string | null;
+          country?: string | null;
+          created_at?: string | null;
+          currency?: string | null;
+          email?: string | null;
           id?: string
-          industry?: string | null
-          last_assessed_at?: string | null
-          logo_url?: string | null
+          industry?: string | null;
+          last_assessed_at?: string | null;
+          logo_url?: string | null;
           name: string
           organization_type?:
             | Database["public"]["Enums"]["organization_type"]
-            | null
-          phone?: string | null
-          primary_color?: string | null
-          readiness_score?: number | null
-          readiness_status?: string | null
-          secondary_color?: string | null
+            | null;
+          phone?: string | null;
+          primary_color?: string | null;
+          readiness_score?: number | null;
+          readiness_status?: string | null;
+          secondary_color?: string | null;
           slug: string
-          state?: string | null
-          status?: Database["public"]["Enums"]["record_status"] | null
-          timezone?: string | null
-          updated_at?: string | null
-          website?: string | null
+          state?: string | null;
+          status?: Database["public"]["Enums"]["record_status"] | null;
+          timezone?: string | null;
+          updated_at?: string | null;
+          website?: string | null;
         }
         Update: {
-          address?: string | null
-          city?: string | null
-          country?: string | null
-          created_at?: string | null
-          currency?: string | null
-          email?: string | null
+          address?: string | null;
+          city?: string | null;
+          country?: string | null;
+          created_at?: string | null;
+          currency?: string | null;
+          email?: string | null;
           id?: string
-          industry?: string | null
-          last_assessed_at?: string | null
-          logo_url?: string | null
+          industry?: string | null;
+          last_assessed_at?: string | null;
+          logo_url?: string | null;
           name?: string
           organization_type?:
             | Database["public"]["Enums"]["organization_type"]
-            | null
-          phone?: string | null
-          primary_color?: string | null
-          readiness_score?: number | null
-          readiness_status?: string | null
-          secondary_color?: string | null
+            | null;
+          phone?: string | null;
+          primary_color?: string | null;
+          readiness_score?: number | null;
+          readiness_status?: string | null;
+          secondary_color?: string | null;
           slug?: string
-          state?: string | null
-          status?: Database["public"]["Enums"]["record_status"] | null
-          timezone?: string | null
-          updated_at?: string | null
-          website?: string | null
+          state?: string | null;
+          status?: Database["public"]["Enums"]["record_status"] | null;
+          timezone?: string | null;
+          updated_at?: string | null;
+          website?: string | null;
         }
         Relationships: []
       }
       permissions: {
         Row: {
-          created_at: string | null
-          description: string | null
+          created_at: string | null;
+          description: string | null;
           id: string
-          module: string | null
+          module: string | null;
           name: string
           permission_key: string
         }
         Insert: {
-          created_at?: string | null
-          description?: string | null
+          created_at?: string | null;
+          description?: string | null;
           id?: string
-          module?: string | null
+          module?: string | null;
           name: string
           permission_key: string
         }
         Update: {
-          created_at?: string | null
-          description?: string | null
+          created_at?: string | null;
+          description?: string | null;
           id?: string
-          module?: string | null
+          module?: string | null;
           name?: string
           permission_key?: string
         }
@@ -1627,70 +1627,70 @@ export type Database = {
       }
       procurement_calendar: {
         Row: {
-          created_at: string | null
-          event_date: string | null
-          event_type: string | null
+          created_at: string | null;
+          event_date: string | null;
+          event_type: string | null;
           id: string
-          organization_id: string | null
-          reference_id: string | null
-          title: string | null
+          organization_id: string | null;
+          reference_id: string | null;
+          title: string | null;
         }
         Insert: {
-          created_at?: string | null
-          event_date?: string | null
-          event_type?: string | null
+          created_at?: string | null;
+          event_date?: string | null;
+          event_type?: string | null;
           id?: string
-          organization_id?: string | null
-          reference_id?: string | null
-          title?: string | null
+          organization_id?: string | null;
+          reference_id?: string | null;
+          title?: string | null;
         }
         Update: {
-          created_at?: string | null
-          event_date?: string | null
-          event_type?: string | null
+          created_at?: string | null;
+          event_date?: string | null;
+          event_type?: string | null;
           id?: string
-          organization_id?: string | null
-          reference_id?: string | null
-          title?: string | null
+          organization_id?: string | null;
+          reference_id?: string | null;
+          title?: string | null;
         }
         Relationships: []
       }
       procurement_events: {
         Row: {
-          created_at: string | null
+          created_at: string | null;
           created_by: string | null;
-          description: string | null
-          event_date: string | null
-          event_type: string | null
+          description: string | null;
+          event_date: string | null;
+          event_type: string | null;
           id: string
-          metadata: Json | null
+          metadata: Json | null;
           organization_id: string
-          tender_id: string | null
-          title: string | null
+          tender_id: string | null;
+          title: string | null;
         }
         Insert: {
-          created_at?: string | null
+          created_at?: string | null;
           created_by?: string | null;
-          description?: string | null
-          event_date?: string | null
-          event_type?: string | null
+          description?: string | null;
+          event_date?: string | null;
+          event_type?: string | null;
           id?: string
-          metadata?: Json | null
+          metadata?: Json | null;
           organization_id: string
-          tender_id?: string | null
-          title?: string | null
+          tender_id?: string | null;
+          title?: string | null;
         }
         Update: {
-          created_at?: string | null
+          created_at?: string | null;
           created_by?: string | null;
-          description?: string | null
-          event_date?: string | null
-          event_type?: string | null
+          description?: string | null;
+          event_date?: string | null;
+          event_type?: string | null;
           id?: string
-          metadata?: Json | null
+          metadata?: Json | null;
           organization_id?: string
-          tender_id?: string | null
-          title?: string | null
+          tender_id?: string | null;
+          title?: string | null;
         }
         Relationships: [
           {
@@ -1718,73 +1718,73 @@ export type Database = {
       }
       procurement_knowledge: {
         Row: {
-          category: string | null
-          confidence: number | null
-          content: string | null
-          created_at: string | null
+          category: string | null;
+          confidence: number | null;
+          content: string | null;
+          created_at: string | null;
           id: string
-          metadata: Json | null
-          organization_id: string | null
-          source: string | null
-          title: string | null
+          metadata: Json | null;
+          organization_id: string | null;
+          source: string | null;
+          title: string | null;
         }
         Insert: {
-          category?: string | null
-          confidence?: number | null
-          content?: string | null
-          created_at?: string | null
+          category?: string | null;
+          confidence?: number | null;
+          content?: string | null;
+          created_at?: string | null;
           id?: string
-          metadata?: Json | null
-          organization_id?: string | null
-          source?: string | null
-          title?: string | null
+          metadata?: Json | null;
+          organization_id?: string | null;
+          source?: string | null;
+          title?: string | null;
         }
         Update: {
-          category?: string | null
-          confidence?: number | null
-          content?: string | null
-          created_at?: string | null
+          category?: string | null;
+          confidence?: number | null;
+          content?: string | null;
+          created_at?: string | null;
           id?: string
-          metadata?: Json | null
-          organization_id?: string | null
-          source?: string | null
-          title?: string | null
+          metadata?: Json | null;
+          organization_id?: string | null;
+          source?: string | null;
+          title?: string | null;
         }
         Relationships: []
       }
       procurement_notifications: {
         Row: {
-          created_at: string | null
+          created_at: string | null;
           id: string
-          is_read: boolean | null
-          message: string | null
-          metadata: Json | null
-          notification_type: string | null
-          organization_id: string | null
-          profile_id: string | null
-          title: string | null
+          is_read: boolean | null;
+          message: string | null;
+          metadata: Json | null;
+          notification_type: string | null;
+          organization_id: string | null;
+          profile_id: string | null;
+          title: string | null;
         }
         Insert: {
-          created_at?: string | null
+          created_at?: string | null;
           id?: string
-          is_read?: boolean | null
-          message?: string | null
-          metadata?: Json | null
-          notification_type?: string | null
-          organization_id?: string | null
-          profile_id?: string | null
-          title?: string | null
+          is_read?: boolean | null;
+          message?: string | null;
+          metadata?: Json | null;
+          notification_type?: string | null;
+          organization_id?: string | null;
+          profile_id?: string | null;
+          title?: string | null;
         }
         Update: {
-          created_at?: string | null
+          created_at?: string | null;
           id?: string
-          is_read?: boolean | null
-          message?: string | null
-          metadata?: Json | null
-          notification_type?: string | null
-          organization_id?: string | null
-          profile_id?: string | null
-          title?: string | null
+          is_read?: boolean | null;
+          message?: string | null;
+          metadata?: Json | null;
+          notification_type?: string | null;
+          organization_id?: string | null;
+          profile_id?: string | null;
+          title?: string | null;
         }
         Relationships: [
           {
@@ -1819,160 +1819,160 @@ export type Database = {
       }
       procurement_tasks: {
         Row: {
-          assigned_to: string | null
+          assigned_to: string | null;
           completed_at: string | null;
-          created_at: string | null
+          created_at: string | null;
           created_by: string | null;
-          due_date: string | null
+          due_date: string | null;
           id: string
-          organization_id: string | null
-          priority: string | null
-          status: string | null
-          task: string | null
-          tender_id: string | null
+          organization_id: string | null;
+          priority: string | null;
+          status: string | null;
+          task: string | null;
+          tender_id: string | null;
           updated_at: string;
         }
         Insert: {
-          assigned_to?: string | null
+          assigned_to?: string | null;
           completed_at?: string | null;
-          created_at?: string | null
+          created_at?: string | null;
           created_by?: string | null;
-          due_date?: string | null
+          due_date?: string | null;
           id?: string
-          organization_id?: string | null
-          priority?: string | null
-          status?: string | null
-          task?: string | null
-          tender_id?: string | null
+          organization_id?: string | null;
+          priority?: string | null;
+          status?: string | null;
+          task?: string | null;
+          tender_id?: string | null;
           updated_at?: string;
         }
         Update: {
-          assigned_to?: string | null
+          assigned_to?: string | null;
           completed_at?: string | null;
-          created_at?: string | null
+          created_at?: string | null;
           created_by?: string | null;
-          due_date?: string | null
+          due_date?: string | null;
           id?: string
-          organization_id?: string | null
-          priority?: string | null
-          status?: string | null
-          task?: string | null
-          tender_id?: string | null
+          organization_id?: string | null;
+          priority?: string | null;
+          status?: string | null;
+          task?: string | null;
+          tender_id?: string | null;
           updated_at?: string;
         }
         Relationships: []
       }
       procurement_tips: {
         Row: {
-          active: boolean | null
-          category: string | null
-          color: string | null
-          created_at: string | null
-          display_order: number | null
-          icon: string | null
+          active: boolean | null;
+          category: string | null;
+          color: string | null;
+          created_at: string | null;
+          display_order: number | null;
+          icon: string | null;
           id: string
           tip: string
-          title: string | null
+          title: string | null;
         }
         Insert: {
-          active?: boolean | null
-          category?: string | null
-          color?: string | null
-          created_at?: string | null
-          display_order?: number | null
-          icon?: string | null
+          active?: boolean | null;
+          category?: string | null;
+          color?: string | null;
+          created_at?: string | null;
+          display_order?: number | null;
+          icon?: string | null;
           id?: string
           tip: string
-          title?: string | null
+          title?: string | null;
         }
         Update: {
-          active?: boolean | null
-          category?: string | null
-          color?: string | null
-          created_at?: string | null
-          display_order?: number | null
-          icon?: string | null
+          active?: boolean | null;
+          category?: string | null;
+          color?: string | null;
+          created_at?: string | null;
+          display_order?: number | null;
+          icon?: string | null;
           id?: string
           tip?: string
-          title?: string | null
+          title?: string | null;
         }
         Relationships: []
       }
       profiles: {
         Row: {
           auth_user_id: string
-          avatar_url: string | null
-          created_at: string | null
-          default_organization_id: string | null
-          display_name: string | null
-          first_name: string | null
+          avatar_url: string | null;
+          created_at: string | null;
+          default_organization_id: string | null;
+          display_name: string | null;
+          first_name: string | null;
           id: string
-          last_name: string | null
-          phone: string | null
-          status: Database["public"]["Enums"]["record_status"] | null
-          updated_at: string | null
+          last_name: string | null;
+          phone: string | null;
+          status: Database["public"]["Enums"]["record_status"] | null;
+          updated_at: string | null;
         }
         Insert: {
           auth_user_id: string
-          avatar_url?: string | null
-          created_at?: string | null
-          default_organization_id?: string | null
-          display_name?: string | null
-          first_name?: string | null
+          avatar_url?: string | null;
+          created_at?: string | null;
+          default_organization_id?: string | null;
+          display_name?: string | null;
+          first_name?: string | null;
           id?: string
-          last_name?: string | null
-          phone?: string | null
-          status?: Database["public"]["Enums"]["record_status"] | null
-          updated_at?: string | null
+          last_name?: string | null;
+          phone?: string | null;
+          status?: Database["public"]["Enums"]["record_status"] | null;
+          updated_at?: string | null;
         }
         Update: {
           auth_user_id?: string
-          avatar_url?: string | null
-          created_at?: string | null
-          default_organization_id?: string | null
-          display_name?: string | null
-          first_name?: string | null
+          avatar_url?: string | null;
+          created_at?: string | null;
+          default_organization_id?: string | null;
+          display_name?: string | null;
+          first_name?: string | null;
           id?: string
-          last_name?: string | null
-          phone?: string | null
-          status?: Database["public"]["Enums"]["record_status"] | null
-          updated_at?: string | null
+          last_name?: string | null;
+          phone?: string | null;
+          status?: Database["public"]["Enums"]["record_status"] | null;
+          updated_at?: string | null;
         }
         Relationships: []
       }
       proposal_templates: {
         Row: {
-          created_at: string | null
+          created_at: string | null;
           created_by: string | null;
           id: string
-          is_default: boolean | null
-          organization_id: string | null
-          proposal_type: string | null
-          storage_path: string | null
+          is_default: boolean | null;
+          organization_id: string | null;
+          proposal_type: string | null;
+          storage_path: string | null;
           template_name: string
-          version: number | null
+          version: number | null;
         }
         Insert: {
-          created_at?: string | null
+          created_at?: string | null;
           created_by?: string | null;
           id?: string
-          is_default?: boolean | null
-          organization_id?: string | null
-          proposal_type?: string | null
-          storage_path?: string | null
+          is_default?: boolean | null;
+          organization_id?: string | null;
+          proposal_type?: string | null;
+          storage_path?: string | null;
           template_name: string
-          version?: number | null
+          version?: number | null;
         }
         Update: {
-          created_at?: string | null
+          created_at?: string | null;
           created_by?: string | null;
           id?: string
-          is_default?: boolean | null
-          organization_id?: string | null
-          proposal_type?: string | null
-          storage_path?: string | null
+          is_default?: boolean | null;
+          organization_id?: string | null;
+          proposal_type?: string | null;
+          storage_path?: string | null;
           template_name?: string
-          version?: number | null
+          version?: number | null;
         }
         Relationships: [
           {
@@ -2007,31 +2007,31 @@ export type Database = {
       }
       proposal_versions: {
         Row: {
-          created_at: string | null
-          generated_by: string | null
+          created_at: string | null;
+          generated_by: string | null;
           id: string
-          organization_id: string | null
-          storage_path: string | null
-          tender_id: string | null
-          version_number: number | null
+          organization_id: string | null;
+          storage_path: string | null;
+          tender_id: string | null;
+          version_number: number | null;
         }
         Insert: {
-          created_at?: string | null
-          generated_by?: string | null
+          created_at?: string | null;
+          generated_by?: string | null;
           id?: string
-          organization_id?: string | null
-          storage_path?: string | null
-          tender_id?: string | null
-          version_number?: number | null
+          organization_id?: string | null;
+          storage_path?: string | null;
+          tender_id?: string | null;
+          version_number?: number | null;
         }
         Update: {
-          created_at?: string | null
-          generated_by?: string | null
+          created_at?: string | null;
+          generated_by?: string | null;
           id?: string
-          organization_id?: string | null
-          storage_path?: string | null
-          tender_id?: string | null
-          version_number?: number | null
+          organization_id?: string | null;
+          storage_path?: string | null;
+          tender_id?: string | null;
+          version_number?: number | null;
         }
         Relationships: [
           {
@@ -2087,34 +2087,34 @@ export type Database = {
       }
       readiness_history: {
         Row: {
-          created_at: string | null
-          expired: number | null
+          created_at: string | null;
+          expired: number | null;
           id: string
-          matched: number | null
-          missing: number | null
-          organization_id: string | null
-          score: number | null
-          tender_id: string | null
+          matched: number | null;
+          missing: number | null;
+          organization_id: string | null;
+          score: number | null;
+          tender_id: string | null;
         }
         Insert: {
-          created_at?: string | null
-          expired?: number | null
+          created_at?: string | null;
+          expired?: number | null;
           id?: string
-          matched?: number | null
-          missing?: number | null
-          organization_id?: string | null
-          score?: number | null
-          tender_id?: string | null
+          matched?: number | null;
+          missing?: number | null;
+          organization_id?: string | null;
+          score?: number | null;
+          tender_id?: string | null;
         }
         Update: {
-          created_at?: string | null
-          expired?: number | null
+          created_at?: string | null;
+          expired?: number | null;
           id?: string
-          matched?: number | null
-          missing?: number | null
-          organization_id?: string | null
-          score?: number | null
-          tender_id?: string | null
+          matched?: number | null;
+          missing?: number | null;
+          organization_id?: string | null;
+          score?: number | null;
+          tender_id?: string | null;
         }
         Relationships: []
       }
@@ -2150,34 +2150,34 @@ export type Database = {
       }
       roles: {
         Row: {
-          created_at: string | null
-          description: string | null
+          created_at: string | null;
+          description: string | null;
           id: string
-          is_system_role: boolean | null
+          is_system_role: boolean | null;
           name: string
-          organization_id: string | null
-          status: Database["public"]["Enums"]["record_status"] | null
-          updated_at: string | null
+          organization_id: string | null;
+          status: Database["public"]["Enums"]["record_status"] | null;
+          updated_at: string | null;
         }
         Insert: {
-          created_at?: string | null
-          description?: string | null
+          created_at?: string | null;
+          description?: string | null;
           id?: string
-          is_system_role?: boolean | null
+          is_system_role?: boolean | null;
           name: string
-          organization_id?: string | null
-          status?: Database["public"]["Enums"]["record_status"] | null
-          updated_at?: string | null
+          organization_id?: string | null;
+          status?: Database["public"]["Enums"]["record_status"] | null;
+          updated_at?: string | null;
         }
         Update: {
-          created_at?: string | null
-          description?: string | null
+          created_at?: string | null;
+          description?: string | null;
           id?: string
-          is_system_role?: boolean | null
+          is_system_role?: boolean | null;
           name?: string
-          organization_id?: string | null
-          status?: Database["public"]["Enums"]["record_status"] | null
-          updated_at?: string | null
+          organization_id?: string | null;
+          status?: Database["public"]["Enums"]["record_status"] | null;
+          updated_at?: string | null;
         }
         Relationships: [
           {
@@ -2205,112 +2205,112 @@ export type Database = {
       }
       tender_decisions: {
         Row: {
-          created_at: string | null
-          decision: string | null
+          created_at: string | null;
+          decision: string | null;
           id: string
-          organization_id: string | null
-          reason: string | null
-          tender_id: string | null
+          organization_id: string | null;
+          reason: string | null;
+          tender_id: string | null;
         }
         Insert: {
-          created_at?: string | null
-          decision?: string | null
+          created_at?: string | null;
+          decision?: string | null;
           id?: string
-          organization_id?: string | null
-          reason?: string | null
-          tender_id?: string | null
+          organization_id?: string | null;
+          reason?: string | null;
+          tender_id?: string | null;
         }
         Update: {
-          created_at?: string | null
-          decision?: string | null
+          created_at?: string | null;
+          decision?: string | null;
           id?: string
-          organization_id?: string | null
-          reason?: string | null
-          tender_id?: string | null
+          organization_id?: string | null;
+          reason?: string | null;
+          tender_id?: string | null;
         }
         Relationships: []
       }
       tender_eligibility: {
         Row: {
-          eligibility_score: number | null
-          expired: number | null
-          generated_at: string | null
+          eligibility_score: number | null;
+          expired: number | null;
+          generated_at: string | null;
           id: string
-          matched: number | null
-          missing: number | null
-          organization_id: string | null
-          tender_id: string | null
+          matched: number | null;
+          missing: number | null;
+          organization_id: string | null;
+          tender_id: string | null;
         }
         Insert: {
-          eligibility_score?: number | null
-          expired?: number | null
-          generated_at?: string | null
+          eligibility_score?: number | null;
+          expired?: number | null;
+          generated_at?: string | null;
           id?: string
-          matched?: number | null
-          missing?: number | null
-          organization_id?: string | null
-          tender_id?: string | null
+          matched?: number | null;
+          missing?: number | null;
+          organization_id?: string | null;
+          tender_id?: string | null;
         }
         Update: {
-          eligibility_score?: number | null
-          expired?: number | null
-          generated_at?: string | null
+          eligibility_score?: number | null;
+          expired?: number | null;
+          generated_at?: string | null;
           id?: string
-          matched?: number | null
-          missing?: number | null
-          organization_id?: string | null
-          tender_id?: string | null
+          matched?: number | null;
+          missing?: number | null;
+          organization_id?: string | null;
+          tender_id?: string | null;
         }
         Relationships: []
       }
       tender_files: {
         Row: {
-          analysis_json: Json | null
-          created_at: string | null
-          extracted_text: string | null
+          analysis_json: Json | null;
+          created_at: string | null;
+          extracted_text: string | null;
           file_name: string
-          file_size: number | null
-          file_type: string | null
+          file_size: number | null;
+          file_type: string | null;
           id: string
-          mime_type: string | null
+          mime_type: string | null;
           organization_id: string
-          sha256_hash: string | null
+          sha256_hash: string | null;
           storage_path: string
           tender_id: string
-          updated_at: string | null
-          uploaded_by: string | null
+          updated_at: string | null;
+          uploaded_by: string | null;
         }
         Insert: {
-          analysis_json?: Json | null
-          created_at?: string | null
-          extracted_text?: string | null
+          analysis_json?: Json | null;
+          created_at?: string | null;
+          extracted_text?: string | null;
           file_name: string
-          file_size?: number | null
-          file_type?: string | null
+          file_size?: number | null;
+          file_type?: string | null;
           id?: string
-          mime_type?: string | null
+          mime_type?: string | null;
           organization_id: string
-          sha256_hash?: string | null
+          sha256_hash?: string | null;
           storage_path: string
           tender_id: string
-          updated_at?: string | null
-          uploaded_by?: string | null
+          updated_at?: string | null;
+          uploaded_by?: string | null;
         }
         Update: {
-          analysis_json?: Json | null
-          created_at?: string | null
-          extracted_text?: string | null
+          analysis_json?: Json | null;
+          created_at?: string | null;
+          extracted_text?: string | null;
           file_name?: string
-          file_size?: number | null
-          file_type?: string | null
+          file_size?: number | null;
+          file_type?: string | null;
           id?: string
-          mime_type?: string | null
+          mime_type?: string | null;
           organization_id?: string
-          sha256_hash?: string | null
+          sha256_hash?: string | null;
           storage_path?: string
           tender_id?: string
-          updated_at?: string | null
-          uploaded_by?: string | null
+          updated_at?: string | null;
+          uploaded_by?: string | null;
         }
         Relationships: [
           {
@@ -2366,43 +2366,43 @@ export type Database = {
       }
       tender_outcomes: {
         Row: {
-          contract_value: number | null
-          created_at: string | null
-          entered_by: string | null
+          contract_value: number | null;
+          created_at: string | null;
+          entered_by: string | null;
           id: string
-          lessons_learned: string | null
+          lessons_learned: string | null;
           organization_id: string
           outcome: string
-          reason_for_loss: string | null
+          reason_for_loss: string | null;
           tender_id: string
-          updated_at: string | null
-          winning_company: string | null
+          updated_at: string | null;
+          winning_company: string | null;
         }
         Insert: {
-          contract_value?: number | null
-          created_at?: string | null
-          entered_by?: string | null
+          contract_value?: number | null;
+          created_at?: string | null;
+          entered_by?: string | null;
           id?: string
-          lessons_learned?: string | null
+          lessons_learned?: string | null;
           organization_id: string
           outcome: string
-          reason_for_loss?: string | null
+          reason_for_loss?: string | null;
           tender_id: string
-          updated_at?: string | null
-          winning_company?: string | null
+          updated_at?: string | null;
+          winning_company?: string | null;
         }
         Update: {
-          contract_value?: number | null
-          created_at?: string | null
-          entered_by?: string | null
+          contract_value?: number | null;
+          created_at?: string | null;
+          entered_by?: string | null;
           id?: string
-          lessons_learned?: string | null
+          lessons_learned?: string | null;
           organization_id?: string
           outcome?: string
-          reason_for_loss?: string | null
+          reason_for_loss?: string | null;
           tender_id?: string
-          updated_at?: string | null
-          winning_company?: string | null
+          updated_at?: string | null;
+          winning_company?: string | null;
         }
         Relationships: [
           {
@@ -2452,51 +2452,51 @@ export type Database = {
       tender_requirements: {
         Row: {
           category: string
-          confidence_score: number | null
-          created_at: string | null
-          display_order: number | null
-          explanation: string | null
+          confidence_score: number | null;
+          created_at: string | null;
+          display_order: number | null;
+          explanation: string | null;
           id: string
-          matched_document_id: string | null
+          matched_document_id: string | null;
           organization_id: string
-          requirement_name: string | null
+          requirement_name: string | null;
           requirement_text: string
-          source: Database["public"]["Enums"]["requirement_source"] | null
-          status: Database["public"]["Enums"]["requirement_status"] | null
+          source: Database["public"]["Enums"]["requirement_source"] | null;
+          status: Database["public"]["Enums"]["requirement_status"] | null;
           tender_id: string
-          updated_at: string | null
+          updated_at: string | null;
         }
         Insert: {
           category: string
-          confidence_score?: number | null
-          created_at?: string | null
-          display_order?: number | null
-          explanation?: string | null
+          confidence_score?: number | null;
+          created_at?: string | null;
+          display_order?: number | null;
+          explanation?: string | null;
           id?: string
-          matched_document_id?: string | null
+          matched_document_id?: string | null;
           organization_id: string
-          requirement_name?: string | null
+          requirement_name?: string | null;
           requirement_text: string
-          source?: Database["public"]["Enums"]["requirement_source"] | null
-          status?: Database["public"]["Enums"]["requirement_status"] | null
+          source?: Database["public"]["Enums"]["requirement_source"] | null;
+          status?: Database["public"]["Enums"]["requirement_status"] | null;
           tender_id: string
-          updated_at?: string | null
+          updated_at?: string | null;
         }
         Update: {
           category?: string
-          confidence_score?: number | null
-          created_at?: string | null
-          display_order?: number | null
-          explanation?: string | null
+          confidence_score?: number | null;
+          created_at?: string | null;
+          display_order?: number | null;
+          explanation?: string | null;
           id?: string
-          matched_document_id?: string | null
+          matched_document_id?: string | null;
           organization_id?: string
-          requirement_name?: string | null
+          requirement_name?: string | null;
           requirement_text?: string
-          source?: Database["public"]["Enums"]["requirement_source"] | null
-          status?: Database["public"]["Enums"]["requirement_status"] | null
+          source?: Database["public"]["Enums"]["requirement_source"] | null;
+          status?: Database["public"]["Enums"]["requirement_status"] | null;
           tender_id?: string
-          updated_at?: string | null
+          updated_at?: string | null;
         }
         Relationships: [
           {
@@ -2573,115 +2573,115 @@ export type Database = {
       }
       tender_similarity: {
         Row: {
-          created_at: string | null
+          created_at: string | null;
           id: string
           similar_tender_id: string
-          similarity_score: number | null
+          similarity_score: number | null;
           tender_id: string
         }
         Insert: {
-          created_at?: string | null
+          created_at?: string | null;
           id?: string
           similar_tender_id: string
-          similarity_score?: number | null
+          similarity_score?: number | null;
           tender_id: string
         }
         Update: {
-          created_at?: string | null
+          created_at?: string | null;
           id?: string
           similar_tender_id?: string
-          similarity_score?: number | null
+          similarity_score?: number | null;
           tender_id?: string
         }
         Relationships: []
       }
       tenders: {
         Row: {
-          analysis_error: string | null
-          analysis_json: Json | null
-          analysis_status: string | null
-          analyzed_at: string | null
+          analysis_error: string | null;
+          analysis_json: Json | null;
+          analysis_status: string | null;
+          analyzed_at: string | null;
           company_id: string
-          compliance_percentage: number | null
-          created_at: string | null
+          compliance_percentage: number | null;
+          created_at: string | null;
           created_by: string | null;
           id: string
-          industry: string | null
-          lot_description: string | null
-          lot_number: string | null
-          notes: string | null
-          opening_date: string | null
+          industry: string | null;
+          lot_description: string | null;
+          lot_number: string | null;
+          notes: string | null;
+          opening_date: string | null;
           organization_id: string
-          procurement_method: string | null
-          procuring_entity: string | null
-          raw_text: string | null
-          reference_number: string | null
-          requires_affidavit: boolean | null
-          requires_bank_reference: boolean | null
-          requires_bid_security: boolean | null
-          status: Database["public"]["Enums"]["tender_status"] | null
-          submission_deadline: string | null
-          tender_type: string | null
+          procurement_method: string | null;
+          procuring_entity: string | null;
+          raw_text: string | null;
+          reference_number: string | null;
+          requires_affidavit: boolean | null;
+          requires_bank_reference: boolean | null;
+          requires_bid_security: boolean | null;
+          status: Database["public"]["Enums"]["tender_status"] | null;
+          submission_deadline: string | null;
+          tender_type: string | null;
           title: string
-          updated_at: string | null
+          updated_at: string | null;
         }
         Insert: {
-          analysis_error?: string | null
-          analysis_json?: Json | null
-          analysis_status?: string | null
-          analyzed_at?: string | null
+          analysis_error?: string | null;
+          analysis_json?: Json | null;
+          analysis_status?: string | null;
+          analyzed_at?: string | null;
           company_id: string
-          compliance_percentage?: number | null
-          created_at?: string | null
+          compliance_percentage?: number | null;
+          created_at?: string | null;
           created_by?: string | null;
           id?: string
-          industry?: string | null
-          lot_description?: string | null
-          lot_number?: string | null
-          notes?: string | null
-          opening_date?: string | null
+          industry?: string | null;
+          lot_description?: string | null;
+          lot_number?: string | null;
+          notes?: string | null;
+          opening_date?: string | null;
           organization_id: string
-          procurement_method?: string | null
-          procuring_entity?: string | null
-          raw_text?: string | null
-          reference_number?: string | null
-          requires_affidavit?: boolean | null
-          requires_bank_reference?: boolean | null
-          requires_bid_security?: boolean | null
-          status?: Database["public"]["Enums"]["tender_status"] | null
-          submission_deadline?: string | null
-          tender_type?: string | null
+          procurement_method?: string | null;
+          procuring_entity?: string | null;
+          raw_text?: string | null;
+          reference_number?: string | null;
+          requires_affidavit?: boolean | null;
+          requires_bank_reference?: boolean | null;
+          requires_bid_security?: boolean | null;
+          status?: Database["public"]["Enums"]["tender_status"] | null;
+          submission_deadline?: string | null;
+          tender_type?: string | null;
           title: string
-          updated_at?: string | null
+          updated_at?: string | null;
         }
         Update: {
-          analysis_error?: string | null
-          analysis_json?: Json | null
-          analysis_status?: string | null
-          analyzed_at?: string | null
+          analysis_error?: string | null;
+          analysis_json?: Json | null;
+          analysis_status?: string | null;
+          analyzed_at?: string | null;
           company_id?: string
-          compliance_percentage?: number | null
-          created_at?: string | null
+          compliance_percentage?: number | null;
+          created_at?: string | null;
           created_by?: string | null;
           id?: string
-          industry?: string | null
-          lot_description?: string | null
-          lot_number?: string | null
-          notes?: string | null
-          opening_date?: string | null
+          industry?: string | null;
+          lot_description?: string | null;
+          lot_number?: string | null;
+          notes?: string | null;
+          opening_date?: string | null;
           organization_id?: string
-          procurement_method?: string | null
-          procuring_entity?: string | null
-          raw_text?: string | null
-          reference_number?: string | null
-          requires_affidavit?: boolean | null
-          requires_bank_reference?: boolean | null
-          requires_bid_security?: boolean | null
-          status?: Database["public"]["Enums"]["tender_status"] | null
-          submission_deadline?: string | null
-          tender_type?: string | null
+          procurement_method?: string | null;
+          procuring_entity?: string | null;
+          raw_text?: string | null;
+          reference_number?: string | null;
+          requires_affidavit?: boolean | null;
+          requires_bank_reference?: boolean | null;
+          requires_bid_security?: boolean | null;
+          status?: Database["public"]["Enums"]["tender_status"] | null;
+          submission_deadline?: string | null;
+          tender_type?: string | null;
           title?: string
-          updated_at?: string | null
+          updated_at?: string | null;
         }
         Relationships: [
           {
@@ -2723,31 +2723,31 @@ export type Database = {
       }
       workspace_activity: {
         Row: {
-          activity: string | null
-          created_at: string | null
-          entity_id: string | null
-          entity_type: string | null
+          activity: string | null;
+          created_at: string | null;
+          entity_id: string | null;
+          entity_type: string | null;
           id: string
-          organization_id: string | null
-          user_id: string | null
+          organization_id: string | null;
+          user_id: string | null;
         }
         Insert: {
-          activity?: string | null
-          created_at?: string | null
-          entity_id?: string | null
-          entity_type?: string | null
+          activity?: string | null;
+          created_at?: string | null;
+          entity_id?: string | null;
+          entity_type?: string | null;
           id?: string
-          organization_id?: string | null
-          user_id?: string | null
+          organization_id?: string | null;
+          user_id?: string | null;
         }
         Update: {
-          activity?: string | null
-          created_at?: string | null
-          entity_id?: string | null
-          entity_type?: string | null
+          activity?: string | null;
+          created_at?: string | null;
+          entity_id?: string | null;
+          entity_type?: string | null;
           id?: string
-          organization_id?: string | null
-          user_id?: string | null
+          organization_id?: string | null;
+          user_id?: string | null;
         }
         Relationships: [
           {
@@ -2775,34 +2775,34 @@ export type Database = {
       }
       workspace_settings: {
         Row: {
-          created_at: string | null
-          default_company: boolean | null
+          created_at: string | null;
+          default_company: boolean | null;
           organization_id: string
-          show_ai_brief: boolean | null
-          show_procurement_tip: boolean | null
-          theme: string | null
-          updated_at: string | null
-          workspace_name: string | null
+          show_ai_brief: boolean | null;
+          show_procurement_tip: boolean | null;
+          theme: string | null;
+          updated_at: string | null;
+          workspace_name: string | null;
         }
         Insert: {
-          created_at?: string | null
-          default_company?: boolean | null
+          created_at?: string | null;
+          default_company?: boolean | null;
           organization_id: string
-          show_ai_brief?: boolean | null
-          show_procurement_tip?: boolean | null
-          theme?: string | null
-          updated_at?: string | null
-          workspace_name?: string | null
+          show_ai_brief?: boolean | null;
+          show_procurement_tip?: boolean | null;
+          theme?: string | null;
+          updated_at?: string | null;
+          workspace_name?: string | null;
         }
         Update: {
-          created_at?: string | null
-          default_company?: boolean | null
+          created_at?: string | null;
+          default_company?: boolean | null;
           organization_id?: string
-          show_ai_brief?: boolean | null
-          show_procurement_tip?: boolean | null
-          theme?: string | null
-          updated_at?: string | null
-          workspace_name?: string | null
+          show_ai_brief?: boolean | null;
+          show_procurement_tip?: boolean | null;
+          theme?: string | null;
+          updated_at?: string | null;
+          workspace_name?: string | null;
         }
         Relationships: [
           {
@@ -2832,24 +2832,24 @@ export type Database = {
     Views: {
       company_alerts: {
         Row: {
-          days_remaining: number | null
-          document_name: string | null
-          expiry_date: string | null
-          organization_id: string | null
-          severity: string | null
+          days_remaining: number | null;
+          document_name: string | null;
+          expiry_date: string | null;
+          organization_id: string | null;
+          severity: string | null;
         }
         Insert: {
           days_remaining?: never
-          document_name?: string | null
-          expiry_date?: string | null
-          organization_id?: string | null
+          document_name?: string | null;
+          expiry_date?: string | null;
+          organization_id?: string | null;
           severity?: never
         }
         Update: {
           days_remaining?: never
-          document_name?: string | null
-          expiry_date?: string | null
-          organization_id?: string | null
+          document_name?: string | null;
+          expiry_date?: string | null;
+          organization_id?: string | null;
           severity?: never
         }
         Relationships: [
@@ -2878,36 +2878,36 @@ export type Database = {
       }
       company_health_view: {
         Row: {
-          active_documents: number | null
-          expired_documents: number | null
-          expiring_documents: number | null
-          health_percentage: number | null
-          name: string | null
-          organization_id: string | null
-          total_documents: number | null
-          verified_documents: number | null
+          active_documents: number | null;
+          expired_documents: number | null;
+          expiring_documents: number | null;
+          health_percentage: number | null;
+          name: string | null;
+          organization_id: string | null;
+          total_documents: number | null;
+          verified_documents: number | null;
         }
         Relationships: []
       }
       company_profile_completion: {
         Row: {
-          active_documents: number | null
-          completion_percentage: number | null
-          id: string | null
-          name: string | null
-          total_documents: number | null
+          active_documents: number | null;
+          completion_percentage: number | null;
+          id: string | null;
+          name: string | null;
+          total_documents: number | null;
         }
         Relationships: []
       }
       company_readiness_summary: {
         Row: {
-          active_documents: number | null
-          document_health_score: number | null
-          expired_documents: number | null
-          expiring_documents: number | null
-          organization_id: string | null
-          total_documents: number | null
-          verified_documents: number | null
+          active_documents: number | null;
+          document_health_score: number | null;
+          expired_documents: number | null;
+          expiring_documents: number | null;
+          organization_id: string | null;
+          total_documents: number | null;
+          verified_documents: number | null;
         }
         Relationships: [
           {
@@ -2935,13 +2935,13 @@ export type Database = {
       }
       compliance_summary: {
         Row: {
-          compliance_percentage: number | null
-          expired: number | null
-          matched: number | null
-          missing: number | null
-          organization_id: string | null
-          tender_id: string | null
-          total_requirements: number | null
+          compliance_percentage: number | null;
+          expired: number | null;
+          matched: number | null;
+          missing: number | null;
+          organization_id: string | null;
+          tender_id: string | null;
+          total_requirements: number | null;
         }
         Relationships: [
           {
@@ -2990,11 +2990,11 @@ export type Database = {
       }
       dashboard_summary: {
         Row: {
-          expired: number | null
-          organization_id: string | null
-          renewing_soon: number | null
-          total_documents: number | null
-          verified: number | null
+          expired: number | null;
+          organization_id: string | null;
+          renewing_soon: number | null;
+          total_documents: number | null;
+          verified: number | null;
         }
         Relationships: [
           {
@@ -3022,18 +3022,18 @@ export type Database = {
       }
       document_usage: {
         Row: {
-          document_name: string | null
-          id: string | null
-          usage_count: number | null
+          document_name: string | null;
+          id: string | null;
+          usage_count: number | null;
         }
         Relationships: []
       }
       organization_pipeline: {
         Row: {
-          active: number | null
-          next_deadline: string | null
-          organization_id: string | null
-          total: number | null
+          active: number | null;
+          next_deadline: string | null;
+          organization_id: string | null;
+          total: number | null;
         }
         Relationships: [
           {
@@ -3061,10 +3061,10 @@ export type Database = {
       }
       procurement_health: {
         Row: {
-          expired: number | null
-          expiring: number | null
-          healthy: number | null
-          organization_id: string | null
+          expired: number | null;
+          expiring: number | null;
+          healthy: number | null;
+          organization_id: string | null;
         }
         Relationships: [
           {
@@ -3092,11 +3092,11 @@ export type Database = {
       }
       tender_dashboard: {
         Row: {
-          active_tenders: number | null
-          analyzed: number | null
-          closed: number | null
-          organization_id: string | null
-          total_tenders: number | null
+          active_tenders: number | null;
+          analyzed: number | null;
+          closed: number | null;
+          organization_id: string | null;
+          total_tenders: number | null;
         }
         Relationships: [
           {
@@ -3124,11 +3124,11 @@ export type Database = {
       }
       tender_prediction: {
         Row: {
-          matched: number | null
-          organization_id: string | null
-          predicted_readiness: number | null
-          tender_id: string | null
-          total: number | null
+          matched: number | null;
+          organization_id: string | null;
+          predicted_readiness: number | null;
+          tender_id: string | null;
+          total: number | null;
         }
         Relationships: [
           {
@@ -3177,11 +3177,11 @@ export type Database = {
       }
       tender_readiness: {
         Row: {
-          expired: number | null
-          matched: number | null
-          missing: number | null
-          organization_id: string | null
-          readiness_percentage: number | null
+          expired: number | null;
+          matched: number | null;
+          missing: number | null;
+          organization_id: string | null;
+          readiness_percentage: number | null;
         }
         Relationships: [
           {
@@ -3209,28 +3209,28 @@ export type Database = {
       }
       tender_summary: {
         Row: {
-          analysis_status: string | null
-          analyzed_at: string | null
-          created_at: string | null
-          id: string | null
-          organization_id: string | null
-          title: string | null
+          analysis_status: string | null;
+          analyzed_at: string | null;
+          created_at: string | null;
+          id: string | null;
+          organization_id: string | null;
+          title: string | null;
         }
         Insert: {
-          analysis_status?: string | null
-          analyzed_at?: string | null
-          created_at?: string | null
-          id?: string | null
-          organization_id?: string | null
-          title?: string | null
+          analysis_status?: string | null;
+          analyzed_at?: string | null;
+          created_at?: string | null;
+          id?: string | null;
+          organization_id?: string | null;
+          title?: string | null;
         }
         Update: {
-          analysis_status?: string | null
-          analyzed_at?: string | null
-          created_at?: string | null
-          id?: string | null
-          organization_id?: string | null
-          title?: string | null
+          analysis_status?: string | null;
+          analyzed_at?: string | null;
+          created_at?: string | null;
+          id?: string | null;
+          organization_id?: string | null;
+          title?: string | null;
         }
         Relationships: [
           {
@@ -3258,25 +3258,25 @@ export type Database = {
       }
       upcoming_renewals: {
         Row: {
-          days_remaining: number | null
-          document_name: string | null
-          document_type: string | null
-          expiry_date: string | null
-          organization_id: string | null
+          days_remaining: number | null;
+          document_name: string | null;
+          document_type: string | null;
+          expiry_date: string | null;
+          organization_id: string | null;
         }
         Insert: {
           days_remaining?: never
-          document_name?: string | null
-          document_type?: string | null
-          expiry_date?: string | null
-          organization_id?: string | null
+          document_name?: string | null;
+          document_type?: string | null;
+          expiry_date?: string | null;
+          organization_id?: string | null;
         }
         Update: {
           days_remaining?: never
-          document_name?: string | null
-          document_type?: string | null
-          expiry_date?: string | null
-          organization_id?: string | null
+          document_name?: string | null;
+          document_type?: string | null;
+          expiry_date?: string | null;
+          organization_id?: string | null;
         }
         Relationships: [
           {
@@ -3304,62 +3304,62 @@ export type Database = {
       }
       vw_document_reminders: {
         Row: {
-          days_remaining: number | null
-          document_name: string | null
-          document_type: string | null
-          expiry_date: string | null
-          id: string | null
-          reminder_level: string | null
+          days_remaining: number | null;
+          document_name: string | null;
+          document_type: string | null;
+          expiry_date: string | null;
+          id: string | null;
+          reminder_level: string | null;
         }
         Insert: {
           days_remaining?: never
-          document_name?: string | null
-          document_type?: string | null
-          expiry_date?: string | null
-          id?: string | null
+          document_name?: string | null;
+          document_type?: string | null;
+          expiry_date?: string | null;
+          id?: string | null;
           reminder_level?: never
         }
         Update: {
           days_remaining?: never
-          document_name?: string | null
-          document_type?: string | null
-          expiry_date?: string | null
-          id?: string | null
+          document_name?: string | null;
+          document_type?: string | null;
+          expiry_date?: string | null;
+          id?: string | null;
           reminder_level?: never
         }
         Relationships: []
       }
       vw_expiring_documents: {
         Row: {
-          days_remaining: number | null
-          document_name: string | null
-          document_status: Database["public"]["Enums"]["document_status"] | null
-          document_type: string | null
-          expiry_date: string | null
-          id: string | null
-          organization_id: string | null
+          days_remaining: number | null;
+          document_name: string | null;
+          document_status: Database["public"]["Enums"]["document_status"] | null;
+          document_type: string | null;
+          expiry_date: string | null;
+          id: string | null;
+          organization_id: string | null;
         }
         Insert: {
           days_remaining?: never
-          document_name?: string | null
+          document_name?: string | null;
           document_status?:
             | Database["public"]["Enums"]["document_status"]
-            | null
-          document_type?: string | null
-          expiry_date?: string | null
-          id?: string | null
-          organization_id?: string | null
+            | null;
+          document_type?: string | null;
+          expiry_date?: string | null;
+          id?: string | null;
+          organization_id?: string | null;
         }
         Update: {
           days_remaining?: never
-          document_name?: string | null
+          document_name?: string | null;
           document_status?:
             | Database["public"]["Enums"]["document_status"]
-            | null
-          document_type?: string | null
-          expiry_date?: string | null
-          id?: string | null
-          organization_id?: string | null
+            | null;
+          document_type?: string | null;
+          expiry_date?: string | null;
+          id?: string | null;
+          organization_id?: string | null;
         }
         Relationships: [
           {
@@ -3387,31 +3387,31 @@ export type Database = {
       }
       vw_missing_requirements: {
         Row: {
-          category: string | null
-          confidence_score: number | null
-          id: string | null
-          organization_id: string | null
-          requirement_name: string | null
-          status: Database["public"]["Enums"]["requirement_status"] | null
-          tender_id: string | null
+          category: string | null;
+          confidence_score: number | null;
+          id: string | null;
+          organization_id: string | null;
+          requirement_name: string | null;
+          status: Database["public"]["Enums"]["requirement_status"] | null;
+          tender_id: string | null;
         }
         Insert: {
-          category?: string | null
-          confidence_score?: number | null
-          id?: string | null
-          organization_id?: string | null
-          requirement_name?: string | null
-          status?: Database["public"]["Enums"]["requirement_status"] | null
-          tender_id?: string | null
+          category?: string | null;
+          confidence_score?: number | null;
+          id?: string | null;
+          organization_id?: string | null;
+          requirement_name?: string | null;
+          status?: Database["public"]["Enums"]["requirement_status"] | null;
+          tender_id?: string | null;
         }
         Update: {
-          category?: string | null
-          confidence_score?: number | null
-          id?: string | null
-          organization_id?: string | null
-          requirement_name?: string | null
-          status?: Database["public"]["Enums"]["requirement_status"] | null
-          tender_id?: string | null
+          category?: string | null;
+          confidence_score?: number | null;
+          id?: string | null;
+          organization_id?: string | null;
+          requirement_name?: string | null;
+          status?: Database["public"]["Enums"]["requirement_status"] | null;
+          tender_id?: string | null;
         }
         Relationships: [
           {
@@ -3460,49 +3460,49 @@ export type Database = {
       }
       vw_tender_dashboard: {
         Row: {
-          analysis_status: string | null
-          compliance_percentage: number | null
-          created_at: string | null
-          id: string | null
-          lot_number: string | null
-          organization_id: string | null
-          procuring_entity: string | null
-          requires_affidavit: boolean | null
-          requires_bank_reference: boolean | null
-          requires_bid_security: boolean | null
-          status: Database["public"]["Enums"]["tender_status"] | null
-          submission_deadline: string | null
-          title: string | null
+          analysis_status: string | null;
+          compliance_percentage: number | null;
+          created_at: string | null;
+          id: string | null;
+          lot_number: string | null;
+          organization_id: string | null;
+          procuring_entity: string | null;
+          requires_affidavit: boolean | null;
+          requires_bank_reference: boolean | null;
+          requires_bid_security: boolean | null;
+          status: Database["public"]["Enums"]["tender_status"] | null;
+          submission_deadline: string | null;
+          title: string | null;
         }
         Insert: {
-          analysis_status?: string | null
-          compliance_percentage?: number | null
-          created_at?: string | null
-          id?: string | null
-          lot_number?: string | null
-          organization_id?: string | null
-          procuring_entity?: string | null
-          requires_affidavit?: boolean | null
-          requires_bank_reference?: boolean | null
-          requires_bid_security?: boolean | null
-          status?: Database["public"]["Enums"]["tender_status"] | null
-          submission_deadline?: string | null
-          title?: string | null
+          analysis_status?: string | null;
+          compliance_percentage?: number | null;
+          created_at?: string | null;
+          id?: string | null;
+          lot_number?: string | null;
+          organization_id?: string | null;
+          procuring_entity?: string | null;
+          requires_affidavit?: boolean | null;
+          requires_bank_reference?: boolean | null;
+          requires_bid_security?: boolean | null;
+          status?: Database["public"]["Enums"]["tender_status"] | null;
+          submission_deadline?: string | null;
+          title?: string | null;
         }
         Update: {
-          analysis_status?: string | null
-          compliance_percentage?: number | null
-          created_at?: string | null
-          id?: string | null
-          lot_number?: string | null
-          organization_id?: string | null
-          procuring_entity?: string | null
-          requires_affidavit?: boolean | null
-          requires_bank_reference?: boolean | null
-          requires_bid_security?: boolean | null
-          status?: Database["public"]["Enums"]["tender_status"] | null
-          submission_deadline?: string | null
-          title?: string | null
+          analysis_status?: string | null;
+          compliance_percentage?: number | null;
+          created_at?: string | null;
+          id?: string | null;
+          lot_number?: string | null;
+          organization_id?: string | null;
+          procuring_entity?: string | null;
+          requires_affidavit?: boolean | null;
+          requires_bank_reference?: boolean | null;
+          requires_bid_security?: boolean | null;
+          status?: Database["public"]["Enums"]["tender_status"] | null;
+          submission_deadline?: string | null;
+          title?: string | null;
         }
         Relationships: [
           {
@@ -3543,6 +3543,18 @@ export type Database = {
       }
       current_organization_id: { Args: never; Returns: string }
       current_profile_id: { Args: never; Returns: string }
+      attach_affidavit_file: {
+        Args: {
+          p_file_name: string;
+          p_file_size: number;
+          p_mime_type: string;
+          p_request_id: string;
+          p_sha256_hash: string;
+          p_status: string;
+          p_storage_path: string;
+        };
+        Returns: string;
+      };
       list_tender_task_assignees: {
         Args: { p_tender_id: string };
         Returns: { display_name: string | null; profile_id: string }[];
@@ -3587,24 +3599,24 @@ export type Database = {
           category: string
           company_id: string
           created_at: string
-          deleted_at: string | null
+          deleted_at: string | null;
           document_name: string
-          document_status: Database["public"]["Enums"]["document_status"] | null
-          document_type: string | null
-          expiry_date: string | null
-          file_size: number | null
+          document_status: Database["public"]["Enums"]["document_status"] | null;
+          document_type: string | null;
+          expiry_date: string | null;
+          file_size: number | null;
           id: string
-          issue_date: string | null
-          mime_type: string | null
-          notes: string | null
+          issue_date: string | null;
+          mime_type: string | null;
+          notes: string | null;
           organization_id: string
-          original_filename: string | null
+          original_filename: string | null;
           sha256_hash: string
           storage_path: string
           updated_at: string;
-          uploaded_by: string | null
-          verified_at: string | null
-          version: number | null
+          uploaded_by: string | null;
+          verified_at: string | null;
+          version: number | null;
         }[]
         SetofOptions: {
           from: "*"
@@ -3622,24 +3634,24 @@ export type Database = {
           category: string
           company_id: string
           created_at: string
-          deleted_at: string | null
+          deleted_at: string | null;
           document_name: string
-          document_status: Database["public"]["Enums"]["document_status"] | null
-          document_type: string | null
-          expiry_date: string | null
-          file_size: number | null
+          document_status: Database["public"]["Enums"]["document_status"] | null;
+          document_type: string | null;
+          expiry_date: string | null;
+          file_size: number | null;
           id: string
-          issue_date: string | null
-          mime_type: string | null
-          notes: string | null
+          issue_date: string | null;
+          mime_type: string | null;
+          notes: string | null;
           organization_id: string
-          original_filename: string | null
+          original_filename: string | null;
           sha256_hash: string
           storage_path: string
           updated_at: string;
-          uploaded_by: string | null
-          verified_at: string | null
-          version: number | null
+          uploaded_by: string | null;
+          verified_at: string | null;
+          version: number | null;
         }[]
         SetofOptions: {
           from: "*"
@@ -3657,24 +3669,24 @@ export type Database = {
           category: string
           company_id: string
           created_at: string
-          deleted_at: string | null
+          deleted_at: string | null;
           document_name: string
-          document_status: Database["public"]["Enums"]["document_status"] | null
-          document_type: string | null
-          expiry_date: string | null
-          file_size: number | null
+          document_status: Database["public"]["Enums"]["document_status"] | null;
+          document_type: string | null;
+          expiry_date: string | null;
+          file_size: number | null;
           id: string
-          issue_date: string | null
-          mime_type: string | null
-          notes: string | null
+          issue_date: string | null;
+          mime_type: string | null;
+          notes: string | null;
           organization_id: string
-          original_filename: string | null
+          original_filename: string | null;
           sha256_hash: string
           storage_path: string
           updated_at: string;
-          uploaded_by: string | null
-          verified_at: string | null
-          version: number | null
+          uploaded_by: string | null;
+          verified_at: string | null;
+          version: number | null;
         }[]
         SetofOptions: {
           from: "*"
@@ -3693,26 +3705,26 @@ export type Database = {
               category: string
               company_id: string
               created_at: string
-              deleted_at: string | null
+              deleted_at: string | null;
               document_name: string
               document_status:
                 | Database["public"]["Enums"]["document_status"]
-                | null
-              document_type: string | null
-              expiry_date: string | null
-              file_size: number | null
+                | null;
+              document_type: string | null;
+              expiry_date: string | null;
+              file_size: number | null;
               id: string
-              issue_date: string | null
-              mime_type: string | null
-              notes: string | null
+              issue_date: string | null;
+              mime_type: string | null;
+              notes: string | null;
               organization_id: string
-              original_filename: string | null
+              original_filename: string | null;
               sha256_hash: string
               storage_path: string
               updated_at: string;
-              uploaded_by: string | null
-              verified_at: string | null
-              version: number | null
+              uploaded_by: string | null;
+              verified_at: string | null;
+              version: number | null;
             }[]
             SetofOptions: {
               from: "*"
@@ -3744,24 +3756,24 @@ export type Database = {
           category: string
           company_id: string
           created_at: string
-          deleted_at: string | null
+          deleted_at: string | null;
           document_name: string
-          document_status: Database["public"]["Enums"]["document_status"] | null
-          document_type: string | null
-          expiry_date: string | null
-          file_size: number | null
+          document_status: Database["public"]["Enums"]["document_status"] | null;
+          document_type: string | null;
+          expiry_date: string | null;
+          file_size: number | null;
           id: string
-          issue_date: string | null
-          mime_type: string | null
-          notes: string | null
+          issue_date: string | null;
+          mime_type: string | null;
+          notes: string | null;
           organization_id: string
-          original_filename: string | null
+          original_filename: string | null;
           sha256_hash: string
           storage_path: string
           updated_at: string;
-          uploaded_by: string | null
-          verified_at: string | null
-          version: number | null
+          uploaded_by: string | null;
+          verified_at: string | null;
+          version: number | null;
         }[]
         SetofOptions: {
           from: "*"
