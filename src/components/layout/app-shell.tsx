@@ -2,6 +2,7 @@ import { useState, type ReactNode } from "react";
 import { Link, useRouter, useRouterState } from "@tanstack/react-router";
 import {
   Banknote,
+  BarChart3,
   CalendarClock,
   BrainCircuit,
   Building2,
@@ -19,6 +20,7 @@ import { ThemeToggle } from "@/components/theme-toggle";
 import { JasmiqIntelligence } from "@/components/intelligence/jasmiq-intelligence";
 import { supabase } from "@/integrations/supabase/client";
 import { cn } from "@/lib/utils";
+import { featureFlags } from "@/lib/feature-flags";
 
 type NavItem = {
   label: string;
@@ -27,6 +29,7 @@ type NavItem = {
     | "/vault"
     | "/tenders"
     | "/deadlines"
+    | "/performance"
     | "/companies"
     | "/bank-references"
     | "/settings";
@@ -38,6 +41,9 @@ const NAV_ITEMS: NavItem[] = [
   { label: "Vault", to: "/vault", icon: ShieldCheck },
   { label: "Tenders", to: "/tenders", icon: FileStack },
   { label: "Deadlines", to: "/deadlines", icon: CalendarClock },
+  ...(featureFlags.performanceInsights
+    ? [{ label: "Performance", to: "/performance", icon: BarChart3 }]
+    : []),
   { label: "Companies", to: "/companies", icon: Building2 },
   { label: "Bank References", to: "/bank-references", icon: Banknote },
   { label: "Settings", to: "/settings", icon: Settings },
