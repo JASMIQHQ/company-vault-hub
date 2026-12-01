@@ -107,7 +107,6 @@ function BankReferencesPage() {
     [templates, search, company],
   );
 
-
   const handleStatusChange = async (
     item: BankReferenceListItem,
     nextStatus: BankReferenceStatus,
@@ -122,9 +121,7 @@ function BankReferencesPage() {
       toast.success(`Bank reference moved to ${nextStatus.replace(/_/g, " ")}.`);
     } catch (error) {
       toast.error(
-        error instanceof Error
-          ? error.message
-          : "Could not update bank reference status.",
+        error instanceof Error ? error.message : "Could not update bank reference status.",
       );
     }
   };
