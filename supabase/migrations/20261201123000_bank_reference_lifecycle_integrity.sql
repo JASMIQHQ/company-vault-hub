@@ -34,7 +34,11 @@ declare
   v_profile_id uuid;
 begin
   if new.status is null then
-    new.status := 'pending';
+    if tg_op = 'UPDATE' then
+      new.status := coalesce(old.status, 'pending');
+    else
+      new.status := 'pending';
+    end if;
   end if;
 
   if new.company_id is null then
