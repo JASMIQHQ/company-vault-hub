@@ -126,7 +126,8 @@ export function TenderOutcomePanel({
         <div className="p-6 text-sm text-muted-foreground">Loading tender outcome…</div>
       ) : outcomeQuery.error ? (
         <div className="p-6 text-sm text-destructive">
-          {(outcomeQuery.error as Error).message}</div>
+          {(outcomeQuery.error as Error).message}
+        </div>
       ) : (
         <form
           className="grid gap-4 p-5 sm:p-6"
@@ -209,7 +210,8 @@ export function TenderOutcomePanel({
 
           {saved ? (
             <p className="text-xs text-muted-foreground">
-              Last recorded {saved.updated_at ? new Date(saved.updated_at).toLocaleString() : "date unavailable"}.{" "}
+              Last recorded {saved.updated_at ? new Date(saved.updated_at).toLocaleString() : "date unavailable"}.
+              {" "}
               The record is attributed to the authenticated user and changes are audited.
             </p>
           ) : (
