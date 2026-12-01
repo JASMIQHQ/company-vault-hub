@@ -83,18 +83,18 @@ export function AffidavitRequestPanel({
       return;
     }
 
-    const signature = new Uint8Array(await file.slice(0, 5).arrayBuffer());
-    if (!hasPdfSignature(signature)) {
-      toast.error("The selected file does not contain a valid PDF header.");
-      return;
-    }
-
-    const safeName = file.name.replace(/[^a-zA-Z0-9._-]/g, "_").slice(-180) || "affidavit.pdf";
-    const storagePath = `${companyId}/${tenderId}/affidavits/${request.id}/${status}-${Date.now()}-${safeName}`;
     const uploadKey = `${request.id}:${status}`;
     setUploadingId(uploadKey);
 
     try {
+      const signature = new Uint8Array(await file.slice(0, 5).arrayBuffer());
+      if (!hasPdfSignature(signature)) {
+        toast.error("The selected file does not contain a valid PDF header.");
+        return;
+      }
+
+      const safeName = file.name.replace(/[^a-zA-Z0-9._-]/g, "_").slice(-180) || "affidavit.pdf";
+      const storagePath = `${companyId}/${tenderId}/affidavits/${request.id}/${status}-${Date.now()}-${safeName}`;
       const hash = await sha256(file);
       const { error: uploadError } = await supabase.storage
         .from("tender-files")
