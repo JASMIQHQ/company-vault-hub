@@ -3,7 +3,11 @@ import type { Session } from "@supabase/supabase-js";
 
 import { supabase } from "@/integrations/supabase/client";
 import type { Database } from "@/integrations/supabase/types";
-import type { BankReferenceListItem, BankReferenceMetadata, BankReferenceStatus } from "@/lib/bank-references";
+import type {
+  BankReferenceListItem,
+  BankReferenceMetadata,
+  BankReferenceStatus,
+} from "@/lib/bank-references";
 
 const SELECT_COLUMNS =
   "id, bank_name, status, request_date, expected_date, received_date, expiry_date, notes, created_at, is_template, company_id, tender_id, request_metadata, companies(legal_name), tenders(title, reference_number)";
@@ -29,6 +33,7 @@ type Row = {
 export interface TenderOption {
   id: string;
   title: string;
+  company_id: string;
 }
 
 export type CreateBankReferenceInput = {
@@ -136,13 +141,14 @@ export function useBankReferenceTenders(
     queryFn: async (): Promise<TenderOption[]> => {
       const { data, error } = await supabase
         .from("tenders")
-        .select("id, title, reference_number")
+        .select("id, title, reference_number, company_id")
         .eq("organization_id", organizationId!)
         .order("created_at", { ascending: false });
       if (error) throw error;
       return (data ?? []).map((row) => ({
         id: row.id,
         title: row.title ?? row.reference_number ?? row.id,
+        company_id: row.company_id,
       }));
     },
   });
