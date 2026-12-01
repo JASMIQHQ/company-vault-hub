@@ -43,6 +43,12 @@ export interface TenderRequirementItem {
   matched_document_id: string | null;
 }
 
+export function isAiCreditsExhausted(error: string | null | undefined): boolean {
+  return /(?:ai\\s*)?credits?\\s+(?:are\\s+)?exhausted|insufficient\\s+(?:ai\\s*)?credits?/i.test(
+    error ?? "",
+  );
+}
+
 export function validateTenderFile(file: File): string | null {
   const isPdf = file.name.toLowerCase().endsWith(".pdf") || file.type === "application/pdf";
   if (!isPdf) return "Only PDF files are supported.";
