@@ -168,7 +168,7 @@ alter function private.enforce_affidavit_request_integrity() owner to postgres;
 revoke all on function private.enforce_affidavit_request_integrity()
   from public, anon, authenticated, service_role;
 grant execute on function private.enforce_affidavit_request_integrity()
-  to postgres, authenticated;
+  to postgres;
 
 drop trigger if exists trg_enforce_affidavit_request_integrity
   on public.affidavit_requests;
