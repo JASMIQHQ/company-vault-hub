@@ -3,19 +3,11 @@ import { nextProcurementTaskStatuses } from "./procurement-tasks";
 
 describe("tender task lifecycle", () => {
   test("pending tasks can start, complete or be cancelled", () => {
-    expect(nextProcurementTaskStatuses("pending")).toEqual([
-      "in_progress",
-      "completed",
-      "cancelled",
-    ]);
+    expect(nextProcurementTaskStatuses("pending")).toEqual(["in_progress", "completed", "cancelled"]);
   });
 
   test("in-progress tasks can be returned to pending, completed or cancelled", () => {
-    expect(nextProcurementTaskStatuses("in_progress")).toEqual([
-      "pending",
-      "completed",
-      "cancelled",
-    ]);
+    expect(nextProcurementTaskStatuses("in_progress")).toEqual(["pending", "completed", "cancelled"]);
   });
 
   test("completed tasks can only be reopened to in progress", () => {
@@ -31,10 +23,6 @@ describe("tender task lifecycle", () => {
   });
 
   test("null legacy state uses pending transitions", () => {
-    expect(nextProcurementTaskStatuses(null)).toEqual([
-      "in_progress",
-      "completed",
-      "cancelled",
-    ]);
+    expect(nextProcurementTaskStatuses(null)).toEqual(["in_progress", "completed", "cancelled"]);
   });
 });
