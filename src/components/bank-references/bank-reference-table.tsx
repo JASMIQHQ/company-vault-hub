@@ -1,7 +1,12 @@
 import { Banknote } from "lucide-react";
 
 import { BankReferenceStatusBadge } from "@/components/bank-references/status-badge";
-import { formatDate, type BankReferenceListItem } from "@/lib/bank-references";
+import {
+  formatDate,
+  nextBankReferenceStatuses,
+  type BankReferenceListItem,
+  type BankReferenceStatus,
+} from "@/lib/bank-references";
 
 function CompanyLabel({ item }: { item: BankReferenceListItem }) {
   if (!item.company_id) {
@@ -17,7 +22,15 @@ function TenderLabel({ item }: { item: BankReferenceListItem }) {
   return <span>{item.tender_title ?? "General / Tender Independent"}</span>;
 }
 
-export function BankReferenceTable({ items }: { items: BankReferenceListItem[] }) {
+export function BankReferenceTable({
+  items,
+  onStatusChange,
+  updatingId,
+}: {
+  items: BankReferenceListItem[];
+  onStatusChange?: (item: BankReferenceListItem, status: BankReferenceStatus) => void;
+  updatingId?: string | null;
+}) {
   return (
     <>
       {/* Desktop table */}
@@ -68,7 +81,30 @@ export function BankReferenceTable({ items }: { items: BankReferenceListItem[] }
                   {formatDate(item.expiry_date)}
                 </td>
                 <td className="px-5 py-3.5">
-                  <BankReferenceStatusBadge item={item} />
+                  <div className="flex items-center gap-2">
+                    <BankReferenceStatusBadge item={item} />
+                    {onStatusChange && nextBankReferenceStatuses(item).length > 0 ? (
+                      <select
+                        aria-label={`Update status for ${item.bank_name ?? "bank reference"}`}
+                        className="h-8 max-w-32 rounded-lg border border-input bg-background px-2 text-xs"
+                        value=""
+                        disabled={updatingId === item.id}
+                        onChange={(event) => {
+                          const next = event.target.value as BankReferenceStatus;
+                          if (next) onStatusChange(item, next);
+                        }}
+                      >
+                        <option value="" disabled>
+                          Update
+                        </option>
+                        {nextBankReferenceStatuses(item).map((next) => (
+                          <option key={next} value={next}>
+                            {next.replace(/_/g, " ")}
+                          </option>
+                        ))}
+                      </select>
+                    ) : null}
+                  </div>
                 </td>
               </tr>
             ))}
@@ -90,7 +126,30 @@ export function BankReferenceTable({ items }: { items: BankReferenceListItem[] }
                   <TenderLabel item={item} />
                 </p>
               </div>
-              <BankReferenceStatusBadge item={item} />
+              <div className="flex shrink-0 flex-col items-end gap-2">
+                <BankReferenceStatusBadge item={item} />
+                {onStatusChange && nextBankReferenceStatuses(item).length > 0 ? (
+                  <select
+                    aria-label={`Update status for ${item.bank_name ?? "bank reference"}`}
+                    className="h-8 max-w-36 rounded-lg border border-input bg-background px-2 text-xs"
+                    value=""
+                    disabled={updatingId === item.id}
+                    onChange={(event) => {
+                      const next = event.target.value as BankReferenceStatus;
+                      if (next) onStatusChange(item, next);
+                    }}
+                  >
+                    <option value="" disabled>
+                      Update status
+                    </option>
+                    {nextBankReferenceStatuses(item).map((next) => (
+                      <option key={next} value={next}>
+                        {next.replace(/_/g, " ")}
+                      </option>
+                    ))}
+                  </select>
+                ) : null}
+              </div>
             </div>
             <dl className="mt-3 grid grid-cols-2 gap-2 text-xs">
               <div>
