@@ -169,4 +169,148 @@ for each row execute function private.enforce_affidavit_request_integrity();
 grant select, insert, update on table public.affidavit_requests to authenticated;
 revoke delete on table public.affidavit_requests from public, anon, authenticated, service_role;
 
+create or replace function private.attach_affidavit_file_internal(
+  p_request_id uuid,
+  p_status text,
+  p_storage_path text,
+  p_file_name text,
+  p_mime_type text,
+  p_file_size bigint,
+  p_sha256_hash text
+)
+returns uuid
+language plpgsql
+security definer
+set search_path = ''
+as $function$
+declare
+  v_organization_id uuid;
+  v_tender_id uuid;
+  v_company_id uuid;
+  v_current_status text;
+  v_current_path text;
+  v_profile_id uuid;
+  v_bucket_id uuid;
+  v_file_id uuid;
+begin
+  if auth.uid() is null then
+    raise exception 'not authenticated' using errcode = '42501';
+  end if;
+
+  v_profile_id := public.current_profile_id();
+
+  select a.organization_id, a.tender_id, t.company_id, a.status, a.storage_path
+    into v_organization_id, v_tender_id, v_company_id, v_current_status, v_current_path
+    from public.affidavit_requests a
+    join public.tenders t on t.id = a.tender_id
+   where a.id = p_request_id
+   for update of a;
+
+  if v_tender_id is null
+     or not private.is_company_member(v_company_id) then
+    raise exception 'affidavit request access denied' using errcode = '42501';
+  end if;
+
+  if p_status = v_current_status and p_storage_path = v_current_path then
+    select tf.id into v_file_id
+      from public.tender_files tf
+     where tf.storage_path = p_storage_path
+       and tf.tender_id = v_tender_id
+       and tf.organization_id = v_organization_id;
+    if v_file_id is null then
+      raise exception 'previous affidavit file registration could not be recovered' using errcode = 'P0002';
+    end if;
+    return v_file_id;
+  end if;
+
+  if not (
+    (v_current_status = 'draft' and p_status = 'prepared' and v_current_path is null)
+    or (v_current_status = 'prepared' and p_status = 'signed' and v_current_path is not null and p_storage_path is distinct from v_current_path)
+  ) then
+    raise exception 'invalid affidavit file attachment transition: % -> %', v_current_status, p_status
+      using errcode = '22023';
+  end if;
+
+  if nullif(trim(p_file_name), '') is null
+     or length(p_file_name) > 255
+     or position('/' in p_file_name) > 0
+     or p_mime_type <> 'application/pdf'
+     or p_file_size <= 0
+     or p_file_size > 20971520
+     or p_sha256_hash !~ '^[0-9a-f]{64}
+
+     or p_storage_path not like
+       v_company_id::text || '/' || v_tender_id::text || '/affidavits/' || p_request_id::text || '/%' then
+    raise exception 'affidavit upload metadata or storage path is invalid'
+      using errcode = '22023';
+  end if;
+
+  select b.id into v_bucket_id
+    from storage.buckets b
+   where b.name = 'tender-files'
+     and b.public is false;
+
+  if v_bucket_id is null or not exists (
+    select 1 from storage.objects o
+     where o.bucket_id = v_bucket_id
+       and o.name = p_storage_path
+  ) then
+    raise exception 'uploaded affidavit PDF was not found in the private tender-files bucket'
+      using errcode = 'P0002';
+  end if;
+
+  insert into public.tender_files (
+    organization_id, tender_id, file_name, file_type,
+    storage_path, mime_type, file_size, sha256_hash, uploaded_by
+  )
+  values (
+    v_organization_id, v_tender_id, p_file_name,
+    case when p_status = 'prepared' then 'affidavit_prepared' else 'affidavit_signed' end,
+    p_storage_path, p_mime_type, p_file_size, p_sha256_hash, v_profile_id
+  )
+  returning id into v_file_id;
+
+  update public.affidavit_requests
+     set status = p_status,
+         storage_path = p_storage_path
+   where id = p_request_id;
+
+  return v_file_id;
+end;
+$function$;
+
+alter function private.attach_affidavit_file_internal(uuid,text,text,text,text,bigint,text) owner to postgres;
+revoke all on function private.attach_affidavit_file_internal(uuid,text,text,text,text,bigint,text)
+  from public, anon, service_role;
+grant execute on function private.attach_affidavit_file_internal(uuid,text,text,text,text,bigint,text)
+  to authenticated;
+
+create or replace function public.attach_affidavit_file(
+  p_request_id uuid,
+  p_status text,
+  p_storage_path text,
+  p_file_name text,
+  p_mime_type text,
+  p_file_size bigint,
+  p_sha256_hash text
+)
+returns uuid
+language plpgsql
+security invoker
+set search_path = ''
+as $function$
+begin
+  return private.attach_affidavit_file_internal(
+    p_request_id, p_status, p_storage_path, p_file_name,
+    p_mime_type, p_file_size, p_sha256_hash
+  );
+end;
+$function$;
+
+alter function public.attach_affidavit_file(uuid,text,text,text,text,bigint,text) owner to postgres;
+revoke all on function public.attach_affidavit_file(uuid,text,text,text,text,bigint,text)
+  from public, anon, service_role;
+grant execute on function public.attach_affidavit_file(uuid,text,text,text,text,bigint,text)
+  to authenticated;
+
 commit;
