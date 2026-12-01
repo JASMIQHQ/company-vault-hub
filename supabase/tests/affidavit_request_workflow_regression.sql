@@ -31,6 +31,9 @@ begin
      or position('affidavit_prepared' in v_definition) = 0
      or position('affidavit_signed' in v_definition) = 0
      or position('invalid affidavit status transition' in v_definition) = 0
+     or position('new.prepared_at := old.prepared_at' in v_definition) = 0
+     or position('new.signed_at := old.signed_at' in v_definition) = 0
+     or position('new.submitted_at := old.submitted_at' in v_definition) = 0
      or position('public.activity_log' in v_definition) = 0 then
     raise exception 'Affidavit trigger is missing tenant, file-link, lifecycle or audit safeguards';
   end if;
