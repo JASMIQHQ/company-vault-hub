@@ -1,5 +1,5 @@
 export const TENDER_OCR_LIMITS = {
-  maxFileBytes: 25 * 1024 * 1024,
+  maxFileBytes: 20 * 1024 * 1024,
   maxPages: 40,
   minTextCharacters: 200,
   maxTextCharacters: 120000,
@@ -12,7 +12,7 @@ export type TenderOcrTranscriptValidation =
 export function validateTenderOcrFileSize(size: number): string | null {
   if (!Number.isFinite(size) || size <= 0) return "The tender PDF is empty.";
   if (size > TENDER_OCR_LIMITS.maxFileBytes) {
-    return "The tender PDF exceeds the 25MB local OCR limit.";
+    return "The tender PDF exceeds the 20MB local OCR limit.";
   }
   return null;
 }
