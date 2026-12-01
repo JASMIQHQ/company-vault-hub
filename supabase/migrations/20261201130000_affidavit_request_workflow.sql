@@ -243,11 +243,13 @@ begin
   if nullif(trim(p_file_name), '') is null
      or length(p_file_name) > 255
      or position('/' in p_file_name) > 0
-     or p_mime_type <> 'application/pdf'
+     or p_mime_type is distinct from 'application/pdf'
+     or p_file_size is null
      or p_file_size <= 0
      or p_file_size > 20971520
+     or p_sha256_hash is null
      or p_sha256_hash !~ ('^[0-9a-f]{64}' || chr(36))
-
+     or p_storage_path is null
      or p_storage_path not like
        v_company_id::text || '/' || v_tender_id::text || '/affidavits/' || p_request_id::text || '/%' then
     raise exception 'affidavit upload metadata or storage path is invalid'
