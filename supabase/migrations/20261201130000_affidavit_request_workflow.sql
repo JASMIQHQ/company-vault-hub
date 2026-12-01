@@ -18,7 +18,7 @@ declare
   v_tender_organization_id uuid;
   v_tender_company_id uuid;
   v_profile_id uuid;
-  v_storage_file_exists boolean;
+  v_storage_file_type text;
 begin
   v_profile_id := public.current_profile_id();
 
@@ -54,16 +54,23 @@ begin
   end if;
 
   if new.storage_path is not null then
-    select exists (
-      select 1
-        from public.tender_files tf
-       where tf.storage_path = new.storage_path
-         and tf.tender_id = new.tender_id
-         and tf.organization_id = new.organization_id
-    ) into v_storage_file_exists;
+    select tf.file_type
+      into v_storage_file_type
+      from public.tender_files tf
+     where tf.storage_path = new.storage_path
+       and tf.tender_id = new.tender_id
+       and tf.organization_id = new.organization_id;
 
-    if not v_storage_file_exists then
-      raise exception 'affidavit file must be registered against the same tender and organization'
+    if v_storage_file_type is null
+       or new.storage_path not like
+         v_tender_company_id::text || '/' || new.tender_id::text || '/affidavits/' || new.id::text || '/%' then
+      raise exception 'affidavit file must be registered under this request and tender'
+        using errcode = '42501';
+    end if;
+
+    if (new.status = 'prepared' and v_storage_file_type <> 'affidavit_prepared')
+       or (new.status in ('signed','submitted') and v_storage_file_type <> 'affidavit_signed') then
+      raise exception 'affidavit file type does not match the requested lifecycle stage'
         using errcode = '42501';
     end if;
   end if;
