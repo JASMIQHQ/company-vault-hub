@@ -191,7 +191,7 @@ declare
   v_current_status text;
   v_current_path text;
   v_profile_id uuid;
-  v_bucket_id uuid;
+  v_bucket_id text;
   v_file_id uuid;
 begin
   if auth.uid() is null then
