@@ -33,6 +33,19 @@ The repository history confirms that `public.matcher_write_requirement_and_match
 
 Therefore, do not simply restore the retired function. Design a new whole-tender replacement RPC, reconcile it against the current private-schema and trusted-trigger conventions, and make the transaction cover the complete result set plus summary.
 
+## Additional blocker: service-role writes and compliance trigger authorization
+
+A separate staging read-only check found a likely execution blocker in the current matcher path:
+
+- `match-tender-evidence` writes through a client initialized with `SUPABASE_SERVICE_ROLE_KEY`.
+- Updates to `tender_requirements` fire `trg_refresh_compliance`, which calls `public.refresh_compliance()`, then `public.calculate_tender_compliance(uuid)`.
+- The current calculator calls `private.is_company_member(company_id)`, which resolves membership through `auth.uid()`; it has no service-role claim branch and does not inspect the `app.trusted_internal_call` GUC that `refresh_compliance` sets.
+- A read-only SQL simulation of service-role claims returned null `auth.uid()` and false membership for both QA companies.
+
+This is a strongly indicated authorization incompatibility, not a confirmed runtime failure: staging has no tender fixtures and no write was attempted. Track it in [issue #111](https://github.com/JASMIQHQ/company-vault-hub/issues/111).
+
+The atomic matcher implementation must resolve this safely as part of the same design: do not trust a caller-settable custom GUC; keep authenticated company-member enforcement; do not grant authenticated users a generic bypass; add regression coverage for member, non-member, service-role trigger, and cross-company cases. No trigger/function authorization change should be made until the complete migration and grant history is reconciled.
+
 ## A. Tender matching: one transaction
 
 ### Current failure mode
