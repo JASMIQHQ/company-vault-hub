@@ -50,6 +50,9 @@ begin
   if position('public.companies' in v_definition) = 0
      or position('public.tenders' in v_definition) = 0
      or position('company and organization' in v_definition) = 0
+     or position('private.is_company_member' in v_definition) = 0
+     or position('new.requested_by := v_profile_id' in v_definition) = 0
+     or position('new.requested_by := old.requested_by' in v_definition) = 0
      or position('invalid bank reference status transition' in v_definition) = 0
      or position('public.activity_log' in v_definition) = 0 then
     raise exception 'Bank Reference integrity trigger is missing scope, transition or audit checks';
