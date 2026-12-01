@@ -12,7 +12,7 @@ import { featureFlags } from "@/lib/feature-flags";
 export const Route = createFileRoute("/_authenticated/performance")({
   beforeLoad: () => {
     if (!featureFlags.performanceInsights) {
-      throw redirect({ to: "/dashboard" });
+      throw redirect({ to: "/" });
     }
   },
   head: () => ({
