@@ -1,14 +1,20 @@
 import { useState, type ReactNode } from "react";
 import { useQuery } from "@tanstack/react-query";
-import { createFileRoute, Link } from "@tanstack/react-router";
+import { createFileRoute, Link, redirect } from "@tanstack/react-router";
 import { Award, BarChart3, CircleAlert, RefreshCw, TrendingUp } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { supabase } from "@/integrations/supabase/client";
 import { useActiveOrganization } from "@/hooks/use-active-organization";
 import { useSession } from "@/hooks/use-vault";
+import { featureFlags } from "@/lib/feature-flags";
 
 export const Route = createFileRoute("/_authenticated/performance")({
+  beforeLoad: () => {
+    if (!featureFlags.performanceInsights) {
+      throw redirect({ to: "/dashboard" });
+    }
+  },
   head: () => ({
     meta: [
       { title: "Performance Insights | JASMIQ Procurement AI" },
