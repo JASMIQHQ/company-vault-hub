@@ -130,10 +130,10 @@ export function CompanyReadinessCard({ documents }: { documents: CompanyDocument
         : "Missing";
   const readinessLabel =
     readiness.score === 100
-      ? "CORE BASELINE COMPLETE"
+      ? "CORE DOCUMENT COVERAGE COMPLETE"
       : readiness.score >= 67
-        ? "CORE BASELINE IN PROGRESS"
-        : "CORE BASELINE INCOMPLETE";
+        ? "CORE DOCUMENT COVERAGE IN PROGRESS"
+        : "CORE DOCUMENT COVERAGE INCOMPLETE";
 
   useEffect(() => {
     if (!showDetails) return;
@@ -167,7 +167,7 @@ export function CompanyReadinessCard({ documents }: { documents: CompanyDocument
                 {readinessLabel}
               </span>
               <span className="hidden text-[10px] text-muted-foreground sm:inline">
-                Universal procurement baseline
+                Six defined core document categories
               </span>
             </div>
             <p className="mt-0.5 truncate text-xs text-muted-foreground">
@@ -230,8 +230,8 @@ export function CompanyReadinessCard({ documents }: { documents: CompanyDocument
                   </p>
                   <h2 className="mt-1 text-xl font-semibold tracking-tight">{readinessLabel}</h2>
                   <p className="mt-1 max-w-lg text-xs leading-5 text-muted-foreground">
-                    Coverage of the six core company document categories. This is not a
-                    tender-specific compliance assessment.
+                    Coverage of six defined core document categories only. This does not certify
+                    company-profile completeness, every statutory obligation, or tender compliance.
                   </p>
                 </div>
                 <button
