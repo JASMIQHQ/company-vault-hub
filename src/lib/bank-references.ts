@@ -53,3 +53,37 @@ export function formatDate(value: string | null): string {
   if (Number.isNaN(date.getTime())) return "—";
   return date.toLocaleDateString(undefined, { year: "numeric", month: "short", day: "numeric" });
 }
+
+
+export type BankReferenceStatus =
+  | "pending"
+  | "draft"
+  | "requested"
+  | "processing"
+  | "received"
+  | "expired"
+  | "cancelled";
+
+/** Valid next actions. Expiry derived from the received document is display-only. */
+export function nextBankReferenceStatuses(item: BankReferenceListItem): BankReferenceStatus[] {
+  if (item.is_template || effectiveStatus(item) === "EXPIRED") return [];
+
+  switch ((item.status ?? "pending").toLowerCase()) {
+    case "draft":
+      return ["requested", "cancelled"];
+    case "pending":
+      return ["requested", "processing", "received", "cancelled"];
+    case "requested":
+      return ["processing", "received", "cancelled"];
+    case "processing":
+      return ["received", "cancelled"];
+    case "received":
+      return item.expiry_date && item.expiry_date < new Date().toISOString().slice(0, 10)
+        ? ["expired"]
+        : [];
+    case "expired":
+    case "cancelled":
+    default:
+      return [];
+  }
+}
