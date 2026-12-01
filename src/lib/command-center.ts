@@ -1,4 +1,4 @@
-import type { TenderListItem } from "@/lib/tenders";
+import { isAiCreditsExhausted, type TenderListItem } from "@/lib/tenders";
 import type { CompanyDocument } from "@/lib/vault";
 
 export type Urgency = "high" | "medium" | "low";
@@ -17,6 +17,7 @@ export interface Mission {
   title: string;
   detail: string;
   deadline?: string | null;
+  deadlineKind?: "expiry" | "submission";
   action: { label: string; to: "/vault" | "/tenders" };
 }
 
@@ -29,10 +30,18 @@ export const EXPIRY_WARNING_DAYS = 30;
 export const DEADLINE_LOOKAHEAD_DAYS = 60;
 export const OVERDUE_DEADLINE_GRACE_DAYS = 7;
 
-export function daysUntil(value: string | null): number | null {
+export function daysUntil(value: string | null, now = Date.now()): number | null {
   if (!value) return null;
-  const diff = new Date(value).getTime() - Date.now();
-  return Math.ceil(diff / 86_400_000);
+  const dateOnly = /^\\d{4}-\\d{2}-\\d{2}$/.test(value);
+  const due = new Date(dateOnly ? `${value}T00:00:00` : value);
+  if (Number.isNaN(due.getTime())) return null;
+  if (dateOnly) {
+    const current = new Date(now);
+    const today = new Date(current.getFullYear(), current.getMonth(), current.getDate());
+    const dueDay = new Date(due.getFullYear(), due.getMonth(), due.getDate());
+    return Math.round((dueDay.getTime() - today.getTime()) / 86_400_000);
+  }
+  return Math.ceil((due.getTime() - now) / 86_400_000);
 }
 
 export function expiryState(document: Pick<DashboardDocument, "document_status" | "expiry_date">): "expired" | "expiring" | "valid" | null {
@@ -86,7 +95,7 @@ export function buildMissions(documents: DashboardDocument[], tenders: TenderLis
   for (const doc of documents) {
     const state = expiryState(doc);
     if (state === "expired") {
-      missions.push({ id: `doc-expired-${doc.id}`, urgency: "high", title: `Replace ${doc.document_name}`, detail: "This document is expired and can disqualify a submission.", deadline: doc.expiry_date, action: { label: "Open Company Vault", to: "/vault" } });
+      missions.push({ id: `doc-expired-${doc.id}`, urgency: "high", title: `Replace ${doc.document_name}`, detail: "This document is expired and can disqualify a submission.", deadline: doc.expiry_date, deadlineKind: "expiry", action: { label: "Open Company Vault", to: "/vault" } });
     } else if (state === "expiring") {
       missions.push({ id: `doc-expiring-${doc.id}`, urgency: "medium", title: `Renew ${doc.document_name}`, detail: "Expiring within 30 days — renew before your next submission.", deadline: doc.expiry_date, action: { label: "Open Company Vault", to: "/vault" } });
     }
@@ -96,11 +105,23 @@ export function buildMissions(documents: DashboardDocument[], tenders: TenderLis
     const status = tender.analysis_status ?? "pending";
     const label = tender.procuring_entity ?? tender.title;
     if (status === "failed") {
-      missions.push({ id: `tender-failed-${tender.id}`, urgency: "high", title: "Retry tender analysis", detail: `${label} — analysis did not complete.`, deadline: tender.submission_deadline, action: { label: "Open Tender Command", to: "/tenders" } });
+      const creditsExhausted = isAiCreditsExhausted(tender.analysis_error);
+      const reason = tender.analysis_error?.trim();
+      missions.push({
+        id: `tender-failed-${tender.id}`,
+        urgency: "high",
+        title: creditsExhausted ? "Tender analysis paused" : "Retry tender analysis",
+        detail: creditsExhausted
+          ? `${label} — AI credits are exhausted; retry is paused to avoid unexpected paid usage.`
+          : `${label} — ${reason || "analysis did not complete."}`,
+        deadline: tender.submission_deadline,
+        deadlineKind: "submission",
+        action: { label: "Open Tender Command", to: "/tenders" },
+      });
       continue;
     }
     if (status !== "analyzed" && status !== "processing") {
-      missions.push({ id: `tender-analyze-${tender.id}`, urgency: "medium", title: "Analyze tender", detail: `${label} — requirements have not been extracted yet.`, deadline: tender.submission_deadline, action: { label: "Open Tender Command", to: "/tenders" } });
+      missions.push({ id: `tender-analyze-${tender.id}`, urgency: "medium", title: "Analyze tender", detail: `${label} — requirements have not been extracted yet.`, deadline: tender.submission_deadline, deadlineKind: "submission", action: { label: "Open Tender Command", to: "/tenders" } });
     }
 
     if (status === "failed") continue;
