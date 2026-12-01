@@ -52,9 +52,8 @@ export function SimilarTenderIntelligence({ tenderId, organizationId, companyId 
           tender: tenderById.get(row.similar_tender_id),
           score: row.similarity_score,
         }))
-        .filter(
-          (item): item is { tender: NonNullable<typeof item.tender>; score: number | null } =>
-            Boolean(item.tender),
+        .filter((item): item is { tender: NonNullable<typeof item.tender>; score: number | null } =>
+          Boolean(item.tender),
         );
     },
   });
@@ -87,7 +86,8 @@ export function SimilarTenderIntelligence({ tenderId, organizationId, companyId 
           <FileStack className="mx-auto size-7 text-muted-foreground" />
           <p className="mt-3 text-sm font-medium">No similar tender records found</p>
           <p className="mt-1 text-xs text-muted-foreground">
-            This section appears when JASMIQ has stored a similarity relationship with another tender in this workspace.
+            This section appears when JASMIQ has stored a similarity relationship with another
+            tender in this workspace.
           </p>
         </div>
       ) : (
@@ -134,7 +134,8 @@ export function SimilarTenderIntelligence({ tenderId, organizationId, companyId 
         </div>
       )}
       <div className="border-t border-border/50 bg-muted/10 px-5 py-3 text-xs text-muted-foreground">
-        Similarity is a discovery aid, not an eligibility decision or a guarantee of qualification. Review each tender's original requirements and deadline.
+        Similarity is a discovery aid, not an eligibility decision or a guarantee of qualification.
+        Review each tender's original requirements and deadline.
       </div>
     </section>
   );
