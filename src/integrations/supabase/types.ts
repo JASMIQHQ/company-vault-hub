@@ -3529,7 +3529,7 @@ export type Database = {
       current_organization_id: { Args: never; Returns: string }
       current_profile_id: { Args: never; Returns: string }
       list_tender_task_assignees: {
-        Args: { p_tender_id: string; };
+        Args: { p_tender_id: string; }
         Returns: { display_name: string | null; profile_id: string }[];
       }
       current_role_id: { Args: never; Returns: string }
