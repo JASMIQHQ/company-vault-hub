@@ -2,7 +2,7 @@ import { describe, expect, test } from "bun:test";
 import { resolveSupabaseEnvironment } from "./supabase-environment";
 
 describe("Supabase deployment environment selection", () => {
-  test("Vercel Preview defaults to staging, ignoring shared Production variables", () => {
+  test("Vercel Preview is hard-pinned to staging, ignoring shared Production variables", () => {
     const result = resolveSupabaseEnvironment({
       vercelEnv: "preview",
       defaultUrl: "https://shared-production.supabase.co",
@@ -14,25 +14,21 @@ describe("Supabase deployment environment selection", () => {
     expect(result.key).not.toBe("production-key");
   });
 
-  test("Preview-specific overrides take precedence over safe staging defaults", () => {
+  test("Preview ignores attempts to override the staging project", () => {
     const result = resolveSupabaseEnvironment({
       vercelEnv: "preview",
-      previewUrl: "https://preview-override.supabase.co",
-      previewKey: "preview-override-key",
       defaultUrl: "https://production.supabase.co",
       defaultKey: "production-key",
     });
     expect(result).toEqual({
-      url: "https://preview-override.supabase.co",
-      key: "preview-override-key",
+      url: "https://rmtoaaxnuwsecmajhwjx.supabase.co",
+      key: expect.stringMatching(/^sb_publishable_/),
     });
   });
 
   test("Production retains its existing environment variables", () => {
     const result = resolveSupabaseEnvironment({
       vercelEnv: "production",
-      previewUrl: "https://staging.supabase.co",
-      previewKey: "staging-key",
       defaultUrl: "https://production.supabase.co",
       defaultKey: "production-key",
     });
