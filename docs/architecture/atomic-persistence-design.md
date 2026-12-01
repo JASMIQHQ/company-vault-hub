@@ -44,7 +44,9 @@ A separate staging read-only check found a likely execution blocker in the curre
 
 This is a strongly indicated authorization incompatibility, not a confirmed runtime failure: staging has no tender fixtures and no write was attempted. Track it in [issue #111](https://github.com/JASMIQHQ/company-vault-hub/issues/111).
 
-The atomic matcher implementation must resolve this safely as part of the same design: do not trust a caller-settable custom GUC; keep authenticated company-member enforcement; do not grant authenticated users a generic bypass; add regression coverage for member, non-member, service-role trigger, and cross-company cases. No trigger/function authorization change should be made until the complete migration and grant history is reconciled.
+A candidate safe design, subject to full migration/grant review, is to keep the public `calculate_tender_compliance(uuid)` membership-guarded for direct user calls, but have the SECURITY DEFINER trigger function call a separate `private` helper owned by `postgres`, with an empty search path and EXECUTE granted only to `postgres`. The private helper would only recalculate the tender aggregate; it would not accept caller-supplied organization/company scope or perform general data writes. The trigger itself can invoke it as its owner after an authorized row mutation. This avoids relying on the caller-settable `app.trusted_internal_call` GUC and avoids granting authenticated users a generic bypass.
+
+This candidate must be proven against the full migration and grant history before implementation. Add regression coverage for direct authenticated member calls, non-member rejection, service-role-trigger update, cross-company tender/document rejection, and inability of authenticated/service-role callers to execute the private helper directly. No trigger/function authorization change should be made until the complete migration and grant history is reconciled.
 
 ## A. Tender matching: one transaction
 
