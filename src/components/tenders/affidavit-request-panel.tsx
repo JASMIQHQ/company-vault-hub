@@ -78,7 +78,7 @@ export function AffidavitRequestPanel({
       return;
     }
 
-    const safeName = file.name.replace(/[^a-zA-Z0-9._-]/g, "_").slice(-180);
+    const safeName = file.name.replace(/[^a-zA-Z0-9._-]/g, "_").slice(-180) || "affidavit.pdf";
     const storagePath = `${companyId}/${tenderId}/affidavits/${request.id}/${status}-${Date.now()}-${safeName}`;
     const uploadKey = `${request.id}:${status}`;
     setUploadingId(uploadKey);
@@ -154,14 +154,23 @@ export function AffidavitRequestPanel({
 
   const openLatestFile = async (request: AffidavitRequest) => {
     if (!request.storage_path) return;
+    const previewWindow = window.open("about:blank", "_blank");
+    if (previewWindow) previewWindow.opener = null;
+
     const { data, error } = await supabase.storage
       .from("tender-files")
       .createSignedUrl(request.storage_path, 60);
     if (error) {
+      previewWindow?.close();
       toast.error(error.message);
       return;
     }
-    window.open(data.signedUrl, "_blank", "noopener,noreferrer");
+
+    if (previewWindow) {
+      previewWindow.location.href = data.signedUrl;
+    } else {
+      window.location.assign(data.signedUrl);
+    }
   };
 
   const requests = requestsQuery.data ?? [];
