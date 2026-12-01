@@ -48,6 +48,12 @@ begin
     raise exception 'Public affidavit file RPC must be SECURITY INVOKER';
   end if;
 
+  if not has_function_privilege('authenticated',v_helper,'EXECUTE')
+     or has_function_privilege('anon',v_helper,'EXECUTE')
+     or has_function_privilege('service_role',v_helper,'EXECUTE') then
+    raise exception 'Private affidavit file helper must be authenticated-only';
+  end if;
+
   if not has_function_privilege('authenticated',v_wrapper,'EXECUTE')
      or has_function_privilege('anon',v_wrapper,'EXECUTE')
      or has_function_privilege('service_role',v_wrapper,'EXECUTE') then
