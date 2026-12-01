@@ -6,7 +6,11 @@ import {
   type VerifiedDocType,
 } from "../_shared/document-classifier.ts";
 import { authorizeCompanyMembership } from "../_shared/company-authorization.ts";
-import { canUseAiStub, isValidIsoCalendarDate, resolveVerificationOutcome } from "../_shared/verification-decision.ts";
+import {
+  canUseAiStub,
+  isValidIsoCalendarDate,
+  resolveVerificationOutcome,
+} from "../_shared/verification-decision.ts";
 
 const CORS_HEADERS = {
   "Access-Control-Allow-Origin": "*",
