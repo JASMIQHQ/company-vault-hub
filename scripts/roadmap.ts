@@ -21,8 +21,7 @@ type F = z.infer<typeof Feature>;
 const SRC = "docs/roadmap/features.json";
 const OUT = "docs/ROADMAP.md";
 const rank = (s: F["status"]) => ORDER.indexOf(s);
-const load = (): F[] =>
-  z.array(Feature).parse(JSON.parse(readFileSync(SRC, "utf8")));
+const load = (): F[] => z.array(Feature).parse(JSON.parse(readFileSync(SRC, "utf8")));
 const bullets = (items: string[]) =>
   items.length ? items.map((x) => "  - " + x).join("\n") : "  - none";
 
@@ -33,11 +32,14 @@ function problems(fs: F[]): string[] {
   for (const f of fs) {
     if (rank(f.status) >= rank("staging_verified") && f.evidence.length === 0)
       errors.push(f.id + ": staging_verified/released requires an evidence URL");
-    if (f.release === "mvp" && f.tests.length === 0) errors.push(f.id + ": MVP item must list acceptance tests");
+    if (f.release === "mvp" && f.tests.length === 0)
+      errors.push(f.id + ": MVP item must list acceptance tests");
     if (rank(f.status) >= rank("coded") && f.built.length === 0)
       errors.push(f.id + ": coded item must describe what is built");
-    if (f.release === "later" && f.blocks !== null) errors.push(f.id + ": later items cannot block a release");
-    if (f.release !== "mvp" && f.blocks === "staging_cert") errors.push(f.id + ": only MVP items may block staging certification");
+    if (f.release === "later" && f.blocks !== null)
+      errors.push(f.id + ": later items cannot block a release");
+    if (f.release !== "mvp" && f.blocks === "staging_cert")
+      errors.push(f.id + ": only MVP items may block staging certification");
     for (const dependency of f.depends_on) {
       const dep = byId.get(dependency);
       if (!dep) errors.push(f.id + ": unknown dependency " + dependency);
@@ -84,8 +86,7 @@ function render(fs: F[]): string {
         " |\n";
     out += "\n";
     for (const f of items) {
-      out +=
-        "### " + f.id + " — " + f.title + "\n\n" + f.plain + "\n\n";
+      out += "### " + f.id + " — " + f.title + "\n\n" + f.plain + "\n\n";
       out +=
         "- **Built / existing work**\n" +
         bullets(f.built) +
@@ -110,15 +111,12 @@ function render(fs: F[]): string {
 }
 
 function gate(level: string, fs: F[]): string[] {
-  if (level !== "staging_cert" && level !== "launch")
-    throw new Error("Use staging_cert or launch");
+  if (level !== "staging_cert" && level !== "launch") throw new Error("Use staging_cert or launch");
   const blocks = level === "launch" ? ["staging_cert", "launch"] : ["staging_cert"];
   return fs
     .filter(
       (f) =>
-        f.blocks !== null &&
-        blocks.includes(f.blocks) &&
-        rank(f.status) < rank("staging_verified"),
+        f.blocks !== null && blocks.includes(f.blocks) && rank(f.status) < rank("staging_verified"),
     )
     .map((f) => f.id + " " + f.title + " is " + f.status);
 }
