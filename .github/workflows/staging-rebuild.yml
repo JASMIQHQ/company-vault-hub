@@ -1,15 +1,6 @@
 name: Staging migration plan (read-only)
 
 on:
-  push:
-    branches:
-      - integration/mvp-staging-20261202
-    paths:
-      - ".github/workflows/staging-rebuild.yml"
-      - "scripts/staging-migration-repair-allowlist.json"
-      - "scripts/verify-staging-migration-ledger.mjs"
-      - "supabase/migrations/**"
-      - "supabase/tests/staging_migration_reconciliation_regression.sql"
   workflow_dispatch:
     inputs:
       source_ref:
