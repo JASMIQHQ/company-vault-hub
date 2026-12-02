@@ -6,5 +6,5 @@ export const featureFlags = {
   performanceInsights: import.meta.env.DEV,
   tenderOutcomeLearning: import.meta.env.DEV,
   affidavitWorkflow: import.meta.env.DEV,
-  proposalStudio: import.meta.env.DEV || buildEnv.VERCEL_ENV === "preview",
+  proposalStudio: import.meta.env.DEV,
 } as const;
