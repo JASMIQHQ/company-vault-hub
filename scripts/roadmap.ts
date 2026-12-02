@@ -122,8 +122,7 @@ function gate(level: string, fs: F[]): string[] {
     .filter(
       (f) =>
         f.blocks !== null &&
-        blocks.includes(f.blocks) &&
-        rank(f.status) < rank("staging_verified"),
+        blocks.includes(f.blocks) && rank(f.status) < rank("staging_verified"),
     )
     .map((f) => f.id + " " + f.title + " is " + f.status);
 }
