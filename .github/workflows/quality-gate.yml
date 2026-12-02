@@ -92,6 +92,7 @@ jobs:
         run: |
           node scripts/verify-staging-migration-ledger.mjs plan scripts/fixtures/staging-migration-list-plan.txt
           node scripts/verify-staging-migration-ledger.mjs post-repair scripts/fixtures/staging-migration-list-post-repair.txt
+          node scripts/verify-staging-migration-ledger.mjs post-apply scripts/fixtures/staging-migration-list-post-apply.txt
 
   # Stable aggregate check name required by the repository ruleset.
   quality-gate:
