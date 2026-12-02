@@ -4,9 +4,9 @@ const mode = process.argv[2];
 const inputPath = process.argv[3];
 const allowlistPath = process.argv[4] ?? "scripts/staging-migration-repair-allowlist.json";
 
-if (!["plan", "post-repair"].includes(mode) || !inputPath) {
+if (!["plan", "post-repair", "post-apply"].includes(mode) || !inputPath) {
   console.error(
-    "Usage: node scripts/verify-staging-migration-ledger.mjs <plan|post-repair> <migration-list.txt> [allowlist.json]",
+    "Usage: node scripts/verify-staging-migration-ledger.mjs <plan|post-repair|post-apply> <migration-list.txt> [allowlist.json]",
   );
   process.exit(2);
 }
@@ -50,7 +50,9 @@ const expectedLocalCount = allowlist.expected_local_version_count;
 const expectedRemoteCount =
   mode === "plan"
     ? allowlist.expected_remote_version_count
-    : allowlist.expected_post_repair_remote_version_count;
+    : mode === "post-repair"
+      ? allowlist.expected_post_repair_remote_version_count
+      : allowlist.expected_post_apply_remote_version_count;
 
 if (localVersions.length !== expectedLocalCount || remoteVersions.length !== expectedRemoteCount) {
   console.error("Unexpected migration ledger version counts; failing closed.");
@@ -68,7 +70,14 @@ const remoteOnly = rows
   .map((row) => row.remote)
   .sort();
 const expectedRepair = allowlist.repair_versions.map((item) => item.version).sort();
+const expectedApply = allowlist.apply_versions.map((item) => item.version).sort();
 const expectedRemoteOnly = [...allowlist.remote_only_versions].sort();
+const expectedPending =
+  mode === "plan"
+    ? [...expectedRepair, ...expectedApply].sort()
+    : mode === "post-repair"
+      ? expectedApply
+      : [];
 
 function sameSet(actual, expected) {
   return (
@@ -91,38 +100,42 @@ if (!sameSet(remoteOnly, expectedRemoteOnly)) {
   process.exit(1);
 }
 
-if (mode === "plan") {
-  if (!sameSet(localOnly, expectedRepair)) {
-    console.error("Unexpected local-only migration versions; no repair is permitted.");
-    console.error("Expected repair allowlist:", expectedRepair.join(", "));
-    console.error("Actual pending versions:  ", localOnly.join(", "));
-    process.exit(1);
-  }
+if (!sameSet(localOnly, expectedPending)) {
+  console.error("Unexpected local-only migration versions; no unreviewed apply is permitted.");
+  console.error("Expected pending versions:", expectedPending.join(", ") || "(none)");
+  console.error("Actual pending versions:  ", localOnly.join(", ") || "(none)");
+  process.exit(1);
+}
 
+if (mode !== "plan") {
+  const requiredRemote = [...expectedRepair, ...(mode === "post-apply" ? expectedApply : [])];
+  for (const version of requiredRemote) {
+    if (!remoteVersions.includes(version)) {
+      console.error("Expected version is missing from remote migration history:", version);
+      process.exit(1);
+    }
+  }
+}
+
+if (mode === "plan") {
   console.log("STAGING MIGRATION PLAN: PASS");
-  console.log("Pending versions exactly match the reviewed ledger-only repair allowlist:");
+  console.log("Pending versions exactly match the reviewed repair and apply allowlists:");
   for (const item of allowlist.repair_versions) {
-    console.log("- " + item.version + ": " + item.reason);
+    console.log("- LEDGER REPAIR " + item.version + ": " + item.reason);
+  }
+  for (const item of allowlist.apply_versions) {
+    console.log("- SQL APPLY " + item.version + ": " + item.reason);
   }
   console.log("Remote-only alias versions preserved: " + expectedRemoteOnly.join(", "));
   process.exit(0);
 }
 
-if (localOnly.length !== 0) {
-  console.error("Post-repair local-only migrations remain:", localOnly.join(", "));
-  process.exit(1);
+if (mode === "post-repair") {
+  console.log("STAGING LEDGER REPAIR: PASS");
+  console.log("Seven history entries are recorded; only the one reviewed SQL migration remains pending.");
+  process.exit(0);
 }
 
-for (const version of expectedRepair) {
-  if (!remoteVersions.includes(version)) {
-    console.error("Repaired version is missing from remote migration history:", version);
-    process.exit(1);
-  }
-}
-
-console.log("STAGING MIGRATION REPAIR: PASS");
+console.log("STAGING POST-APPLY LEDGER: PASS");
 console.log("Every local migration version is recorded remotely.");
-console.log(
-  "Only the two documented staging alias versions remain remote-only: " +
-    expectedRemoteOnly.join(", "),
-);
+console.log("Only the two documented staging alias versions remain remote-only: " + expectedRemoteOnly.join(", "));
