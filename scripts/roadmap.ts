@@ -31,18 +31,13 @@ function problems(fs: F[]): string[] {
   const byId = new Map(fs.map((f) => [f.id, f]));
   if (byId.size !== fs.length) errors.push("duplicate feature IDs");
   for (const f of fs) {
-    if (
-      rank(f.status) >= rank("staging_verified") && f.evidence.length === 0
-    )
+    if (rank(f.status) >= rank("staging_verified") && f.evidence.length === 0)
       errors.push(f.id + ": staging_verified/released requires an evidence URL");
-    if (f.release === "mvp" && f.tests.length === 0)
-      errors.push(f.id + ": MVP item must list acceptance tests");
+    if (f.release === "mvp" && f.tests.length === 0) errors.push(f.id + ": MVP item must list acceptance tests");
     if (rank(f.status) >= rank("coded") && f.built.length === 0)
       errors.push(f.id + ": coded item must describe what is built");
-    if (f.release === "later" && f.blocks !== null)
-      errors.push(f.id + ": later items cannot block a release");
-    if (f.release !== "mvp" && f.blocks === "staging_cert")
-      errors.push(f.id + ": only MVP items may block staging certification");
+    if (f.release === "later" && f.blocks !== null) errors.push(f.id + ": later items cannot block a release");
+    if (f.release !== "mvp" && f.blocks === "staging_cert") errors.push(f.id + ": only MVP items may block staging certification");
     for (const dependency of f.depends_on) {
       const dep = byId.get(dependency);
       if (!dep) errors.push(f.id + ": unknown dependency " + dependency);
@@ -122,7 +117,8 @@ function gate(level: string, fs: F[]): string[] {
     .filter(
       (f) =>
         f.blocks !== null &&
-        blocks.includes(f.blocks) && rank(f.status) < rank("staging_verified"),
+        blocks.includes(f.blocks) &&
+        rank(f.status) < rank("staging_verified"),
     )
     .map((f) => f.id + " " + f.title + " is " + f.status);
 }
@@ -144,14 +140,10 @@ try {
     if (errors.length) throw new Error(errors.join("\n"));
     const blocked = gate(arg ?? "staging_cert", fs);
     if (blocked.length)
-      throw new Error(
-        "Gate " + (arg ?? "staging_cert") + " is BLOCKED:\n" + blocked.join("\n")
-      );
+      throw new Error("Gate " + (arg ?? "staging_cert") + " is BLOCKED:\n" + blocked.join("\n"));
     console.log("Gate " + arg + " is open.");
   } else {
-    throw new Error(
-      "Usage: bun scripts/roadmap.ts check | render | gate <staging_cert|launch>"
-    );
+    throw new Error("Usage: bun scripts/roadmap.ts check | render | gate <staging_cert|launch>");
   }
 } catch (error) {
   console.error(error instanceof Error ? error.message : String(error));
