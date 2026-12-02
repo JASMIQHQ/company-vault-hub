@@ -580,7 +580,11 @@ function TenderWorkspacePage() {
             {filtered.map((requirement) => (
               <article key={requirement.id} className="p-5 sm:p-6">
                 <div className="flex flex-wrap items-center gap-2">
-                  <RequirementStatusBadge status={requirement.status} />
+                  <RequirementStatusBadge
+                    status={requirement.status}
+                    matchBasis={requirement.match_basis}
+                    hasCandidateLink={Boolean(requirement.matched_document_id)}
+                  />
                   <CategoryBadge category={requirement.category} />
                   {requirement.lot_id ? (
                     <Badge variant="outline" className="rounded-full">
@@ -591,20 +595,25 @@ function TenderWorkspacePage() {
                       Tender-wide
                     </Badge>
                   )}
-                  {requirement.matched_document_id ? (
+                  {requirement.match_basis === "PROCEDURAL_DECLARATION" ? (
+                    <Badge
+                      variant="outline"
+                      className="rounded-full border-warning/25 bg-warning-soft text-warning"
+                    >
+                      Submission action
+                    </Badge>
+                  ) : requirement.matched_document_id ? (
                     <Badge
                       variant="outline"
                       className={
-                        requirement.status === "matched"
+                        requirement.match_basis === "VERIFIED_FACT"
                           ? "rounded-full border-success/25 bg-success-soft text-success"
                           : "rounded-full border-warning/25 bg-warning-soft text-warning"
                       }
                     >
-                      {requirement.status === "matched"
-                        ? "Confirmed evidence match"
-                        : requirement.status === "expired"
-                          ? "Linked evidence expired"
-                          : "Candidate evidence · review required"}
+                      {requirement.match_basis === "VERIFIED_FACT"
+                        ? "Verified evidence"
+                        : "Candidate evidence"}
                     </Badge>
                   ) : null}
                 </div>
