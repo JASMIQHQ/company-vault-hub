@@ -15,7 +15,7 @@
 | RLS enabled without policies | 17 public tables | Privilege inspection found no `anon` or `authenticated` table privileges on any of the 17. `audit_logs` has service-role INSERT only; `vault_storage_cleanup` has service-role CRUD. The other 15 have no anon/authenticated/service-role table privileges. They are inaccessible through the API roles; do not add policies unless a real product requirement is established. |
 | Public schema CREATE | `anon` and `authenticated` have USAGE but not CREATE | This reduces public-schema object injection risk, but temporary-schema shadowing still warrants an empty search path for exposed definer functions. |
 | Extensions in public | `citext`, `vector` | No move performed. Review dependencies and extension relocation separately; do not move extensions as part of this release without a dependency plan. |
-| Leaked-password protection | Disabled | Enable in the staging Auth settings before release. The available Supabase connector does not expose this Auth setting, so this remains a dashboard action. |
+| Leaked-password protection | Disabled | Enable in staging Auth settings if the current Supabase plan supports it. Supabase documents this feature as available on Pro and above; do not upgrade solely for this setting without an explicit cost decision. The available Supabase connector does not expose this Auth setting, so this remains a dashboard action. See [Supabase password security](https://supabase.com/docs/guides/auth/password-security). |
 
 ## SECURITY DEFINER functions hardened by the candidate migration
 
