@@ -44,7 +44,6 @@ describe("AI credit exhaustion guard", () => {
   });
 });
 
-
 describe("verified evidence readiness", () => {
   test("does not count legacy or metadata-only matched rows as verified", () => {
     const tender = {
