@@ -71,6 +71,7 @@ jobs:
             .conclusion == "success" and
             (
               (.event == "workflow_dispatch" and .head_branch == "main") or
+              (.event == "workflow_dispatch" and .head_branch == "integration/mvp-staging-20261202") or
               (.event == "push" and .head_branch == "integration/mvp-staging-20261202")
             )
           ' plan-run.json > /dev/null || {
@@ -114,9 +115,9 @@ jobs:
           test "$source_commit" = "$(git rev-parse HEAD)" || {
             echo "::error::Apply source commit differs from reviewed plan commit"; exit 1;
           }
-          if [[ "$(jq -r '.event' plan-run.json)" = "push" ]]; then
+          if [[ "$(jq -r '.head_branch' plan-run.json)" = "integration/mvp-staging-20261202" ]]; then
             test "$(jq -r '.head_sha' plan-run.json)" = "$source_commit" || {
-              echo "::error::Push plan head SHA differs from its recorded source commit"; exit 1;
+              echo "::error::Integration-branch plan head SHA differs from its recorded source commit"; exit 1;
             }
           fi
           sha256sum -c reviewed-plan/migration-files.sha256
