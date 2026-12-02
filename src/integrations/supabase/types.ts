@@ -3822,7 +3822,7 @@ export type Database = {
           p_title: string;
         };
         Returns: Json;
-      }
+      };
       normalize_requirement: {
         Args: { p_requirement: string }
         Returns: string
