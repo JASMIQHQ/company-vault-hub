@@ -2,8 +2,7 @@ import { readFileSync, writeFileSync } from "node:fs";
 
 const mode = process.argv[2];
 const inputPath = process.argv[3];
-const allowlistPath =
-  process.argv[4] ?? "scripts/staging-migration-repair-allowlist.json";
+const allowlistPath = process.argv[4] ?? "scripts/staging-migration-repair-allowlist.json";
 
 if (!["plan", "post-repair"].includes(mode) || !inputPath) {
   console.error(
@@ -73,8 +72,7 @@ const expectedRemoteOnly = [...allowlist.remote_only_versions].sort();
 
 function sameSet(actual, expected) {
   return (
-    actual.length === expected.length &&
-    actual.every((value, index) => value === expected[index])
+    actual.length === expected.length && actual.every((value, index) => value === expected[index])
   );
 }
 
