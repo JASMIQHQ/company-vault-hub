@@ -21,6 +21,7 @@ import { JasmiqIntelligence } from "@/components/intelligence/jasmiq-intelligenc
 import { supabase } from "@/integrations/supabase/client";
 import { cn } from "@/lib/utils";
 import { featureFlags } from "@/lib/feature-flags";
+import { isChristmasSeason } from "@/lib/seasonal-branding";
 
 type NavItem = {
   label: string;
@@ -76,12 +77,6 @@ function NavLinks({ onNavigate }: { onNavigate?: () => void }) {
       })}
     </nav>
   );
-}
-
-function isChristmasSeason(date = new Date()) {
-  const month = date.getMonth();
-  const day = date.getDate();
-  return (month === 11 && day >= 1) || (month === 0 && day <= 6);
 }
 
 function ChristmasHat() {
