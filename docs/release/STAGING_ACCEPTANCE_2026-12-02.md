@@ -4,6 +4,7 @@
 
 ## Environment
 
+- [GitHub staging verification record](https://github.com/JASMIQHQ/company-vault-hub/pull/164#issuecomment-7351425688).
 - Repository main commit at evidence capture: `c58b309121367e4990e4aff853ea125a104881c2`.
 - Supabase staging project: `rmtoaaxnuwsecmajhwjx` (`jasmiq-staging`), status `ACTIVE_HEALTHY`.
 - Production was not queried for writes, and no production database, Storage, Edge Function, or environment setting was changed.
