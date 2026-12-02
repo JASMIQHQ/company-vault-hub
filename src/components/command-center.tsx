@@ -283,7 +283,9 @@ export function CommandCenter({
                 </div>
                 {submissionActions > 0 ? (
                   <div className="col-span-2 rounded-2xl border border-warning/25 bg-warning/5 p-3">
-                    <p className="text-xs text-muted-foreground">Submission steps (not Vault evidence)</p>
+                    <p className="text-xs text-muted-foreground">
+                      Submission steps (not Vault evidence)
+                    </p>
                     <p className="mt-1 text-xl font-semibold">{submissionActions}</p>
                   </div>
                 ) : null}
