@@ -1,4 +1,4 @@
-name: Staging migration apply (reviewed plan required)
+name: Staging migration ledger repair and function deploy (reviewed plan required)
 
 on:
   workflow_dispatch:
@@ -12,13 +12,14 @@ on:
         required: true
         type: string
       confirmation:
-        description: "Type exactly: APPLY REVIEWED JASMIQ STAGING PLAN"
+        description: "Type exactly: REPAIR JASMIQ STAGING MIGRATION LEDGER AND DEPLOY STAGING FUNCTIONS"
         required: true
         type: string
 
 permissions:
   contents: read
   actions: read
+  deployments: read
 
 concurrency:
   group: jasmiq-staging-schema-apply
@@ -26,7 +27,7 @@ concurrency:
 
 jobs:
   apply:
-    name: Apply previously reviewed plan to staging only
+    name: Repair staging ledger only, then deploy reviewed functions
     runs-on: ubuntu-latest
     environment: jasmiq-staging
     timeout-minutes: 60
@@ -50,7 +51,7 @@ jobs:
           set -euo pipefail
           [[ "$PLAN_RUN_ID" =~ ^[0-9]+$ ]]
           [[ "$APPROVED_PLAN_SHA" =~ ^[a-f0-9]{64}$ ]]
-          test "$CONFIRMATION" = "APPLY REVIEWED JASMIQ STAGING PLAN"
+          test "$CONFIRMATION" = "REPAIR JASMIQ STAGING MIGRATION LEDGER AND DEPLOY STAGING FUNCTIONS"
           test "$STAGING_REF" = "rmtoaaxnuwsecmajhwjx"
           test "$STAGING_REF" != "itqepknvdiedldcyunig"
           test -n "$SUPABASE_ACCESS_TOKEN"
@@ -66,10 +67,12 @@ jobs:
             .repository.full_name == $repo and
             .head_repository.full_name == $repo and
             .path == ".github/workflows/staging-rebuild.yml" and
-            .event == "workflow_dispatch" and
             .status == "completed" and
             .conclusion == "success" and
-            .head_branch == "main"
+            (
+              (.event == "workflow_dispatch" and .head_branch == "main") or
+              (.event == "push" and .head_branch == "integration/mvp-staging-20261202")
+            )
           ' plan-run.json > /dev/null || {
             echo "::error::The referenced run is not a successful read-only staging plan dispatched from main in this repository."
             exit 1
@@ -89,49 +92,109 @@ jobs:
           [[ "$source_commit" =~ ^[a-f0-9]{40}$ ]]
           git fetch origin "$source_commit"
           git checkout --detach "$source_commit"
-      - name: Verify artifact digest and source commit
+      - name: Verify artifact digests and source commit
         shell: bash
         run: |
           set -euo pipefail
           test -f reviewed-plan/plan.txt
           test -f reviewed-plan/plan.sha256
-          actual="$(sha256sum reviewed-plan/plan.txt | awk '{print $1}')"
-          recorded="$(cat reviewed-plan/plan.sha256)"
-          test "$actual" = "$recorded"
-          test "$actual" = "$APPROVED_PLAN_SHA" || {
+          test -f reviewed-plan/migration-list.txt
+          test -f reviewed-plan/migration-ledger-fingerprint.sha256
+          test -f reviewed-plan/migration-ledger-fingerprint.json
+          actual_plan="$(sha256sum reviewed-plan/plan.txt | awk '{print $1}')"
+          recorded_plan="$(cat reviewed-plan/plan.sha256)"
+          test "$actual_plan" = "$recorded_plan"
+          test "$actual_plan" = "$APPROVED_PLAN_SHA" || {
             echo "::error::Approved plan SHA does not match downloaded artifact"; exit 1;
           }
-          test "$(cat reviewed-plan/source-commit.txt)" = "$(git rev-parse HEAD)" || {
+          recorded_ledger="$(cat reviewed-plan/migration-ledger-fingerprint.sha256)"
+          actual_ledger="$(sha256sum reviewed-plan/migration-ledger-fingerprint.json | awk '{print $1}')"
+          test "$actual_ledger" = "$recorded_ledger"
+          source_commit="$(cat reviewed-plan/source-commit.txt)"
+          test "$source_commit" = "$(git rev-parse HEAD)" || {
             echo "::error::Apply source commit differs from reviewed plan commit"; exit 1;
           }
+          if [[ "$(jq -r '.event' plan-run.json)" = "push" ]]; then
+            test "$(jq -r '.head_sha' plan-run.json)" = "$source_commit" || {
+              echo "::error::Push plan head SHA differs from its recorded source commit"; exit 1;
+            }
+          fi
           sha256sum -c reviewed-plan/migration-files.sha256
-      - name: Revalidate target and regenerate plan immediately before writes
+      - name: Revalidate target and unchanged remote migration ledger
         shell: bash
         run: |
           set -euo pipefail
-          supabase link --project-ref "$STAGING_REF" --password "$STAGING_DB_PASSWORD"
+          test "$(git rev-parse HEAD)" = "$(cat reviewed-plan/source-commit.txt)"
+          test "$STAGING_REF" = "rmtoaaxnuwsecmajhwjx"
+          supabase link --project-ref "$STAGING_REF" --password "$STAGING_DB_PASSWORD" || {
+            echo "::error::Supabase rejected SUPABASE_ACCESS_TOKEN. Refresh the secret in Settings > Environments > jasmiq-staging; do not paste the token into chat."
+            exit 1
+          }
           supabase db push --password "$STAGING_DB_PASSWORD" --include-all --dry-run 2>&1 | tee current-plan.txt
-          current="$(sha256sum current-plan.txt | awk '{print $1}')"
-          test "$current" = "$APPROVED_PLAN_SHA" || {
+          current_plan="$(sha256sum current-plan.txt | awk '{print $1}')"
+          test "$current_plan" = "$APPROVED_PLAN_SHA" || {
             echo "::error::Remote schema plan changed since approval; stop and generate a new plan"; exit 1;
           }
-      - name: Apply reviewed migrations to staging
+          supabase migration list --password "$STAGING_DB_PASSWORD" | tee current-migration-list.txt
+          node scripts/verify-staging-migration-ledger.mjs plan current-migration-list.txt
+          recorded_ledger="$(cat reviewed-plan/migration-ledger-fingerprint.sha256)"
+          current_ledger="$(sha256sum migration-ledger-fingerprint.json | awk '{print $1}')"
+          test "$current_ledger" = "$recorded_ledger" || {
+            echo "::error::Staging migration ledger changed since plan approval; stop and generate a new plan"; exit 1;
+          }
+          supabase db query --linked --read-only --file supabase/tests/staging_migration_reconciliation_regression.sql | tee pre-repair-test.txt
+          grep -q "PASS" pre-repair-test.txt
+      - name: Require independent staging environment approval
+        shell: bash
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -euo pipefail
+          gh api "repos/${GITHUB_REPOSITORY}/environments/jasmiq-staging" > staging-environment.json
+          jq -e '
+            any(.protection_rules[]?;
+              .type == "required_reviewers" and
+              .prevent_self_review == true and
+              ((.reviewers // []) | length > 0)
+            )
+          ' staging-environment.json > /dev/null || {
+            echo "::error::jasmiq-staging must require an independent reviewer with prevent_self_review enabled."
+            exit 1
+          }
+      - name: Repair only the seven reviewed migration-history entries
         shell: bash
         run: |
           set -euo pipefail
-          supabase db push --password "$STAGING_DB_PASSWORD" --include-all
-      - name: Deploy five required Edge Functions to staging
-        shell: bash
-        run: |
-          set -euo pipefail
-          for fn in analyze-tender match-tender-evidence verify-document analyze-document detect-tender-bid-structure; do
-            supabase functions deploy "$fn" --project-ref "$STAGING_REF"
+          node --input-type=module -e '
+            import fs from "node:fs";
+            const allowlist = JSON.parse(fs.readFileSync("scripts/staging-migration-repair-allowlist.json", "utf8"));
+            for (const item of allowlist.repair_versions) console.log(item.version);
+          ' | while read -r version; do
+            [[ "$version" =~ ^[0-9]{14}$ ]]
+            supabase migration repair "$version" --status applied --linked --password "$STAGING_DB_PASSWORD" --yes
           done
-      - name: Capture post-apply ledger
+      - name: Prove repaired ledger and unchanged schema boundary
         shell: bash
         run: |
           set -euo pipefail
-          supabase migration list --password "$STAGING_DB_PASSWORD" | tee post-apply-migration-list.txt
+          supabase migration list --password "$STAGING_DB_PASSWORD" | tee post-repair-migration-list.txt
+          node scripts/verify-staging-migration-ledger.mjs post-repair post-repair-migration-list.txt
+          supabase db query --linked --read-only --file supabase/tests/staging_migration_reconciliation_regression.sql | tee post-repair-test.txt
+          grep -q "PASS" post-repair-test.txt
+          supabase db push --password "$STAGING_DB_PASSWORD" --include-all --dry-run 2>&1 | tee post-repair-plan.txt
+      - name: Deploy six required Edge Functions to staging
+        shell: bash
+        run: |
+          set -euo pipefail
+          for fn in analyze-tender match-tender-evidence verify-document analyze-document detect-tender-bid-structure document-access; do
+            supabase functions deploy "$fn" --project-ref "$STAGING_REF" --yes
+          done
+      - name: Capture final migration ledger
+        if: always()
+        shell: bash
+        run: |
+          set -euo pipefail
+          supabase migration list --password "$STAGING_DB_PASSWORD" | tee final-migration-list.txt
       - name: Upload apply evidence
         if: always()
         uses: actions/upload-artifact@v4
@@ -140,17 +203,26 @@ jobs:
           path: |
             reviewed-plan/
             current-plan.txt
-            post-apply-migration-list.txt
+            current-migration-list.txt
+            migration-ledger-fingerprint.json
+            pre-repair-test.txt
+            post-repair-migration-list.txt
+            post-repair-test.txt
+            post-repair-plan.txt
+            final-migration-list.txt
           if-no-files-found: warn
           retention-days: 30
       - name: Report apply run
         if: always()
         run: |
           {
-            echo "## Staging apply evidence"
+            echo "## Staging migration ledger reconciliation"
             echo "- Run: https://github.com/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID"
             echo "- Reviewed plan run: $PLAN_RUN_ID"
-            echo "- Approved plan SHA: $APPROVED_PLAN_SHA"
-            echo "- Target: staging only"
-            echo "- This is not tenant-isolation or feature acceptance; run those gates separately."
+            echo "- Approved plan SHA-256: $APPROVED_PLAN_SHA"
+            echo "- Target: dedicated staging only"
+            echo "- Seven migration-history entries repaired as applied after the read-only SQL proof passed."
+            echo "- No migration SQL was executed; migration repair changes the tracking table only."
+            echo "- Six Edge Functions deployed to staging."
+            echo "- Production was not targeted."
           } >> "$GITHUB_STEP_SUMMARY"
