@@ -126,7 +126,10 @@ jobs:
           set -euo pipefail
           test "$(git rev-parse HEAD)" = "$(cat reviewed-plan/source-commit.txt)"
           test "$STAGING_REF" = "rmtoaaxnuwsecmajhwjx"
-          supabase link --project-ref "$STAGING_REF" --password "$STAGING_DB_PASSWORD"
+          supabase link --project-ref "$STAGING_REF" --password "$STAGING_DB_PASSWORD" || {
+            echo "::error::Supabase rejected SUPABASE_ACCESS_TOKEN. Refresh the secret in Settings > Environments > jasmiq-staging; do not paste the token into chat."
+            exit 1
+          }
           supabase db push --password "$STAGING_DB_PASSWORD" --include-all --dry-run 2>&1 | tee current-plan.txt
           current_plan="$(sha256sum current-plan.txt | awk '{print $1}')"
           test "$current_plan" = "$APPROVED_PLAN_SHA" || {
