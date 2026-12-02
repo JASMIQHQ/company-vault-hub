@@ -78,11 +78,36 @@ function NavLinks({ onNavigate }: { onNavigate?: () => void }) {
   );
 }
 
+function isChristmasSeason(date = new Date()) {
+  const month = date.getMonth();
+  const day = date.getDate();
+  return (month === 11 && day >= 1) || (month === 0 && day <= 6);
+}
+
+function ChristmasHat() {
+  return (
+    <svg
+      aria-hidden="true"
+      viewBox="0 0 32 32"
+      className="pointer-events-none absolute -right-1.5 -top-2.5 z-10 size-6 -rotate-[18deg] drop-shadow-sm"
+      fill="none"
+    >
+      <path d="M5.5 20.5C7.2 12.8 12.8 6.5 21.4 4.2L25.1 19.5 5.5 20.5Z" fill="#DC2626" />
+      <path d="M5.5 20.5C10.8 17.8 18.4 17.2 25.1 19.5L25.8 23.2C19.2 21.3 11.4 22 4.7 24.8L5.5 20.5Z" fill="#F8FAFC" />
+      <path d="M20.8 4.4C21.3 2.7 23.2 1.8 24.8 2.5 26.5 3.2 27.1 5.2 26.1 6.7 25.1 8.2 23 8.5 21.6 7.3 20.8 6.6 20.5 5.5 20.8 4.4Z" fill="#F8FAFC" />
+      <path d="M5.5 20.5C7.2 12.8 12.8 6.5 21.4 4.2" stroke="#B91C1C" strokeWidth=".7" strokeLinecap="round" />
+    </svg>
+  );
+}
+
 function Brand() {
+  const showChristmasHat = isChristmasSeason();
+
   return (
     <div className="flex items-center gap-2.5">
-      <div className="flex size-9 items-center justify-center rounded-xl bg-primary/10 text-primary">
+      <div className="relative flex size-9 items-center justify-center rounded-xl bg-primary/10 text-primary">
         <ShieldCheck className="size-4.5" />
+        {showChristmasHat && <ChristmasHat />}
       </div>
       <div className="leading-tight">
         <p className="text-sm font-semibold tracking-tight">JASMIQ</p>
