@@ -32,11 +32,10 @@ function problems(fs: F[]): string[] {
   if (byId.size !== fs.length) errors.push("duplicate feature IDs");
   for (const f of fs) {
     if (
-      rank(f.status) >= rank("staging_verified") &&
-      f.evidence.length === 0
+      rank(f.status) >= rank("staging_verified") && f.evidence.length === 0
     )
       errors.push(
-        f.id + ": staging_verified/released requires an evidence URL",
+        f.id + ": staging_verified/released requires an evidence URL"
       );
     if (f.release === "mvp" && f.tests.length === 0)
       errors.push(f.id + ": MVP item must list acceptance tests");
@@ -46,7 +45,7 @@ function problems(fs: F[]): string[] {
       errors.push(f.id + ": later items cannot block a release");
     if (f.release !== "mvp" && f.blocks === "staging_cert")
       errors.push(
-        f.id + ": only MVP items may block staging certification",
+        f.id + ": only MVP items may block staging certification"
       );
     for (const dependency of f.depends_on) {
       const dep = byId.get(dependency);
@@ -127,8 +126,7 @@ function gate(level: string, fs: F[]): string[] {
     .filter(
       (f) =>
         f.blocks !== null &&
-        blocks.includes(f.blocks) &&
-        rank(f.status) < rank("staging_verified"),
+        blocks.includes(f.blocks) && rank(f.status) < rank("staging_verified"),
     )
     .map((f) => f.id + " " + f.title + " is " + f.status);
 }
@@ -151,15 +149,12 @@ try {
     const blocked = gate(arg ?? "staging_cert", fs);
     if (blocked.length)
       throw new Error(
-        "Gate " +
-          (arg ?? "staging_cert") +
-          " is BLOCKED:\n" +
-          blocked.join("\n"),
+        "Gate " + (arg ?? "staging_cert") + " is BLOCKED:\n" + blocked.join("\n")
       );
     console.log("Gate " + arg + " is open.");
   } else {
     throw new Error(
-      "Usage: bun scripts/roadmap.ts check | render | gate <staging_cert|launch>",
+      "Usage: bun scripts/roadmap.ts check | render | gate <staging_cert|launch>"
     );
   }
 } catch (error) {
