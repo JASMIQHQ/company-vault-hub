@@ -17,6 +17,7 @@ jobs:
           HEAD_REF: ${{ github.head_ref }}
         run: |
           if [[ "$HEAD_REF" == release/* ]]; then
+            bun scripts/roadmap.ts check
             bun scripts/roadmap.ts gate launch
           else
             echo "Not a release/* branch; launch gate is reserved for release candidates."
