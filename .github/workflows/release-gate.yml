@@ -1,0 +1,24 @@
+name: Release gate
+on:
+  pull_request:
+    branches: [main]
+permissions:
+  contents: read
+jobs:
+  release-gate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: oven-sh/setup-bun@v2
+      - run: bun install --frozen-lockfile
+      - name: Enforce launch gate for release branches
+        shell: bash
+        env:
+          HEAD_REF: ${{ github.head_ref }}
+        run: |
+          if [[ "$HEAD_REF" == release/* ]]; then
+            bun scripts/roadmap.ts check
+            bun scripts/roadmap.ts gate launch
+          else
+            echo "Not a release/* branch; launch gate is reserved for release candidates."
+          fi

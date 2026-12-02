@@ -1,0 +1,680 @@
+[
+  {
+    "id": "SEC-01",
+    "area": "Security",
+    "title": "Company membership provenance",
+    "plain": "Only people explicitly added to a company can see or change that company's information.",
+    "release": "mvp",
+    "status": "designed",
+    "blocks": "staging_cert",
+    "built": [
+      "Existing company-membership authorization code; PR #97 proposed further changes but closed without merging."
+    ],
+    "missing": [
+      "Confirm current rules against live schema",
+      "Explicit member assignment and owner acceptance"
+    ],
+    "tests": [
+      "Organization member without company membership sees nothing",
+      "Removed member loses access",
+      "Company A cannot access Company B"
+    ],
+    "depends_on": [],
+    "evidence": [],
+    "next": "Review current authorization code and run two-company staging tests"
+  },
+  {
+    "id": "SEC-02",
+    "area": "Security",
+    "title": "Tenant isolation certification",
+    "plain": "Prove that one company cannot read, change, download or invoke another company's records.",
+    "release": "mvp",
+    "status": "designed",
+    "blocks": "staging_cert",
+    "built": [
+      "Acceptance scope in issue #72."
+    ],
+    "missing": [
+      "Full RLS, RPC, Storage and Edge Function suite",
+      "Two test companies and two normal users"
+    ],
+    "tests": [
+      "Cross-company reads, writes, downloads and RPC calls denied",
+      "Guessed storage paths and signed URLs denied",
+      "Invalid JWT and removed-member access denied"
+    ],
+    "depends_on": [
+      "SEC-01"
+    ],
+    "evidence": [],
+    "next": "Seed Alpha and Beta and run the issue #72 suite"
+  },
+  {
+    "id": "VER-01",
+    "area": "Verification",
+    "title": "Atomic document verification",
+    "plain": "A document becomes trusted evidence only after a successful, recorded verification attempt.",
+    "release": "mvp",
+    "status": "coded",
+    "blocks": "staging_cert",
+    "built": [
+      "Atomic verification code exists on main at commit 8a45b815ae4bf8615f4f8db5a100c47fab966216."
+    ],
+    "missing": [
+      "Deploy correct function to staging",
+      "Run lifecycle and retry tests against staging"
+    ],
+    "tests": [
+      "Failed or mismatched attempt creates no trusted fact",
+      "Successful fact links to exact attempt",
+      "Later failure does not erase previous success"
+    ],
+    "depends_on": [
+      "SEC-01"
+    ],
+    "evidence": [],
+    "next": "Deploy reviewed verification function and run regression suite"
+  },
+  {
+    "id": "VLT-01",
+    "area": "Vault",
+    "title": "Secure upload, preview, download and deletion",
+    "plain": "Keep company files private and allow access only through controlled links for authorised members.",
+    "release": "mvp",
+    "status": "designed",
+    "blocks": "staging_cert",
+    "built": [
+      "Vault foundations exist; secure upload work is in open PRs #159 and #161."
+    ],
+    "missing": [
+      "Integrate selected implementation with current main",
+      "Authenticated staging upload/download",
+      "Audited delete and restore acceptance"
+    ],
+    "tests": [
+      "Oversize and unsupported files rejected",
+      "Duplicates handled safely",
+      "Cross-company file access denied",
+      "Deleted files cannot be opened; audit remains"
+    ],
+    "depends_on": [
+      "SEC-01"
+    ],
+    "evidence": [],
+    "next": "Review current Vault PRs and complete authenticated staging checks"
+  },
+  {
+    "id": "TND-01",
+    "area": "Tenders",
+    "title": "Tender upload and analysis",
+    "plain": "Read a tender and show the requirements the buyer is asking the company to meet.",
+    "release": "mvp",
+    "status": "coded",
+    "blocks": "staging_cert",
+    "built": [
+      "Existing analyze-tender workflow and Tender Command interface."
+    ],
+    "missing": [
+      "Repeatable staging tender acceptance",
+      "Failure handling preserves last valid requirements"
+    ],
+    "tests": [
+      "Tender requirements can be reviewed",
+      "Failed re-analysis does not erase stored requirements",
+      "Procedural instructions are not treated as company certificates"
+    ],
+    "depends_on": [
+      "SEC-01"
+    ],
+    "evidence": [],
+    "next": "Run controlled tender PDF fixture on staging"
+  },
+  {
+    "id": "TND-02",
+    "area": "Tenders",
+    "title": "OCR for scanned PDFs",
+    "plain": "Read scanned tender documents that do not contain selectable text.",
+    "release": "mvp",
+    "status": "designed",
+    "blocks": "staging_cert",
+    "built": [
+      "OCR work exists in the open implementation queue; staging acceptance is not recorded."
+    ],
+    "missing": [
+      "Confirm implementation on current main",
+      "Test scanned PDF and size/page limits"
+    ],
+    "tests": [
+      "Scanned PDF is identified and OCR text reviewed",
+      "Low-confidence text flagged for human review",
+      "Over-limit input refused safely"
+    ],
+    "depends_on": [
+      "TND-01"
+    ],
+    "evidence": [],
+    "next": "Verify OCR against scanned tender fixture on staging"
+  },
+  {
+    "id": "MAT-01",
+    "area": "Matching",
+    "title": "Verified-evidence matching and readiness",
+    "plain": "Compare tender requirements only with eligible verified company evidence; show met, missing and review items.",
+    "release": "mvp",
+    "status": "coded",
+    "blocks": "staging_cert",
+    "built": [
+      "Matching foundations exist; end-to-end acceptance tracked in issue #12."
+    ],
+    "missing": [
+      "NUPRC and NITDA acceptance",
+      "Repeat-run determinism"
+    ],
+    "tests": [
+      "Unverified evidence never increases readiness",
+      "Expired evidence is not valid",
+      "Every requirement has final status",
+      "Two runs produce identical results"
+    ],
+    "depends_on": [
+      "VER-01",
+      "TND-01"
+    ],
+    "evidence": [],
+    "next": "Run NUPRC and NITDA fixtures twice on staging"
+  },
+  {
+    "id": "PRP-01",
+    "area": "Proposals",
+    "title": "Evidence-grounded Proposal Studio",
+    "plain": "Prepare a technical proposal using only evidence the company is allowed to use.",
+    "release": "mvp",
+    "status": "designed",
+    "blocks": "staging_cert",
+    "built": [
+      "Proposal Studio and atomic versioning work are in open PRs, including PR #115."
+    ],
+    "missing": [
+      "Review and integrate current implementation",
+      "Save, reload and version on staging"
+    ],
+    "tests": [
+      "No cross-company evidence",
+      "No unsupported claims",
+      "Concurrent saves do not duplicate versions",
+      "CSV exports neutralise formulas"
+    ],
+    "depends_on": [
+      "MAT-01"
+    ],
+    "evidence": [],
+    "next": "Review Proposal Studio PRs and complete save/reload acceptance"
+  },
+  {
+    "id": "OPS-01",
+    "area": "Operations",
+    "title": "Staging environment parity",
+    "plain": "Ensure staging has the functions, buckets, settings and database structure expected by reviewed code.",
+    "release": "mvp",
+    "status": "designed",
+    "blocks": "staging_cert",
+    "built": [
+      "Separate staging plan/apply work tracked in issue #73 and PR #67."
+    ],
+    "missing": [
+      "Reconcile migration SQL and live ledger",
+      "Deploy required functions",
+      "Confirm Preview uses staging URL and public key"
+    ],
+    "tests": [
+      "Function and bucket inventories match code",
+      "Preview calls only staging project",
+      "No production secret used"
+    ],
+    "depends_on": [],
+    "evidence": [],
+    "next": "Complete migration review, staging deployment and Preview confirmation"
+  },
+  {
+    "id": "OPS-02",
+    "area": "Operations",
+    "title": "Production deployment health",
+    "plain": "Confirm the live website is healthy and runs the intended release commit.",
+    "release": "mvp",
+    "status": "designed",
+    "blocks": "launch",
+    "built": [
+      "Version-check requirement is documented in engineering plan."
+    ],
+    "missing": [
+      "Confirm whether Production deployment error exists",
+      "Expose and verify deployed commit SHA"
+    ],
+    "tests": [
+      "Live version endpoint reports expected SHA",
+      "Post-release smoke tests pass"
+    ],
+    "depends_on": [
+      "OPS-03"
+    ],
+    "evidence": [],
+    "next": "Inspect newest Vercel Production deployment and deployed SHA"
+  },
+  {
+    "id": "OPS-03",
+    "area": "Operations",
+    "title": "Controlled release process",
+    "plain": "Use a repeatable process that permits only reviewed, tested release candidates to reach main and Production.",
+    "release": "mvp",
+    "status": "designed",
+    "blocks": "launch",
+    "built": [
+      "Existing branch-protection and release-control audit in PR #69."
+    ],
+    "missing": [
+      "Establish develop integration branch",
+      "Confirm branch protection and required checks",
+      "Backup, migration order and restore drill"
+    ],
+    "tests": [
+      "Only release/* branch activates main launch gate",
+      "Release blocked while mandatory MVP item lacks evidence",
+      "Post-release smoke test confirms SHA"
+    ],
+    "depends_on": [
+      "OPS-01"
+    ],
+    "evidence": [],
+    "next": "Complete release-control review before develop-to-main release path"
+  },
+  {
+    "id": "LEG-01",
+    "area": "Legal",
+    "title": "Terms, Privacy Notice and AI disclaimer",
+    "plain": "Explain service rules, personal-data handling and limits of AI-generated procurement assistance.",
+    "release": "mvp",
+    "status": "coded",
+    "blocks": "launch",
+    "built": [
+      "Terms, Privacy Notice and AI & Procurement Disclaimer links visible in current Preview footer."
+    ],
+    "missing": [
+      "Review actual page content",
+      "Nigerian lawyer review",
+      "Check applicable NDPC obligations"
+    ],
+    "tests": [
+      "Legal pages accessible from signup and footer",
+      "Users can review notices before submitting company data"
+    ],
+    "depends_on": [],
+    "evidence": [],
+    "next": "Review existing pages and send for Nigerian legal review"
+  },
+  {
+    "id": "DSH-01",
+    "area": "Dashboard",
+    "title": "Dashboard and workspace overview",
+    "plain": "Show deadlines, tender readiness, expiring documents and actions needing attention.",
+    "release": "next",
+    "status": "coded",
+    "blocks": null,
+    "built": [
+      "Dashboard UI refresh in PR #96."
+    ],
+    "missing": [
+      "Confirm KPIs use live records",
+      "Fix deadlines loading and empty states"
+    ],
+    "tests": [
+      "Dashboard figures reconcile to source records",
+      "Empty state does not look like endless loading"
+    ],
+    "depends_on": [
+      "MAT-01"
+    ],
+    "evidence": [],
+    "next": "Wire and reconcile dashboard data after MVP certification"
+  },
+  {
+    "id": "TSK-01",
+    "area": "Workflow",
+    "title": "Tasks and assignments",
+    "plain": "Turn missing tender requirements into tasks for authorised company members.",
+    "release": "next",
+    "status": "designed",
+    "blocks": null,
+    "built": [
+      "Task workflow proposal in PR #123; that PR is closed without merging."
+    ],
+    "missing": [
+      "Reconcile implementation against current main",
+      "Complete authenticated acceptance"
+    ],
+    "tests": [
+      "Only active company members assigned",
+      "Changes attributed and audited",
+      "Repeated task generation creates no duplicates"
+    ],
+    "depends_on": [
+      "MAT-01",
+      "SEC-01"
+    ],
+    "evidence": [],
+    "next": "Review task implementation before scheduling"
+  },
+  {
+    "id": "NTF-01",
+    "area": "Workflow",
+    "title": "Notifications and reminders",
+    "plain": "Send authorised people reminders about deadlines, expiring documents and tasks.",
+    "release": "next",
+    "status": "idea",
+    "blocks": null,
+    "built": [],
+    "missing": [
+      "Recipient-level access",
+      "Deduplicated retry-safe delivery",
+      "Server-side scheduler and delivery history"
+    ],
+    "tests": [
+      "Repeated reminder run sends one notification",
+      "Users cannot read another user's notifications"
+    ],
+    "depends_on": [
+      "TSK-01"
+    ],
+    "evidence": [],
+    "next": "Design after MVP release gates"
+  },
+  {
+    "id": "BNK-01",
+    "area": "Documents",
+    "title": "Bank reference requests",
+    "plain": "Request, track and securely store bank reference letters for a company or tender.",
+    "release": "next",
+    "status": "coded",
+    "blocks": null,
+    "built": [
+      "Bank Reference lifecycle and company-scope work merged in PR #119."
+    ],
+    "missing": [
+      "Final authenticated acceptance",
+      "Verify recipient-level notifications"
+    ],
+    "tests": [
+      "Only authorised members manage requests",
+      "Request cannot attach to wrong company or tender"
+    ],
+    "depends_on": [
+      "VLT-01"
+    ],
+    "evidence": [],
+    "next": "Run final Bank Reference acceptance after MVP"
+  },
+  {
+    "id": "AFF-01",
+    "area": "Documents",
+    "title": "Affidavits",
+    "plain": "Prepare affidavits, record signing and attach the signed copy to the correct tender.",
+    "release": "next",
+    "status": "designed",
+    "blocks": null,
+    "built": [
+      "PR #126 affidavit proposal was superseded by PR #127."
+    ],
+    "missing": [
+      "Review PR #127 current status",
+      "Authenticated PDF lifecycle acceptance"
+    ],
+    "tests": [
+      "Files private to correct company and tender",
+      "Every state change attributed and audited"
+    ],
+    "depends_on": [
+      "VLT-01"
+    ],
+    "evidence": [],
+    "next": "Review superseding PR #127"
+  },
+  {
+    "id": "ROL-01",
+    "area": "Security",
+    "title": "Roles, invitations and member management",
+    "plain": "Invite colleagues and give each person only the access they need.",
+    "release": "next",
+    "status": "idea",
+    "blocks": null,
+    "built": [],
+    "missing": [
+      "Invitation flow",
+      "Role matrix and server-side enforcement",
+      "Ownership transfer and member removal"
+    ],
+    "tests": [
+      "Expired or reused invites rejected",
+      "Removed member loses access",
+      "Company cannot remove its last owner"
+    ],
+    "depends_on": [
+      "SEC-02"
+    ],
+    "evidence": [],
+    "next": "Design role matrix after tenant isolation"
+  },
+  {
+    "id": "RPT-01",
+    "area": "Reporting",
+    "title": "Reports, exports and audit history",
+    "plain": "Download accurate compliance/readiness reports and see who changed important records.",
+    "release": "next",
+    "status": "idea",
+    "blocks": null,
+    "built": [],
+    "missing": [
+      "Report definitions and formulas",
+      "Tenant-scoped exports",
+      "Audit history views"
+    ],
+    "tests": [
+      "Exports contain only authorised records",
+      "Totals reconcile to source data",
+      "Spreadsheet formulas neutralised"
+    ],
+    "depends_on": [
+      "MAT-01"
+    ],
+    "evidence": [],
+    "next": "Design reports after MVP acceptance"
+  },
+  {
+    "id": "MOB-01",
+    "area": "Quality",
+    "title": "Mobile, accessibility and performance",
+    "plain": "Make the workspace work well on phones, accessible to more people and responsive under normal load.",
+    "release": "next",
+    "status": "idea",
+    "blocks": null,
+    "built": [],
+    "missing": [
+      "Mobile/accessibility audit",
+      "Performance baseline and fixes"
+    ],
+    "tests": [
+      "Core workflows work at mobile widths",
+      "Keyboard and screen-reader checks pass",
+      "Performance budget measured"
+    ],
+    "depends_on": [],
+    "evidence": [],
+    "next": "Audit after staging certification"
+  },
+  {
+    "id": "CMP-01",
+    "area": "Compliance",
+    "title": "Versioned procurement rules catalogue",
+    "plain": "Maintain sourced procurement requirements and show which rules apply to each tender.",
+    "release": "next",
+    "status": "idea",
+    "blocks": null,
+    "built": [],
+    "missing": [
+      "Authoritative source registry",
+      "Rule versions and applicability logic",
+      "Human-reviewed exceptions"
+    ],
+    "tests": [
+      "Every rule has source and effective date",
+      "Rule update does not rewrite old assessments"
+    ],
+    "depends_on": [
+      "MAT-01"
+    ],
+    "evidence": [],
+    "next": "Design after core evidence matching"
+  },
+  {
+    "id": "SUB-01",
+    "area": "Submissions",
+    "title": "Tender submission workspace",
+    "plain": "Organise final bid package, obtain independent approval and preserve exactly what was submitted.",
+    "release": "next",
+    "status": "idea",
+    "blocks": null,
+    "built": [],
+    "missing": [
+      "Checklist and version snapshots",
+      "Independent reviewer approval",
+      "Locked package and file-hash manifest"
+    ],
+    "tests": [
+      "Preparer cannot approve own submission",
+      "Locked package cannot be silently changed"
+    ],
+    "depends_on": [
+      "MAT-01",
+      "PRP-01"
+    ],
+    "evidence": [],
+    "next": "Design after MVP and Proposal Studio"
+  },
+  {
+    "id": "MEM-01",
+    "area": "Intelligence",
+    "title": "Procurement Memory and tender archive",
+    "plain": "Keep a safe record of past tenders and lessons so the company can learn from previous bids.",
+    "release": "later",
+    "status": "idea",
+    "blocks": null,
+    "built": [],
+    "missing": [
+      "Archive and restore design",
+      "Provenance and human review",
+      "Historical knowledge never treated as current evidence"
+    ],
+    "tests": [
+      "Archived information clearly labelled historical",
+      "Cross-company memory access denied"
+    ],
+    "depends_on": [
+      "MAT-01"
+    ],
+    "evidence": [],
+    "next": "Not scheduled; issue #103 remains reference"
+  },
+  {
+    "id": "OPP-01",
+    "area": "Intelligence",
+    "title": "Opportunity discovery",
+    "plain": "Find procurement opportunities that fit a company's approved capabilities.",
+    "release": "later",
+    "status": "idea",
+    "blocks": null,
+    "built": [],
+    "missing": [
+      "Approved source registry",
+      "Freshness and deduplication",
+      "Evidence-backed suitability scoring"
+    ],
+    "tests": [
+      "Every opportunity has source and fetched date",
+      "Repeated imports create no duplicates"
+    ],
+    "depends_on": [
+      "MAT-01"
+    ],
+    "evidence": [],
+    "next": "Not scheduled"
+  },
+  {
+    "id": "BIL-01",
+    "area": "Commercial",
+    "title": "Billing and usage plans",
+    "plain": "Offer paid plans and apply clear limits for seats, storage and AI usage.",
+    "release": "later",
+    "status": "idea",
+    "blocks": null,
+    "built": [],
+    "missing": [
+      "Plan and entitlement design",
+      "Payment provider and webhook protection",
+      "Server-side usage enforcement"
+    ],
+    "tests": [
+      "Invalid or replayed payment webhooks rejected",
+      "Usage limits enforced server-side"
+    ],
+    "depends_on": [],
+    "evidence": [],
+    "next": "Not scheduled"
+  },
+  {
+    "id": "COP-01",
+    "area": "Intelligence",
+    "title": "Procurement Copilot",
+    "plain": "Answer questions and help draft documents using only evidence the user may see.",
+    "release": "later",
+    "status": "idea",
+    "blocks": null,
+    "built": [],
+    "missing": [
+      "Permission-aware retrieval",
+      "Evidence citations",
+      "Human approval for consequential actions"
+    ],
+    "tests": [
+      "Cross-company question returns no other-company data",
+      "Factual answers trace to authorised evidence"
+    ],
+    "depends_on": [
+      "SEC-02",
+      "MAT-01"
+    ],
+    "evidence": [],
+    "next": "Not scheduled"
+  },
+  {
+    "id": "ADM-01",
+    "area": "Platform",
+    "title": "Platform administration and support",
+    "plain": "Give authorised operators a separate, limited way to monitor service health and help customers.",
+    "release": "later",
+    "status": "idea",
+    "blocks": null,
+    "built": [],
+    "missing": [
+      "Separate platform-admin identity",
+      "Time-limited support access and audit",
+      "Health, usage and incident views"
+    ],
+    "tests": [
+      "Company membership never grants platform-admin rights",
+      "Expired support access denied"
+    ],
+    "depends_on": [
+      "SEC-02"
+    ],
+    "evidence": [],
+    "next": "Not scheduled"
+  }
+]
