@@ -156,12 +156,21 @@ export function CommandCenter({
     tenders.filter((t) => t.analysis_status !== "failed").map((t) => t.id),
   );
   const activeRequirements = requirements.filter((row) => activeTenderIds.has(row.tender_id));
-  const matched = activeRequirements.filter((row) => row.status === "matched").length;
-  const total = activeRequirements.length;
+  // A stored "matched" status is not sufficient: only VERIFIED_FACT counts as satisfied.
+  const matched = readiness.requirementsVerified;
+  const total = readiness.requirementsTotal;
   const review = activeRequirements.filter(
-    (row) => row.status === "manual_review" || row.status === "pending",
+    (row) =>
+      row.status === "manual_review" ||
+      row.status === "pending" ||
+      (row.status === "matched" &&
+        row.match_basis !== "VERIFIED_FACT" &&
+        row.match_basis !== "PROCEDURAL_DECLARATION"),
   ).length;
   const missing = activeRequirements.filter((row) => row.status === "missing").length;
+  const submissionActions = activeRequirements.filter(
+    (row) => row.match_basis === "PROCEDURAL_DECLARATION",
+  ).length;
   const readinessValue = readiness.tenderReadiness ?? 0;
 
   return (
@@ -211,7 +220,7 @@ export function CommandCenter({
           value={readiness.tenderReadiness === null ? "—" : `${readinessValue}%`}
           hint={
             total > 0
-              ? `${matched} of ${total} requirements matched`
+              ? `${matched} of ${total} requirements verified`
               : "Requirements not yet analyzed"
           }
         />
@@ -265,13 +274,19 @@ export function CommandCenter({
               </div>
               <div className="grid grid-cols-2 gap-3">
                 <div className="rounded-2xl border border-border/50 bg-background/35 p-3">
-                  <p className="text-xs text-muted-foreground">Needs review</p>
+                  <p className="text-xs text-muted-foreground">Needs review / candidate evidence</p>
                   <p className="mt-1 text-xl font-semibold">{review}</p>
                 </div>
                 <div className="rounded-2xl border border-border/50 bg-background/35 p-3">
                   <p className="text-xs text-muted-foreground">Missing</p>
                   <p className="mt-1 text-xl font-semibold">{missing}</p>
                 </div>
+                {submissionActions > 0 ? (
+                  <div className="col-span-2 rounded-2xl border border-warning/25 bg-warning/5 p-3">
+                    <p className="text-xs text-muted-foreground">Submission steps (not Vault evidence)</p>
+                    <p className="mt-1 text-xl font-semibold">{submissionActions}</p>
+                  </div>
+                ) : null}
               </div>
             </div>
           </div>
