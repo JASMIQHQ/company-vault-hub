@@ -80,11 +80,24 @@ jobs:
           done
           exit "$failed"
 
+  migration-ledger-tooling:
+    name: Staging migration ledger verifier tests
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+
+      - name: Test plan and post-repair ledger fixtures
+        run: |
+          node scripts/verify-staging-migration-ledger.mjs plan scripts/fixtures/staging-migration-list-plan.txt
+          node scripts/verify-staging-migration-ledger.mjs post-repair scripts/fixtures/staging-migration-list-post-repair.txt
+
   # Stable aggregate check name required by the repository ruleset.
   quality-gate:
     name: Quality Gate
     runs-on: ubuntu-latest
-    needs: [lint-parity, build, edge-functions]
+    needs: [lint-parity, build, edge-functions, migration-ledger-tooling]
     if: always()
     steps:
       - name: Require lint parity and build to pass
@@ -92,7 +105,9 @@ jobs:
           LINT_RESULT: ${{ needs.lint-parity.result }}
           BUILD_RESULT: ${{ needs.build.result }}
           EDGE_RESULT: ${{ needs.edge-functions.result }}
+          LEDGER_RESULT: ${{ needs.migration-ledger-tooling.result }}
         run: |
           test "$LINT_RESULT" = "success"
           test "$BUILD_RESULT" = "success"
           test "$EDGE_RESULT" = "success"
+          test "$LEDGER_RESULT" = "success"
