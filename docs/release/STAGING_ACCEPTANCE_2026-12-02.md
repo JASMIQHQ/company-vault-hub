@@ -28,6 +28,7 @@ All scripts below execute catalog/contract assertions and did not insert, update
 | `affidavit_request_workflow_regression.sql` | PASS |
 | `tender_outcome_learning_regression.sql` | PASS |
 | `staging_migration_reconciliation_regression.sql` | PASS |
+| `security_definer_search_path_regression.sql` | EXPECTED FAIL before migration `20261202094818`; must PASS after apply |
 
 These are structural and privilege-boundary checks. They do not prove complete user-facing workflow acceptance.
 
