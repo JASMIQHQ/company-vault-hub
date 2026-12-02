@@ -19,6 +19,7 @@ on:
 permissions:
   contents: read
   actions: read
+  deployments: read
 
 concurrency:
   group: jasmiq-staging-schema-apply
@@ -132,6 +133,23 @@ jobs:
           }
           supabase db query --linked --read-only --file supabase/tests/staging_migration_reconciliation_regression.sql | tee pre-repair-test.txt
           grep -q "PASS" pre-repair-test.txt
+      - name: Require independent staging environment approval
+        shell: bash
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -euo pipefail
+          gh api "repos/${GITHUB_REPOSITORY}/environments/jasmiq-staging" > staging-environment.json
+          jq -e '
+            any(.protection_rules[]?;
+              .type == "required_reviewers" and
+              .prevent_self_review == true and
+              ((.reviewers // []) | length > 0)
+            )
+          ' staging-environment.json > /dev/null || {
+            echo "::error::jasmiq-staging must require an independent reviewer with prevent_self_review enabled."
+            exit 1
+          }
       - name: Repair only the seven reviewed migration-history entries
         shell: bash
         run: |
