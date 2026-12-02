@@ -1,5 +1,5 @@
 import { describe, expect, test } from "bun:test";
-import { buildMissions, daysUntil } from "./command-center";
+import { buildMissions, buildReadiness, daysUntil } from "./command-center";
 import { isAiCreditsExhausted, type TenderListItem } from "./tenders";
 
 describe("date-only deadline handling", () => {
@@ -41,5 +41,40 @@ describe("AI credit exhaustion guard", () => {
 
     expect(mission.title).toBe("Tender analysis paused");
     expect(mission.detail).toContain("retry is paused");
+  });
+});
+
+
+describe("verified evidence readiness", () => {
+  test("does not count legacy or metadata-only matched rows as verified", () => {
+    const tender = {
+      id: "tender-1",
+      analysis_status: "analyzed",
+      compliance_percentage: 100,
+    } as TenderListItem;
+
+    const readiness = buildReadiness([], [tender], [
+      { tender_id: "tender-1", status: "matched", match_basis: "METADATA" },
+      { tender_id: "tender-1", status: "matched", match_basis: null },
+    ]);
+
+    expect(readiness.requirementsVerified).toBe(0);
+    expect(readiness.tenderReadiness).toBe(0);
+  });
+
+  test("counts only VERIFIED_FACT matches as verified", () => {
+    const tender = {
+      id: "tender-2",
+      analysis_status: "analyzed",
+      compliance_percentage: 0,
+    } as TenderListItem;
+
+    const readiness = buildReadiness([], [tender], [
+      { tender_id: "tender-2", status: "matched", match_basis: "VERIFIED_FACT" },
+      { tender_id: "tender-2", status: "manual_review", match_basis: "METADATA" },
+    ]);
+
+    expect(readiness.requirementsVerified).toBe(1);
+    expect(readiness.tenderReadiness).toBe(50);
   });
 });
