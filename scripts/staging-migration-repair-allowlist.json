@@ -33,5 +33,8 @@
   "remote_only_versions": [
     "20261123151050",
     "20261123151207"
-  ]
+  ],
+  "expected_local_version_count": 81,
+  "expected_remote_version_count": 76,
+  "expected_post_repair_remote_version_count": 83
 }
