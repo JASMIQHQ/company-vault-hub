@@ -1,0 +1,6 @@
+# Critical security and release-control ownership
+/supabase/ @Bosah
+/.github/workflows/ @Bosah
+/docs/release/ @Bosah
+/docs/roadmap/ @Bosah
+/scripts/roadmap.ts @Bosah
