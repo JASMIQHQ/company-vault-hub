@@ -56,7 +56,10 @@ jobs:
           test -f scripts/staging-migration-repair-allowlist.json
           test -f scripts/verify-staging-migration-ledger.mjs
           node scripts/audit-migration-version-set.mjs
-          supabase link --project-ref "$STAGING_REF" --password "$STAGING_DB_PASSWORD"
+          supabase link --project-ref "$STAGING_REF" --password "$STAGING_DB_PASSWORD" || {
+            echo "::error::Supabase rejected SUPABASE_ACCESS_TOKEN. Refresh the secret in Settings > Environments > jasmiq-staging; do not paste the token into chat."
+            exit 1
+          }
       - name: Capture remote ledger and validate reviewed reconciliation
         shell: bash
         run: |
