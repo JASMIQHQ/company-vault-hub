@@ -34,9 +34,7 @@ for (const line of source.split(/\r?\n/)) {
 }
 
 if (rows.length === 0) {
-  console.error(
-    "Could not parse any migration rows from Supabase CLI output; failing closed.",
-  );
+  console.error("Could not parse any migration rows from Supabase CLI output; failing closed.");
   process.exit(1);
 }
 
@@ -47,10 +45,7 @@ const fingerprint = {
   remoteVersions: [...new Set(remoteVersions)].sort(),
 };
 
-writeFileSync(
-  "migration-ledger-fingerprint.json",
-  JSON.stringify(fingerprint, null, 2) + "\n",
-);
+writeFileSync("migration-ledger-fingerprint.json", JSON.stringify(fingerprint, null, 2) + "\n");
 
 const expectedLocalCount = allowlist.expected_local_version_count;
 const expectedRemoteCount =
@@ -58,10 +53,7 @@ const expectedRemoteCount =
     ? allowlist.expected_remote_version_count
     : allowlist.expected_post_repair_remote_version_count;
 
-if (
-  localVersions.length !== expectedLocalCount ||
-  remoteVersions.length !== expectedRemoteCount
-) {
+if (localVersions.length !== expectedLocalCount || remoteVersions.length !== expectedRemoteCount) {
   console.error("Unexpected migration ledger version counts; failing closed.");
   console.error("Expected local:", expectedLocalCount, "Actual local:", localVersions.length);
   console.error("Expected remote:", expectedRemoteCount, "Actual remote:", remoteVersions.length);
@@ -76,9 +68,7 @@ const remoteOnly = rows
   .filter((row) => !row.local && row.remote)
   .map((row) => row.remote)
   .sort();
-const expectedRepair = allowlist.repair_versions
-  .map((item) => item.version)
-  .sort();
+const expectedRepair = allowlist.repair_versions.map((item) => item.version).sort();
 const expectedRemoteOnly = [...allowlist.remote_only_versions].sort();
 
 function sameSet(actual, expected) {
@@ -92,9 +82,7 @@ if (
   new Set(localVersions).size !== localVersions.length ||
   new Set(remoteVersions).size !== remoteVersions.length
 ) {
-  console.error(
-    "Duplicate migration version detected in CLI output; failing closed.",
-  );
+  console.error("Duplicate migration version detected in CLI output; failing closed.");
   process.exit(1);
 }
 
@@ -107,41 +95,29 @@ if (!sameSet(remoteOnly, expectedRemoteOnly)) {
 
 if (mode === "plan") {
   if (!sameSet(localOnly, expectedRepair)) {
-    console.error(
-      "Unexpected local-only migration versions; no repair is permitted.",
-    );
+    console.error("Unexpected local-only migration versions; no repair is permitted.");
     console.error("Expected repair allowlist:", expectedRepair.join(", "));
     console.error("Actual pending versions:  ", localOnly.join(", "));
     process.exit(1);
   }
 
   console.log("STAGING MIGRATION PLAN: PASS");
-  console.log(
-    "Pending versions exactly match the reviewed ledger-only repair allowlist:",
-  );
+  console.log("Pending versions exactly match the reviewed ledger-only repair allowlist:");
   for (const item of allowlist.repair_versions) {
     console.log("- " + item.version + ": " + item.reason);
   }
-  console.log(
-    "Remote-only alias versions preserved: " + expectedRemoteOnly.join(", "),
-  );
+  console.log("Remote-only alias versions preserved: " + expectedRemoteOnly.join(", "));
   process.exit(0);
 }
 
 if (localOnly.length !== 0) {
-  console.error(
-    "Post-repair local-only migrations remain:",
-    localOnly.join(", "),
-  );
+  console.error("Post-repair local-only migrations remain:", localOnly.join(", "));
   process.exit(1);
 }
 
 for (const version of expectedRepair) {
   if (!remoteVersions.includes(version)) {
-    console.error(
-      "Repaired version is missing from remote migration history:",
-      version,
-    );
+    console.error("Repaired version is missing from remote migration history:", version);
     process.exit(1);
   }
 }
