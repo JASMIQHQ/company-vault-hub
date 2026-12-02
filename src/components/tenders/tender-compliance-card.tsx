@@ -31,6 +31,15 @@ const STATUS_META = {
 type Status = keyof typeof STATUS_META;
 type RequirementStatus = Exclude<Status, "submission_action">;
 
+function displayedRequirementStatus(
+  requirement: Pick<TenderComplianceRequirement, "status" | "match_basis">,
+): RequirementStatus {
+  if (requirement.status === "matched" && requirement.match_basis !== "VERIFIED_FACT") {
+    return "manual_review";
+  }
+  return requirement.status as RequirementStatus;
+}
+
 type TenderComplianceTender = {
   id: string;
   company_id: string | null;
@@ -105,11 +114,7 @@ export function TenderComplianceCard({
         continue;
       }
 
-      const status = (
-        requirement.status === "matched" && requirement.match_basis !== "VERIFIED_FACT"
-          ? "manual_review"
-          : requirement.status
-      ) as RequirementStatus;
+      const status = displayedRequirementStatus(requirement);
       if (status in STATUS_META) summary[status] += 1;
     }
 
@@ -238,10 +243,7 @@ export function TenderComplianceCard({
                 .filter((requirement) =>
                   expanded === "submission_action"
                     ? requirement.match_basis === "PROCEDURAL_DECLARATION"
-                    : (requirement.status === "matched" &&
-                        requirement.match_basis !== "VERIFIED_FACT"
-                      ? "manual_review"
-                      : requirement.status) === expanded &&
+                    : displayedRequirementStatus(requirement) === expanded &&
                       requirement.match_basis !== "PROCEDURAL_DECLARATION",
                 )
                 .map((requirement) => {
