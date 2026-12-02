@@ -1,0 +1,37 @@
+{
+  "project_ref": "rmtoaaxnuwsecmajhwjx",
+  "repair_versions": [
+    {
+      "version": "20260729140358",
+      "reason": "Legacy organization-wide company-document Storage policies are superseded by the G42 company-membership and uploader-owner policies. The staging reconciliation regression confirms no legacy policy names remain and all five final G42 policies are present."
+    },
+    {
+      "version": "20260730124656",
+      "reason": "Legacy organization-wide tender-file Storage policies are superseded by the G42 persisted-tender/company-scoped policies. The staging reconciliation regression confirms the final policy set."
+    },
+    {
+      "version": "20260925150643",
+      "reason": "The earlier G35 tender-file Storage policy set is superseded by the G42 policy set. The staging reconciliation regression confirms no G35 policy names remain."
+    },
+    {
+      "version": "20260928124639",
+      "reason": "The earlier G35 company Storage authorization policy set is superseded by the G42 company-membership and uploader-owner policies."
+    },
+    {
+      "version": "20260928124650",
+      "reason": "The earlier G35 pre-bind upload policy is superseded by the G42 company-document object-insert policy, which validates company membership and uploader ownership."
+    },
+    {
+      "version": "20261124155808",
+      "reason": "Verified version alias: staging recorded the same tender-details RPC source under 20261123151050. The main migration comment documents this staging alias, and the live function definition matches the reviewed main source."
+    },
+    {
+      "version": "20261124155809",
+      "reason": "Verified version alias: staging recorded the same tender-details grant boundary under 20261123151207. Live staging table and column privileges match the reviewed main source."
+    }
+  ],
+  "remote_only_versions": [
+    "20261123151050",
+    "20261123151207"
+  ]
+}
