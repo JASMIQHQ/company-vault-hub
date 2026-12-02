@@ -53,6 +53,8 @@ jobs:
         run: node scripts/audit-migration-version-set.mjs
 
       - run: bun install --frozen-lockfile
+      - name: Run application unit tests
+        run: bun test src/lib
       - run: bun run build
 
   edge-functions:
