@@ -1,5 +1,14 @@
 import { useEffect, useMemo, useState } from "react";
-import { ChevronDown, ChevronUp, ClipboardList, Clock3, FileCheck2, FileWarning, X, XCircle } from "lucide-react";
+import {
+  ChevronDown,
+  ChevronUp,
+  ClipboardList,
+  Clock3,
+  FileCheck2,
+  FileWarning,
+  X,
+  XCircle,
+} from "lucide-react";
 import { useRouterState } from "@tanstack/react-router";
 
 import { useActiveOrganization } from "@/hooks/use-active-organization";
@@ -230,9 +239,9 @@ export function TenderComplianceCard({
                   expanded === "submission_action"
                     ? requirement.match_basis === "PROCEDURAL_DECLARATION"
                     : (requirement.status === "matched" &&
-                          requirement.match_basis !== "VERIFIED_FACT"
-                        ? "manual_review"
-                        : requirement.status) === expanded &&
+                        requirement.match_basis !== "VERIFIED_FACT"
+                      ? "manual_review"
+                      : requirement.status) === expanded &&
                       requirement.match_basis !== "PROCEDURAL_DECLARATION",
                 )
                 .map((requirement) => {
