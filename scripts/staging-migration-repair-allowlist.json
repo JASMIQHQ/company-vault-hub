@@ -34,7 +34,14 @@
     "20261123151050",
     "20261123151207"
   ],
-  "expected_local_version_count": 81,
+  "expected_local_version_count": 82,
   "expected_remote_version_count": 76,
-  "expected_post_repair_remote_version_count": 83
+  "expected_post_repair_remote_version_count": 83,
+  "expected_post_apply_remote_version_count": 84,
+  "apply_versions": [
+    {
+      "version": "20261202094818",
+      "reason": "Apply the reviewed migration that sets empty search_path on ten authenticated SECURITY DEFINER helpers and schema-qualifies every referenced table and helper. This prevents caller-controlled temporary-schema objects from shadowing definer-owned relations."
+    }
+  ]
 }
