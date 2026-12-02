@@ -2457,6 +2457,8 @@ export type Database = {
           display_order: number | null
           explanation: string | null
           id: string
+          lot_id: string | null;
+          match_basis: string | null;
           matched_document_id: string | null
           organization_id: string
           requirement_name: string | null
@@ -2473,6 +2475,8 @@ export type Database = {
           display_order?: number | null
           explanation?: string | null
           id?: string
+          lot_id?: string | null;
+          match_basis?: string | null;
           matched_document_id?: string | null
           organization_id: string
           requirement_name?: string | null
@@ -2489,6 +2493,8 @@ export type Database = {
           display_order?: number | null
           explanation?: string | null
           id?: string
+          lot_id?: string | null;
+          match_basis?: string | null;
           matched_document_id?: string | null
           organization_id?: string
           requirement_name?: string | null
@@ -3814,6 +3820,15 @@ export type Database = {
             }
             Returns: undefined
           }
+      save_generated_proposal_version: {
+        Args: {
+          p_content_markdown: string;
+          p_request_id: string;
+          p_tender_id: string;
+          p_title: string;
+        };
+        Returns: Json;
+      };
       normalize_requirement: {
         Args: { p_requirement: string }
         Returns: string
