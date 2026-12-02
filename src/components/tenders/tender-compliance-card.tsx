@@ -37,7 +37,7 @@ type TenderComplianceRequirement = {
   requirement_text: string;
   category: string | null;
   matched_document_id: string | null;
-  match_basis: string | null;
+  match_basis?: string | null;
   explanation: string | null;
 };
 
