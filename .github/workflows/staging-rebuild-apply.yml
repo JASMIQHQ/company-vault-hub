@@ -27,7 +27,7 @@ concurrency:
 
 jobs:
   apply:
-    name: Repair staging ledger only, then deploy reviewed functions
+    name: Repair history, apply one security migration and deploy functions
     runs-on: ubuntu-latest
     environment: jasmiq-staging
     timeout-minutes: 60
