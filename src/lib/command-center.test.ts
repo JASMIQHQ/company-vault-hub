@@ -53,10 +53,14 @@ describe("verified evidence readiness", () => {
       compliance_percentage: 100,
     } as TenderListItem;
 
-    const readiness = buildReadiness([], [tender], [
-      { tender_id: "tender-1", status: "matched", match_basis: "METADATA" },
-      { tender_id: "tender-1", status: "matched", match_basis: null },
-    ]);
+    const readiness = buildReadiness(
+      [],
+      [tender],
+      [
+        { tender_id: "tender-1", status: "matched", match_basis: "METADATA" },
+        { tender_id: "tender-1", status: "matched", match_basis: null },
+      ],
+    );
 
     expect(readiness.requirementsVerified).toBe(0);
     expect(readiness.tenderReadiness).toBe(0);
@@ -69,10 +73,14 @@ describe("verified evidence readiness", () => {
       compliance_percentage: 0,
     } as TenderListItem;
 
-    const readiness = buildReadiness([], [tender], [
-      { tender_id: "tender-2", status: "matched", match_basis: "VERIFIED_FACT" },
-      { tender_id: "tender-2", status: "manual_review", match_basis: "METADATA" },
-    ]);
+    const readiness = buildReadiness(
+      [],
+      [tender],
+      [
+        { tender_id: "tender-2", status: "matched", match_basis: "VERIFIED_FACT" },
+        { tender_id: "tender-2", status: "manual_review", match_basis: "METADATA" },
+      ],
+    );
 
     expect(readiness.requirementsVerified).toBe(1);
     expect(readiness.tenderReadiness).toBe(50);
