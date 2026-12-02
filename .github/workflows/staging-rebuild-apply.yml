@@ -1,4 +1,4 @@
-name: Staging migration ledger repair and function deploy (reviewed plan required)
+name: Staging ledger repair, security hardening and function deploy (reviewed plan required)
 
 on:
   workflow_dispatch:
@@ -12,7 +12,7 @@ on:
         required: true
         type: string
       confirmation:
-        description: "Type exactly: REPAIR JASMIQ STAGING MIGRATION LEDGER AND DEPLOY STAGING FUNCTIONS"
+        description: "Type exactly: REPAIR JASMIQ STAGING LEDGER, APPLY SECURITY HARDENING, AND DEPLOY FUNCTIONS"
         required: true
         type: string
 
@@ -51,7 +51,7 @@ jobs:
           set -euo pipefail
           [[ "$PLAN_RUN_ID" =~ ^[0-9]+$ ]]
           [[ "$APPROVED_PLAN_SHA" =~ ^[a-f0-9]{64}$ ]]
-          test "$CONFIRMATION" = "REPAIR JASMIQ STAGING MIGRATION LEDGER AND DEPLOY STAGING FUNCTIONS"
+          test "$CONFIRMATION" = "REPAIR JASMIQ STAGING LEDGER, APPLY SECURITY HARDENING, AND DEPLOY FUNCTIONS"
           test "$STAGING_REF" = "rmtoaaxnuwsecmajhwjx"
           test "$STAGING_REF" != "itqepknvdiedldcyunig"
           test -n "$SUPABASE_ACCESS_TOKEN"
@@ -182,6 +182,22 @@ jobs:
           supabase db query --linked --read-only --file supabase/tests/staging_migration_reconciliation_regression.sql | tee post-repair-test.txt
           grep -q "PASS" post-repair-test.txt
           supabase db push --password "$STAGING_DB_PASSWORD" --include-all --dry-run 2>&1 | tee post-repair-plan.txt
+      - name: Apply the single reviewed SECURITY DEFINER hardening migration
+        shell: bash
+        run: |
+          set -euo pipefail
+          node scripts/verify-staging-migration-ledger.mjs post-repair post-repair-migration-list.txt
+          supabase db push --password "$STAGING_DB_PASSWORD" --include-all --yes
+      - name: Prove post-apply migration ledger and security boundaries
+        shell: bash
+        run: |
+          set -euo pipefail
+          supabase migration list --password "$STAGING_DB_PASSWORD" | tee post-apply-migration-list.txt
+          node scripts/verify-staging-migration-ledger.mjs post-apply post-apply-migration-list.txt
+          supabase db query --linked --read-only --file supabase/tests/staging_migration_reconciliation_regression.sql | tee post-apply-reconciliation-test.txt
+          grep -q "PASS" post-apply-reconciliation-test.txt
+          supabase db query --linked --read-only --file supabase/tests/security_definer_search_path_regression.sql | tee post-apply-security-definer-test.txt
+          grep -q "PASS" post-apply-security-definer-test.txt
       - name: Deploy six required Edge Functions to staging
         shell: bash
         run: |
@@ -209,6 +225,9 @@ jobs:
             post-repair-migration-list.txt
             post-repair-test.txt
             post-repair-plan.txt
+            post-apply-migration-list.txt
+            post-apply-reconciliation-test.txt
+            post-apply-security-definer-test.txt
             final-migration-list.txt
           if-no-files-found: warn
           retention-days: 30
@@ -221,8 +240,9 @@ jobs:
             echo "- Reviewed plan run: $PLAN_RUN_ID"
             echo "- Approved plan SHA-256: $APPROVED_PLAN_SHA"
             echo "- Target: dedicated staging only"
-            echo "- Seven migration-history entries repaired as applied after the read-only SQL proof passed."
-            echo "- No migration SQL was executed; migration repair changes the tracking table only."
+            echo "- Seven historical migration entries repaired as applied after the read-only SQL proof passed."
+            echo "- One reviewed SECURITY DEFINER search_path hardening migration applied after exact post-repair ledger validation."
+            echo "- Post-apply SQL regression proofs passed."
             echo "- Six Edge Functions deployed to staging."
             echo "- Production was not targeted."
           } >> "$GITHUB_STEP_SUMMARY"
