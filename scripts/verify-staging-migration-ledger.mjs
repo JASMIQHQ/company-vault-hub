@@ -52,6 +52,22 @@ writeFileSync(
   JSON.stringify(fingerprint, null, 2) + "\n",
 );
 
+const expectedLocalCount = allowlist.expected_local_version_count;
+const expectedRemoteCount =
+  mode === "plan"
+    ? allowlist.expected_remote_version_count
+    : allowlist.expected_post_repair_remote_version_count;
+
+if (
+  localVersions.length !== expectedLocalCount ||
+  remoteVersions.length !== expectedRemoteCount
+) {
+  console.error("Unexpected migration ledger version counts; failing closed.");
+  console.error("Expected local:", expectedLocalCount, "Actual local:", localVersions.length);
+  console.error("Expected remote:", expectedRemoteCount, "Actual remote:", remoteVersions.length);
+  process.exit(1);
+}
+
 const localOnly = rows
   .filter((row) => row.local && !row.remote)
   .map((row) => row.local)
