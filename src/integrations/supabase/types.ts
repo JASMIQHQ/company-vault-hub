@@ -3814,6 +3814,15 @@ export type Database = {
             }
             Returns: undefined
           }
+      save_generated_proposal_version: {
+        Args: {
+          p_content_markdown: string;
+          p_request_id: string;
+          p_tender_id: string;
+          p_title: string;
+        };
+        Returns: Json;
+      }
       normalize_requirement: {
         Args: { p_requirement: string }
         Returns: string
