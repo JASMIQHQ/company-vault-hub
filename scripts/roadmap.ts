@@ -34,9 +34,7 @@ function problems(fs: F[]): string[] {
     if (
       rank(f.status) >= rank("staging_verified") && f.evidence.length === 0
     )
-      errors.push(
-        f.id + ": staging_verified/released requires an evidence URL"
-      );
+      errors.push(f.id + ": staging_verified/released requires an evidence URL");
     if (f.release === "mvp" && f.tests.length === 0)
       errors.push(f.id + ": MVP item must list acceptance tests");
     if (rank(f.status) >= rank("coded") && f.built.length === 0)
@@ -44,9 +42,7 @@ function problems(fs: F[]): string[] {
     if (f.release === "later" && f.blocks !== null)
       errors.push(f.id + ": later items cannot block a release");
     if (f.release !== "mvp" && f.blocks === "staging_cert")
-      errors.push(
-        f.id + ": only MVP items may block staging certification"
-      );
+      errors.push(f.id + ": only MVP items may block staging certification");
     for (const dependency of f.depends_on) {
       const dep = byId.get(dependency);
       if (!dep) errors.push(f.id + ": unknown dependency " + dependency);
@@ -126,7 +122,8 @@ function gate(level: string, fs: F[]): string[] {
     .filter(
       (f) =>
         f.blocks !== null &&
-        blocks.includes(f.blocks) && rank(f.status) < rank("staging_verified"),
+        blocks.includes(f.blocks) &&
+        rank(f.status) < rank("staging_verified"),
     )
     .map((f) => f.id + " " + f.title + " is " + f.status);
 }
