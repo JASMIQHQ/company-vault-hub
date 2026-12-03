@@ -132,10 +132,15 @@ if (mode === "plan") {
 
 if (mode === "post-repair") {
   console.log("STAGING LEDGER REPAIR: PASS");
-  console.log("Seven history entries are recorded; only the one reviewed SQL migration remains pending.");
+  console.log(
+    "Seven history entries are recorded; only the one reviewed SQL migration remains pending.",
+  );
   process.exit(0);
 }
 
 console.log("STAGING POST-APPLY LEDGER: PASS");
 console.log("Every local migration version is recorded remotely.");
-console.log("Only the two documented staging alias versions remain remote-only: " + expectedRemoteOnly.join(", "));
+console.log(
+  "Only the two documented staging alias versions remain remote-only: " +
+    expectedRemoteOnly.join(", "),
+);
