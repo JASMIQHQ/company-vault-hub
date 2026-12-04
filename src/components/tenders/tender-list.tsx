@@ -216,7 +216,11 @@ function RequirementChecklist({
             className="rounded-xl border border-border/60 bg-background/40 p-3"
           >
             <div className="flex flex-wrap items-center gap-2">
-              <RequirementStatusBadge status={requirement.status} />
+              <RequirementStatusBadge
+                status={requirement.status}
+                matchBasis={requirement.match_basis}
+                hasCandidateLink={Boolean(requirement.matched_document_id)}
+              />
               <CategoryBadge category={requirement.category} />
               {requirement.requirement_name ? (
                 <span className="text-sm font-medium">{requirement.requirement_name}</span>
