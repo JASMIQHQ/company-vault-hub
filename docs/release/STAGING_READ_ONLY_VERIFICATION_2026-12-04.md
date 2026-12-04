@@ -57,6 +57,7 @@ Read-only catalog inspection confirms:
 - `notifications`, `procurement_notifications`, and `notification_queue` exist.
 - Their staging row counts are currently zero.
 - The two notification tables currently have organisation-wide SELECT policies, not recipient-specific policies.
+- Read-only privilege checks found no table-level SELECT/INSERT/UPDATE/DELETE privileges for `anon`, `authenticated`, or `service_role` on either notification table or the queue. Therefore the current policies do not currently expose these tables through the API roles.
 - The queue has no browser-facing RLS policy and should remain server-only.
 - The repository tree contains a Deadline Command page but no dedicated notification route or reminder worker path.
 - The Deadline Command page explicitly states that it does not send email or create reminder notifications.
