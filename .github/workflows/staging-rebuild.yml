@@ -60,7 +60,7 @@ jobs:
           set -euo pipefail
           supabase migration list --db-url "$STAGING_DB_URL" | tee migration-list.txt
           node scripts/verify-staging-migration-ledger.mjs plan migration-list.txt | tee reconciliation-report.txt
-          supabase db query --db-url "$STAGING_DB_URL" --read-only --file supabase/tests/staging_migration_reconciliation_regression.sql | tee staging-reconciliation-test.txt
+          supabase db query --db-url "$STAGING_DB_URL" --file supabase/tests/staging_migration_reconciliation_regression.sql | tee staging-reconciliation-test.txt
           grep -q "PASS" staging-reconciliation-test.txt
           supabase db push --db-url "$STAGING_DB_URL" --include-all --dry-run 2>&1 | tee plan.txt
           git rev-parse HEAD > source-commit.txt
