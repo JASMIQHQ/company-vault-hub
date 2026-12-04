@@ -23,6 +23,7 @@ import { TenderDetailsDialog } from "@/components/tenders/tender-details-dialog"
 import { featureFlags } from "@/lib/feature-flags";
 import { TenderLotManager, useTenderLots } from "@/components/tenders/tender-lot-manager";
 import { TenderActionPlan } from "@/components/tenders/tender-action-plan";
+import { ProposalStudio } from "@/components/tenders/proposal-studio";
 import { TenderOutcomePanel } from "@/components/tenders/tender-outcome-panel";
 import { SimilarTenderIntelligence } from "@/components/tenders/similar-tender-intelligence";
 import { AffidavitRequestPanel } from "@/components/tenders/affidavit-request-panel";
@@ -422,6 +423,21 @@ function TenderWorkspacePage() {
         organizationId={tender.organization_id}
         tenderId={tender.id}
       />
+
+      {featureFlags.proposalStudio ? (
+        <ProposalStudio
+          tenderId={tender.id}
+          tenderTitle={tender.title}
+          organizationId={tender.organization_id}
+          companyId={tender.company_id}
+          companyName={
+            companiesQuery.data?.find((company) => company.id === tender.company_id)?.legal_name ??
+            "Selected company"
+          }
+          requirements={displayRequirements}
+          documents={documentsQuery.data ?? []}
+        />
+      ) : null}
 
       {featureFlags.tenderOutcomeLearning ? (
         <TenderOutcomePanel tenderId={tender.id} organizationId={tender.organization_id} />
