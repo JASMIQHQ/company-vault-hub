@@ -194,6 +194,22 @@ export function AppShell({ children }: { children: ReactNode }) {
           </header>
 
           <main className="flex-1">{children}</main>
+          <footer className="border-t border-border/50 bg-background/35 px-4 py-4 text-xs text-muted-foreground sm:px-6">
+            <div className="mx-auto flex max-w-7xl flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
+              <p className="max-w-4xl leading-5">
+                JASMIQ provides procurement decision support, not legal or professional advice.
+                Verify source documents, confirm every claim, obtain required approvals and submit
+                through the procuring entity’s official channel. AI-assisted outputs require human
+                review.
+              </p>
+              <Link
+                to="/legal"
+                className="shrink-0 font-medium text-primary underline-offset-4 hover:underline"
+              >
+                Legal information (draft)
+              </Link>
+            </div>
+          </footer>
         </div>
       </div>
     </div>
