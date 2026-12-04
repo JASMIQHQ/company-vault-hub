@@ -35,6 +35,7 @@ jobs:
       SUPABASE_ACCESS_TOKEN: ${{ secrets.SUPABASE_ACCESS_TOKEN }}
       STAGING_REF: ${{ secrets.STAGING_PROJECT_REF }}
       STAGING_DB_PASSWORD: ${{ secrets.STAGING_DB_PASSWORD }}
+      STAGING_DB_URL: ${{ secrets.STAGING_DB_URL }}
       PLAN_RUN_ID: ${{ inputs.plan_run_id }}
       APPROVED_PLAN_SHA: ${{ inputs.approved_plan_sha256 }}
       CONFIRMATION: ${{ inputs.confirmation }}
@@ -56,6 +57,8 @@ jobs:
           test "$STAGING_REF" != "itqepknvdiedldcyunig"
           test -n "$SUPABASE_ACCESS_TOKEN"
           test -n "$STAGING_DB_PASSWORD"
+          test -n "$STAGING_DB_URL"
+          node --input-type=module -e 'const u = new URL(process.env.STAGING_DB_URL); if (!["postgres:", "postgresql:"].includes(u.protocol) || !u.hostname.endsWith(".pooler.supabase.com") || decodeURIComponent(u.username) !== `postgres.${process.env.STAGING_REF}` || u.port !== "5432" || u.pathname !== "/postgres") process.exit(1);'
       - name: Validate provenance of the referenced plan run
         shell: bash
         env:
@@ -131,19 +134,19 @@ jobs:
             echo "::error::Supabase rejected SUPABASE_ACCESS_TOKEN. Refresh the secret in Settings > Environments > jasmiq-staging; do not paste the token into chat."
             exit 1
           }
-          supabase db push --password "$STAGING_DB_PASSWORD" --include-all --dry-run 2>&1 | tee current-plan.txt
+          supabase db push --db-url "$STAGING_DB_URL" --include-all --dry-run 2>&1 | tee current-plan.txt
           current_plan="$(sha256sum current-plan.txt | awk '{print $1}')"
           test "$current_plan" = "$APPROVED_PLAN_SHA" || {
             echo "::error::Remote schema plan changed since approval; stop and generate a new plan"; exit 1;
           }
-          supabase migration list --password "$STAGING_DB_PASSWORD" | tee current-migration-list.txt
+          supabase migration list --db-url "$STAGING_DB_URL" | tee current-migration-list.txt
           node scripts/verify-staging-migration-ledger.mjs plan current-migration-list.txt
           recorded_ledger="$(cat reviewed-plan/migration-ledger-fingerprint.sha256)"
           current_ledger="$(sha256sum migration-ledger-fingerprint.json | awk '{print $1}')"
           test "$current_ledger" = "$recorded_ledger" || {
             echo "::error::Staging migration ledger changed since plan approval; stop and generate a new plan"; exit 1;
           }
-          supabase db query --linked --read-only --file supabase/tests/staging_migration_reconciliation_regression.sql | tee pre-repair-test.txt
+          supabase db query --db-url "$STAGING_DB_URL" --read-only --file supabase/tests/staging_migration_reconciliation_regression.sql | tee pre-repair-test.txt
           grep -q "PASS" pre-repair-test.txt
       - name: Require independent staging environment approval
         shell: bash
@@ -172,32 +175,32 @@ jobs:
             for (const item of allowlist.repair_versions) console.log(item.version);
           ' | while read -r version; do
             [[ "$version" =~ ^[0-9]{14}$ ]]
-            supabase migration repair "$version" --status applied --linked --password "$STAGING_DB_PASSWORD" --yes
+            supabase migration repair "$version" --status applied --db-url "$STAGING_DB_URL" --yes
           done
       - name: Prove repaired ledger and unchanged schema boundary
         shell: bash
         run: |
           set -euo pipefail
-          supabase migration list --password "$STAGING_DB_PASSWORD" | tee post-repair-migration-list.txt
+          supabase migration list --db-url "$STAGING_DB_URL" | tee post-repair-migration-list.txt
           node scripts/verify-staging-migration-ledger.mjs post-repair post-repair-migration-list.txt
-          supabase db query --linked --read-only --file supabase/tests/staging_migration_reconciliation_regression.sql | tee post-repair-test.txt
+          supabase db query --db-url "$STAGING_DB_URL" --read-only --file supabase/tests/staging_migration_reconciliation_regression.sql | tee post-repair-test.txt
           grep -q "PASS" post-repair-test.txt
-          supabase db push --password "$STAGING_DB_PASSWORD" --include-all --dry-run 2>&1 | tee post-repair-plan.txt
+          supabase db push --db-url "$STAGING_DB_URL" --include-all --dry-run 2>&1 | tee post-repair-plan.txt
       - name: Apply the single reviewed SECURITY DEFINER hardening migration
         shell: bash
         run: |
           set -euo pipefail
           node scripts/verify-staging-migration-ledger.mjs post-repair post-repair-migration-list.txt
-          supabase db push --password "$STAGING_DB_PASSWORD" --include-all --yes
+          supabase db push --db-url "$STAGING_DB_URL" --include-all --yes
       - name: Prove post-apply migration ledger and security boundaries
         shell: bash
         run: |
           set -euo pipefail
-          supabase migration list --password "$STAGING_DB_PASSWORD" | tee post-apply-migration-list.txt
+          supabase migration list --db-url "$STAGING_DB_URL" | tee post-apply-migration-list.txt
           node scripts/verify-staging-migration-ledger.mjs post-apply post-apply-migration-list.txt
-          supabase db query --linked --read-only --file supabase/tests/staging_migration_reconciliation_regression.sql | tee post-apply-reconciliation-test.txt
+          supabase db query --db-url "$STAGING_DB_URL" --read-only --file supabase/tests/staging_migration_reconciliation_regression.sql | tee post-apply-reconciliation-test.txt
           grep -q "PASS" post-apply-reconciliation-test.txt
-          supabase db query --linked --read-only --file supabase/tests/security_definer_search_path_regression.sql | tee post-apply-security-definer-test.txt
+          supabase db query --db-url "$STAGING_DB_URL" --read-only --file supabase/tests/security_definer_search_path_regression.sql | tee post-apply-security-definer-test.txt
           grep -q "PASS" post-apply-security-definer-test.txt
       - name: Deploy six required Edge Functions to staging
         shell: bash
@@ -211,7 +214,7 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          supabase migration list --password "$STAGING_DB_PASSWORD" | tee final-migration-list.txt
+          supabase migration list --db-url "$STAGING_DB_URL" | tee final-migration-list.txt
       - name: Upload apply evidence
         if: always()
         uses: actions/upload-artifact@v4
