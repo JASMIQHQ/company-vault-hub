@@ -24,6 +24,7 @@ export interface Mission {
 export interface RequirementStatusCount {
   tender_id: string;
   status: string | null;
+  match_basis?: string | null;
 }
 
 export const EXPIRY_WARNING_DAYS = 30;
@@ -86,8 +87,15 @@ export function buildReadiness(
   const activeRequirements = requirements.filter((row) => activeTenderIds.has(row.tender_id));
   const scored = activeTenders
     .filter((tender) => tender.analysis_status === "analyzed")
-    .map((tender) => tender.compliance_percentage)
-    .filter((value): value is number => typeof value === "number");
+    .map((tender) => {
+      const rows = activeRequirements.filter((row) => row.tender_id === tender.id);
+      if (rows.length === 0) return null;
+      const verified = rows.filter(
+        (row) => row.status === "matched" && row.match_basis === "VERIFIED_FACT",
+      ).length;
+      return (verified / rows.length) * 100;
+    })
+    .filter((value): value is number => value !== null);
   return {
     activeDocuments: documents.length - expired,
     expiringDocuments: expiring,
@@ -96,7 +104,9 @@ export function buildReadiness(
     tenderReadiness: scored.length
       ? Math.round(scored.reduce((sum, value) => sum + value, 0) / scored.length)
       : null,
-    requirementsVerified: activeRequirements.filter((row) => row.status === "matched").length,
+    requirementsVerified: activeRequirements.filter(
+      (row) => row.status === "matched" && row.match_basis === "VERIFIED_FACT",
+    ).length,
     requirementsTotal: activeRequirements.length,
   };
 }

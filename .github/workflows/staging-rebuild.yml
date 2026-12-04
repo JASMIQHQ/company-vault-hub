@@ -1,15 +1,6 @@
 name: Staging migration plan (read-only)
 
 on:
-  push:
-    branches:
-      - integration/mvp-staging-20261202
-    paths:
-      - ".github/workflows/staging-rebuild.yml"
-      - "scripts/staging-migration-repair-allowlist.json"
-      - "scripts/verify-staging-migration-ledger.mjs"
-      - "supabase/migrations/**"
-      - "supabase/tests/staging_migration_reconciliation_regression.sql"
   workflow_dispatch:
     inputs:
       source_ref:
@@ -34,6 +25,7 @@ jobs:
       SUPABASE_ACCESS_TOKEN: ${{ secrets.SUPABASE_ACCESS_TOKEN }}
       STAGING_REF: ${{ secrets.STAGING_PROJECT_REF }}
       STAGING_DB_PASSWORD: ${{ secrets.STAGING_DB_PASSWORD }}
+      STAGING_DB_URL: ${{ secrets.STAGING_DB_URL }}
       SOURCE_REF: ${{ inputs.source_ref || github.sha }}
     steps:
       - uses: actions/checkout@v4
@@ -50,6 +42,8 @@ jobs:
           test "$(git rev-parse HEAD)" = "$SOURCE_REF"
           test -n "$SUPABASE_ACCESS_TOKEN"
           test -n "$STAGING_DB_PASSWORD"
+          test -n "$STAGING_DB_URL"
+          node --input-type=module -e 'const u = new URL(process.env.STAGING_DB_URL); if (!["postgres:", "postgresql:"].includes(u.protocol) || !u.hostname.endsWith(".pooler.supabase.com") || decodeURIComponent(u.username) !== `postgres.${process.env.STAGING_REF}` || u.port !== "5432" || u.pathname !== "/postgres") process.exit(1);'
           test "$STAGING_REF" = "rmtoaaxnuwsecmajhwjx"
           test "$STAGING_REF" != "itqepknvdiedldcyunig"
           test -d supabase/migrations
@@ -64,11 +58,11 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          supabase migration list --password "$STAGING_DB_PASSWORD" | tee migration-list.txt
+          supabase migration list --db-url "$STAGING_DB_URL" | tee migration-list.txt
           node scripts/verify-staging-migration-ledger.mjs plan migration-list.txt | tee reconciliation-report.txt
-          supabase db query --linked --read-only --file supabase/tests/staging_migration_reconciliation_regression.sql | tee staging-reconciliation-test.txt
+          supabase db query --db-url "$STAGING_DB_URL" --file supabase/tests/staging_migration_reconciliation_regression.sql | tee staging-reconciliation-test.txt
           grep -q "PASS" staging-reconciliation-test.txt
-          supabase db push --password "$STAGING_DB_PASSWORD" --include-all --dry-run 2>&1 | tee plan.txt
+          supabase db push --db-url "$STAGING_DB_URL" --include-all --dry-run 2>&1 | tee plan.txt
           git rev-parse HEAD > source-commit.txt
           find supabase/migrations -maxdepth 1 -type f -name '*.sql' -print0 | sort -z | xargs -0 sha256sum > migration-files.sha256
           sha256sum plan.txt | awk '{print $1}' > plan.sha256
@@ -100,7 +94,8 @@ jobs:
             echo "- Source commit: $(cat source-commit.txt 2>/dev/null || echo unavailable)"
             echo "- Plan SHA-256: $(cat plan.sha256 2>/dev/null || echo unavailable)"
             echo "- Migration ledger fingerprint SHA-256: $(cat migration-ledger-fingerprint.sha256 2>/dev/null || echo unavailable)"
-            echo "- Reconciliation allowlist was checked; the read-only SQL proof must report PASS."
-            echo "- No migrations, migration-history repairs, or functions were applied."
+            echo "- Seven historical ledger entries and one reviewed security-hardening SQL migration are the only permitted pending versions."
+            echo "- The read-only SQL proof must report PASS."
+            echo "- No migrations, migration-history repairs, or functions were applied during this plan."
             echo "- Review the complete dry-run plan and all artifact hashes before starting the separate apply workflow."
           } >> "$GITHUB_STEP_SUMMARY"

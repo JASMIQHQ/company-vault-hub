@@ -53,6 +53,8 @@ jobs:
         run: node scripts/audit-migration-version-set.mjs
 
       - run: bun install --frozen-lockfile
+      - name: Run application unit tests
+        run: bun test src/lib
       - run: bun run build
 
   edge-functions:
@@ -72,7 +74,7 @@ jobs:
         run: |
           set -uo pipefail
           failed=0
-          for fn in analyze-tender match-tender-evidence verify-document analyze-document detect-tender-bid-structure; do
+          for fn in analyze-tender match-tender-evidence verify-document analyze-document detect-tender-bid-structure document-access; do
             echo "Checking supabase/functions/$fn/index.ts"
             if ! deno check --no-lock --node-modules-dir=auto "supabase/functions/$fn/index.ts"; then
               failed=1
@@ -92,6 +94,7 @@ jobs:
         run: |
           node scripts/verify-staging-migration-ledger.mjs plan scripts/fixtures/staging-migration-list-plan.txt
           node scripts/verify-staging-migration-ledger.mjs post-repair scripts/fixtures/staging-migration-list-post-repair.txt
+          node scripts/verify-staging-migration-ledger.mjs post-apply scripts/fixtures/staging-migration-list-post-apply.txt
 
   # Stable aggregate check name required by the repository ruleset.
   quality-gate:

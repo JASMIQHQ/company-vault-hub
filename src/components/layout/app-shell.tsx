@@ -21,6 +21,7 @@ import { JasmiqIntelligence } from "@/components/intelligence/jasmiq-intelligenc
 import { supabase } from "@/integrations/supabase/client";
 import { cn } from "@/lib/utils";
 import { featureFlags } from "@/lib/feature-flags";
+import { isChristmasSeason } from "@/lib/seasonal-branding";
 
 type NavItem = {
   label: string;
@@ -78,11 +79,41 @@ function NavLinks({ onNavigate }: { onNavigate?: () => void }) {
   );
 }
 
+function ChristmasHat() {
+  return (
+    <svg
+      aria-hidden="true"
+      viewBox="0 0 32 32"
+      className="pointer-events-none absolute -right-1.5 -top-2.5 z-10 size-6 -rotate-[18deg] drop-shadow-sm"
+      fill="none"
+    >
+      <path d="M5.5 20.5C7.2 12.8 12.8 6.5 21.4 4.2L25.1 19.5 5.5 20.5Z" fill="#DC2626" />
+      <path
+        d="M5.5 20.5C10.8 17.8 18.4 17.2 25.1 19.5L25.8 23.2C19.2 21.3 11.4 22 4.7 24.8L5.5 20.5Z"
+        fill="#F8FAFC"
+      />
+      <path
+        d="M20.8 4.4C21.3 2.7 23.2 1.8 24.8 2.5 26.5 3.2 27.1 5.2 26.1 6.7 25.1 8.2 23 8.5 21.6 7.3 20.8 6.6 20.5 5.5 20.8 4.4Z"
+        fill="#F8FAFC"
+      />
+      <path
+        d="M5.5 20.5C7.2 12.8 12.8 6.5 21.4 4.2"
+        stroke="#B91C1C"
+        strokeWidth=".7"
+        strokeLinecap="round"
+      />
+    </svg>
+  );
+}
+
 function Brand() {
+  const showChristmasHat = isChristmasSeason();
+
   return (
     <div className="flex items-center gap-2.5">
-      <div className="flex size-9 items-center justify-center rounded-xl bg-primary/10 text-primary">
+      <div className="relative flex size-9 items-center justify-center rounded-xl bg-primary/10 text-primary">
         <ShieldCheck className="size-4.5" />
+        {showChristmasHat && <ChristmasHat />}
       </div>
       <div className="leading-tight">
         <p className="text-sm font-semibold tracking-tight">JASMIQ</p>
@@ -194,6 +225,22 @@ export function AppShell({ children }: { children: ReactNode }) {
           </header>
 
           <main className="flex-1">{children}</main>
+          <footer className="border-t border-border/50 bg-background/35 px-4 py-4 text-xs text-muted-foreground sm:px-6">
+            <div className="mx-auto flex max-w-7xl flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
+              <p className="max-w-4xl leading-5">
+                JASMIQ provides procurement decision support, not legal or professional advice.
+                Verify source documents, confirm every claim, obtain required approvals and submit
+                through the procuring entity’s official channel. AI-assisted outputs require human
+                review.
+              </p>
+              <Link
+                to="/legal"
+                className="shrink-0 font-medium text-primary underline-offset-4 hover:underline"
+              >
+                Legal information (draft)
+              </Link>
+            </div>
+          </footer>
         </div>
       </div>
     </div>
