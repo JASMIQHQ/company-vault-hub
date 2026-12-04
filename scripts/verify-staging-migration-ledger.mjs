@@ -24,7 +24,7 @@ if (process.env.STAGING_REF && allowlist.project_ref !== process.env.STAGING_REF
 const rows = [];
 
 for (const line of source.split(/\r?\n/)) {
-  const cells = line.split(/[│|]/).map((cell) => cell.trim());
+  const cells = line.split(/[│|]/).map((cell) => cell.trim().replace(/^`|`$/g, "").trim());
   if (cells.length < 2) continue;
 
   const local = /^\d{14}$/.test(cells[0]) ? cells[0] : null;
