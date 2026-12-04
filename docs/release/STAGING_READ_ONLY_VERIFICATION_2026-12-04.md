@@ -29,6 +29,9 @@ The five legacy Storage-policy migration versions are history-only repair candid
 | Check | Result |
 |---|---|
 | `staging_migration_reconciliation_regression.sql` | **PASS** |
+| `bank_reference_lifecycle_regression.sql` | **PASS** — read-only catalog assertions completed without exception |
+| `tender_task_workflow_regression.sql` | **PASS** — read-only catalog assertions completed without exception |
+| `affidavit_request_workflow_regression.sql` | **PASS** — read-only catalog assertions completed without exception |
 | `security_definer_search_path_regression.sql` before migration `20261202094818` | **EXPECTED FAIL** — exactly the ten functions targeted by the pending hardening migration |
 | Migration version-set comparison | **PASS** — exact allowlist match |
 
